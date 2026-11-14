@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Sitemap Location
+Sitemap: https://swastikcabs.com/sitemap.xml
+
+# Crawl Delay
+Crawl-delay: 1
