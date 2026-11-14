@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenAuth }) => {
             <div className="flex items-center gap-3">
               <SwastikBrandLogo className="w-10 h-10" />
               <div>
-                <span className="font-black text-white text-base block">SWASTIK CAB</span>
+                <span className="font-black text-white text-base block">Swastik Cab</span>
                 <span className="text-[10px] text-amber-400 font-bold">Taxi Service Surat</span>
               </div>
             </div>

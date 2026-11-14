@@ -16,66 +16,73 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
           {/* Left Column: Direct and Honest Copy */}
           <div className="lg:col-span-7 space-y-6">
             
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-neutral-950 tracking-tight leading-tight">
-              Fixed Upfront Tariffs. Pristine Cab. Zero Surge.
-            </h1>
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
+                <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                Official Surat Taxi & Outstation Fleet Service
+              </div>
 
-            <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
-              Travel comfortably between Surat, Mumbai Airport, Ahmedabad, and the Statue of Unity. Sanitized vehicles, background-checked chauffeurs, direct Fastag digital billing, and genuine 24/7 human dispatch.
-            </p>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-neutral-950 tracking-tight leading-[1.15]">
+                Fixed Upfront Tariffs. Pristine Cab. Zero Surge.
+              </h1>
 
-            {/* 4 Clean Value Points (No glowing orbs or purple borders) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl font-normal">
+                Travel comfortably between Surat, Mumbai Airport, Ahmedabad, and the Statue of Unity. Sanitized vehicles, background-checked chauffeurs, direct Fastag digital billing, and genuine 24/7 human dispatch.
+              </p>
+            </div>
+
+            {/* 4 Clean Value Points Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
               
-              <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5">
-                <span className="p-1 text-emerald-700 shrink-0 mt-0.5">
+              <div className="p-4 rounded-xl bg-slate-50/80 hover:bg-slate-100/80 border border-slate-200 transition-colors flex items-start gap-3">
+                <div className="p-1 rounded-md bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
                   <CheckIcon className="w-4 h-4" />
-                </span>
+                </div>
                 <div>
-                  <h2 className="text-xs font-bold text-neutral-950">Doorstep Pickup Across Surat</h2>
-                  <p className="text-[11px] text-slate-600 mt-0.5">Adajan, Vesu, Ring Road, Varachha & Pal</p>
+                  <h2 className="text-xs sm:text-sm font-bold text-neutral-950">Doorstep Pickup Across Surat</h2>
+                  <p className="text-xs text-slate-600 mt-0.5 font-medium">Adajan, Vesu, Ring Road, Varachha & Pal</p>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5">
-                <span className="p-1 text-emerald-700 shrink-0 mt-0.5">
+              <div className="p-4 rounded-xl bg-slate-50/80 hover:bg-slate-100/80 border border-slate-200 transition-colors flex items-start gap-3">
+                <div className="p-1 rounded-md bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
                   <CheckIcon className="w-4 h-4" />
-                </span>
+                </div>
                 <div>
-                  <h2 className="text-xs font-bold text-neutral-950">Zero Surge Guarantee</h2>
-                  <p className="text-[11px] text-slate-600 mt-0.5">No weather spikes or festival multipliers</p>
+                  <h2 className="text-xs sm:text-sm font-bold text-neutral-950">Zero Surge Guarantee</h2>
+                  <p className="text-xs text-slate-600 mt-0.5 font-medium">No weather spikes or festival multipliers</p>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5">
-                <span className="p-1 text-emerald-700 shrink-0 mt-0.5">
+              <div className="p-4 rounded-xl bg-slate-50/80 hover:bg-slate-100/80 border border-slate-200 transition-colors flex items-start gap-3">
+                <div className="p-1 rounded-md bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
                   <CheckIcon className="w-4 h-4" />
-                </span>
+                </div>
                 <div>
-                  <h2 className="text-xs font-bold text-neutral-950">Fastag Passthrough Billing</h2>
-                  <p className="text-[11px] text-slate-600 mt-0.5">Transparent tolls verified with electronic receipts</p>
+                  <h2 className="text-xs sm:text-sm font-bold text-neutral-950">Fastag Passthrough Billing</h2>
+                  <p className="text-xs text-slate-600 mt-0.5 font-medium">Transparent tolls verified with electronic receipts</p>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5">
-                <span className="p-1 text-emerald-700 shrink-0 mt-0.5">
+              <div className="p-4 rounded-xl bg-slate-50/80 hover:bg-slate-100/80 border border-slate-200 transition-colors flex items-start gap-3">
+                <div className="p-1 rounded-md bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
                   <CheckIcon className="w-4 h-4" />
-                </span>
+                </div>
                 <div>
-                  <h2 className="text-xs font-bold text-neutral-950">Commercial RTO Tourist Plates</h2>
-                  <p className="text-[11px] text-slate-600 mt-0.5">Fully licensed yellow plate interstate fleets</p>
+                  <h2 className="text-xs sm:text-sm font-bold text-neutral-950">Commercial RTO Tourist Plates</h2>
+                  <p className="text-xs text-slate-600 mt-0.5 font-medium">Fully licensed yellow plate interstate fleets</p>
                 </div>
               </div>
 
             </div>
 
-            {/* Direct Conversion Buttons (Solid, Accessible, Rectangular Rounded) */}
+            {/* Direct Conversion Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={SWASTIK_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-amber-500 shadow-sm transition-colors"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-amber-500 shadow-sm transition-all hover:shadow active:scale-[0.99]"
               >
                 <WhatsAppIcon className="w-4 h-4 text-emerald-800" />
                 <span>Instant WhatsApp Inquiry</span>
@@ -84,7 +91,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
 
               <a
                 href={`tel:${SWASTIK_INFO.phoneRaw}`}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-colors"
+                className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all hover:shadow active:scale-[0.99]"
               >
                 <PhoneIcon className="w-4 h-4 text-amber-400" />
                 <span>Call Surat Desk</span>
@@ -93,10 +100,10 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
               <button
                 type="button"
                 onClick={onExploreFleet}
-                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-neutral-900 font-bold text-xs uppercase tracking-wider border border-slate-300 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-neutral-900 font-bold text-xs uppercase tracking-wider border border-slate-300 shadow-sm transition-all active:scale-[0.99]"
               >
                 <span>View Tariffs</span>
-                <ArrowRightIcon className="w-3.5 h-3.5" />
+                <ArrowRightIcon className="w-3.5 h-3.5 text-slate-500" />
               </button>
             </div>
 
