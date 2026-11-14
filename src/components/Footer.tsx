@@ -1,7 +1,15 @@
 import React from 'react';
-import { ArrowUp, MapPin, Clock, Mail, Phone } from 'lucide-react';
 import { SWASTIK_INFO } from '../lib/data';
-import { SwastikBrandLogo, WhatsAppIcon, PhoneCallIcon } from './BrandIcons';
+import { 
+  SwastikBrandLogo, 
+  WhatsAppIcon, 
+  PhoneCallIcon,
+  ArrowUpIcon as ArrowUp,
+  MapPinIcon as MapPin,
+  ClockIcon as Clock,
+  MailIcon as Mail,
+  PhoneIcon as Phone
+} from './BrandIcons';
 
 interface FooterProps {
   onNavClick: (page: string) => void;

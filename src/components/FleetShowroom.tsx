@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import * as Tabs from '@radix-ui/react-tabs';
-import { Users, Briefcase, Snowflake, CheckCircle, ArrowUpRight, Info } from 'lucide-react';
 import { FLEET_DATA } from '../lib/data';
-import { WhatsAppIcon } from './BrandIcons';
-import { Card3D } from './Card3D';
+import { WhatsAppIcon, ArrowRightIcon, CheckIcon } from './BrandIcons';
 
 export const FleetShowroom: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('All');
@@ -14,16 +12,16 @@ export const FleetShowroom: React.FC = () => {
     : FLEET_DATA.filter((item) => item.category === activeTab);
 
   return (
-    <section id="fleet" className="py-16 md:py-24 bg-slate-50 border-b border-slate-200">
+    <section id="fleet" className="py-16 md:py-20 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-md">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded">
               Commercial Tourist Fleet
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-neutral-950 tracking-tight mt-2">
+            <h2 className="text-2xl sm:text-3xl font-black text-neutral-950 tracking-tight mt-2">
               Our Vehicle Fleet & Rates
             </h2>
             <p className="text-slate-600 text-sm mt-1 max-w-xl">
@@ -31,22 +29,21 @@ export const FleetShowroom: React.FC = () => {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
-            <Info className="w-4 h-4 text-amber-600 shrink-0" />
+          <div className="text-xs text-slate-700 bg-white p-2.5 rounded-lg border border-slate-200 shadow-xs">
             <span>Sedan/Ertiga/Carens: 300 KM min/day • Innova Crysta: 250 KM min/day • DA & Tolls not included</span>
           </div>
         </div>
 
         {/* Tabs Filter */}
         <Tabs.Root value={activeTab} onValueChange={setActiveTab}>
-          <Tabs.List className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 border-b border-slate-200">
+          <Tabs.List className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 border-b border-slate-200">
             {categories.map((cat) => (
               <Tabs.Trigger
                 key={cat}
                 value={cat}
-                className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shadow-xs ${
+                className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
                   activeTab === cat
-                    ? 'bg-neutral-950 text-white shadow-md'
+                    ? 'bg-neutral-950 text-white'
                     : 'bg-white text-slate-700 hover:text-neutral-950 border border-slate-200 hover:bg-slate-100'
                 }`}
               >
@@ -55,88 +52,80 @@ export const FleetShowroom: React.FC = () => {
             ))}
           </Tabs.List>
 
-          {/* 3D Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Clean Cards Grid (Zero purple gradients, zero glowing orbs) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredFleet.map((vehicle) => (
-              <Card3D key={vehicle.id} depth={12} glowColor="rgba(250, 204, 21, 0.18)">
-                <div className="bg-white rounded-3xl border border-slate-200/90 hover:border-amber-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden h-full">
-                  <div>
-                    {/* Photo with clean details */}
-                    <div className="relative h-60 bg-slate-100 overflow-hidden group">
-                      <img
-                        src={vehicle.imageUrl}
-                        alt={vehicle.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
-                      />
-                      <div className="absolute top-3 left-3 flex gap-2">
-                        <span className="text-xs font-bold bg-neutral-950 text-white px-3 py-1 rounded-lg shadow-sm">
-                          {vehicle.tag}
-                        </span>
-                        <span className="text-xs font-mono font-black bg-amber-400 text-neutral-950 px-3 py-1 rounded-lg shadow-sm">
-                          {vehicle.ratePerKm}
-                        </span>
-                      </div>
-                      <div className="absolute bottom-3 right-3">
-                        <span className="text-[11px] font-mono font-bold bg-black/70 backdrop-blur-md text-white px-2.5 py-1 rounded-md">
-                          Min: {vehicle.minKm}
-                        </span>
-                      </div>
+              <div
+                key={vehicle.id}
+                className="bg-white rounded-xl border border-slate-200 hover:border-amber-400 shadow-xs hover:shadow-sm transition-all flex flex-col justify-between overflow-hidden"
+              >
+                <div>
+                  {/* Photo with clean details */}
+                  <div className="relative h-56 bg-slate-100 overflow-hidden">
+                    <img
+                      src={vehicle.imageUrl}
+                      alt={vehicle.name}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute top-3 left-3 flex gap-2">
+                      <span className="text-xs font-bold bg-neutral-950 text-white px-2.5 py-1 rounded">
+                        {vehicle.tag}
+                      </span>
+                      <span className="text-xs font-mono font-bold bg-amber-400 text-neutral-950 px-2.5 py-1 rounded">
+                        {vehicle.ratePerKm}
+                      </span>
                     </div>
-
-                    {/* Card Body */}
-                    <div className="p-6 sm:p-7">
-                      <h3 className="text-xl sm:text-2xl font-black text-neutral-950 mb-3 tracking-tight">
-                        {vehicle.name}
-                      </h3>
-
-                      {/* Capacity Pills */}
-                      <div className="flex flex-wrap gap-2 mb-4 text-xs font-semibold text-slate-700">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100">
-                          <Users className="w-3.5 h-3.5 text-slate-600" />
-                          {vehicle.seats}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100">
-                          <Briefcase className="w-3.5 h-3.5 text-slate-600" />
-                          {vehicle.bags}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100">
-                          <Snowflake className="w-3.5 h-3.5 text-slate-600" />
-                          {vehicle.ac}
-                        </span>
-                      </div>
-
-                      <p className="text-xs text-slate-600 mb-4 leading-relaxed">
-                        <strong className="text-slate-800">Suitability:</strong> {vehicle.idealFor}
-                      </p>
-
-                      {/* Features list */}
-                      <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 text-xs text-slate-700">
-                        {vehicle.features.map((f) => (
-                          <div key={f} className="flex items-center gap-1.5">
-                            <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                            <span className="truncate">{f}</span>
-                          </div>
-                        ))}
-                      </div>
+                    <div className="absolute bottom-3 right-3">
+                      <span className="text-[11px] font-mono font-bold bg-black/80 text-white px-2 py-0.5 rounded">
+                        Min: {vehicle.minKm}
+                      </span>
                     </div>
                   </div>
 
-                  {/* Direct WhatsApp CTA */}
-                  <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-2">
-                    <a
-                      href={`https://wa.me/919173307039?text=${encodeURIComponent(vehicle.inquiryMsg)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-black text-xs uppercase tracking-wider transition-all shadow-sm hover:shadow-md"
-                    >
-                      <WhatsAppIcon className="w-4 h-4 text-amber-400" />
-                      <span>Inquire {vehicle.name.split('/')[0]} on WhatsApp</span>
-                      <ArrowUpRight className="w-4 h-4 ml-1 text-slate-400" />
-                    </a>
+                  {/* Card Body */}
+                  <div className="p-5 sm:p-6">
+                    <h3 className="text-xl font-bold text-neutral-950 mb-2">
+                      {vehicle.name}
+                    </h3>
+
+                    {/* Specs info */}
+                    <div className="flex flex-wrap gap-2 mb-3 text-xs font-medium text-slate-700">
+                      <span className="px-2 py-1 rounded bg-slate-100">{vehicle.seats}</span>
+                      <span className="px-2 py-1 rounded bg-slate-100">{vehicle.bags}</span>
+                      <span className="px-2 py-1 rounded bg-slate-100">{vehicle.ac}</span>
+                    </div>
+
+                    <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+                      <strong className="text-slate-800">Suitability:</strong> {vehicle.idealFor}
+                    </p>
+
+                    {/* Features list */}
+                    <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 text-xs text-slate-700">
+                      {vehicle.features.map((f) => (
+                        <div key={f} className="flex items-center gap-1.5">
+                          <CheckIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                          <span className="truncate">{f}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </Card3D>
+
+                {/* Direct WhatsApp CTA */}
+                <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-1">
+                  <a
+                    href={`https://wa.me/919173307039?text=${encodeURIComponent(vehicle.inquiryMsg)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 text-amber-400" />
+                    <span>Inquire {vehicle.name.split('/')[0]} on WhatsApp</span>
+                    <ArrowRightIcon className="w-3.5 h-3.5 ml-1 text-slate-400" />
+                  </a>
+                </div>
+              </div>
             ))}
           </div>
         </Tabs.Root>

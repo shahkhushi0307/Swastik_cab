@@ -1,7 +1,6 @@
 import React from 'react';
-import { Home } from 'lucide-react';
 import { SWASTIK_INFO } from '../lib/data';
-import { SwastikBrandLogo, PhoneCallIcon } from './BrandIcons';
+import { SwastikBrandLogo, PhoneCallIcon, HomeIcon as Home } from './BrandIcons';
 
 interface NotFoundProps {
   onGoHome: () => void;

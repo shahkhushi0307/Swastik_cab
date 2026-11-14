@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheckIcon as ShieldCheck } from './BrandIcons';
 
 interface CookieConsentProps {
   onLearnMore: () => void;

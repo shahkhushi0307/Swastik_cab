@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
-import { WhatsAppIcon } from './BrandIcons';
+import { WhatsAppIcon, ArrowRightIcon, CheckIcon } from './BrandIcons';
 
 export const DirectInquirySection: React.FC = () => {
   const [name, setName] = useState('');
@@ -44,7 +43,6 @@ export const DirectInquirySection: React.FC = () => {
 
     if (!validate()) return;
 
-    // Analytics event
     if (typeof (window as any).swastikAnalytics !== 'undefined') {
       (window as any).swastikAnalytics.track('inquiry_submitted', { service: serviceType });
     }
@@ -56,14 +54,14 @@ export const DirectInquirySection: React.FC = () => {
   };
 
   return (
-    <section id="inquiry" className="py-16 md:py-24 bg-white border-b border-slate-200">
+    <section id="inquiry" className="py-16 md:py-20 bg-white border-b border-slate-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-md">
+        <div className="text-center mb-8">
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded">
             Direct WhatsApp Inquiry
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-neutral-950 tracking-tight mt-2">
+          <h2 className="text-2xl sm:text-3xl font-black text-neutral-950 tracking-tight mt-2">
             Request Tariff & Vehicle Availability
           </h2>
           <p className="text-slate-600 text-sm mt-1">
@@ -72,16 +70,18 @@ export const DirectInquirySection: React.FC = () => {
         </div>
 
         {isSubmitted && (
-          <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+          <div className="mb-6 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-start gap-2.5">
+            <span className="text-emerald-700 mt-0.5">
+              <CheckIcon className="w-4 h-4" />
+            </span>
             <div>
               <p className="font-bold">Inquiry prepared successfully!</p>
-              <p className="mt-0.5">Your browser opened WhatsApp. If it did not open automatically, <a href="https://wa.me/919173307039" target="_blank" rel="noopener noreferrer" className="underline font-bold">click here to chat directly</a>.</p>
+              <p className="mt-0.5">WhatsApp opened with your trip details. If it did not open automatically, <a href="https://wa.me/919173307039" target="_blank" rel="noopener noreferrer" className="underline font-bold">click here to chat directly</a>.</p>
             </div>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} noValidate className="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="bg-slate-50 p-6 sm:p-8 rounded-xl border border-slate-200 shadow-2xs space-y-4">
           
           {/* Honeypot for spam protection (hidden from humans) */}
           <div className="hidden" aria-hidden="true">
@@ -110,15 +110,13 @@ export const DirectInquirySection: React.FC = () => {
                   setName(e.target.value);
                   if (formErrors.name) setFormErrors({ ...formErrors, name: '' });
                 }}
-                placeholder="e.g. Rajesh Patel"
-                className={`w-full p-3 rounded-xl border text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 ${
-                  formErrors.name ? 'border-red-400 focus:ring-red-200' : 'border-slate-300 focus:ring-amber-200'
+                placeholder="Rajesh Patel"
+                className={`w-full p-2.5 rounded-lg border text-sm text-neutral-900 bg-white focus:outline-none focus:ring-1 ${
+                  formErrors.name ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 focus:ring-amber-300'
                 }`}
               />
               {formErrors.name && (
-                <p className="text-red-600 text-[11px] mt-1 flex items-center gap-1">
-                  <AlertCircle className="w-3 h-3" /> {formErrors.name}
-                </p>
+                <p className="text-red-600 text-[11px] mt-1">{formErrors.name}</p>
               )}
             </div>
 
@@ -134,15 +132,13 @@ export const DirectInquirySection: React.FC = () => {
                   setPhone(e.target.value);
                   if (formErrors.phone) setFormErrors({ ...formErrors, phone: '' });
                 }}
-                placeholder="e.g. 98765 43210"
-                className={`w-full p-3 rounded-xl border text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 ${
-                  formErrors.phone ? 'border-red-400 focus:ring-red-200' : 'border-slate-300 focus:ring-amber-200'
+                placeholder="98765 43210"
+                className={`w-full p-2.5 rounded-lg border text-sm text-neutral-900 bg-white focus:outline-none focus:ring-1 ${
+                  formErrors.phone ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 focus:ring-amber-300'
                 }`}
               />
               {formErrors.phone && (
-                <p className="text-red-600 text-[11px] mt-1 flex items-center gap-1">
-                  <AlertCircle className="w-3 h-3" /> {formErrors.phone}
-                </p>
+                <p className="text-red-600 text-[11px] mt-1">{formErrors.phone}</p>
               )}
             </div>
           </div>
@@ -160,15 +156,13 @@ export const DirectInquirySection: React.FC = () => {
                   setPickup(e.target.value);
                   if (formErrors.pickup) setFormErrors({ ...formErrors, pickup: '' });
                 }}
-                placeholder="e.g. Adajan, Surat"
-                className={`w-full p-3 rounded-xl border text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 ${
-                  formErrors.pickup ? 'border-red-400 focus:ring-red-200' : 'border-slate-300 focus:ring-amber-200'
+                placeholder="Adajan or Deladva, Surat"
+                className={`w-full p-2.5 rounded-lg border text-sm text-neutral-900 bg-white focus:outline-none focus:ring-1 ${
+                  formErrors.pickup ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 focus:ring-amber-300'
                 }`}
               />
               {formErrors.pickup && (
-                <p className="text-red-600 text-[11px] mt-1 flex items-center gap-1">
-                  <AlertCircle className="w-3 h-3" /> {formErrors.pickup}
-                </p>
+                <p className="text-red-600 text-[11px] mt-1">{formErrors.pickup}</p>
               )}
             </div>
 
@@ -184,15 +178,13 @@ export const DirectInquirySection: React.FC = () => {
                   setDestination(e.target.value);
                   if (formErrors.destination) setFormErrors({ ...formErrors, destination: '' });
                 }}
-                placeholder="e.g. Mumbai Airport Terminal 2"
-                className={`w-full p-3 rounded-xl border text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 ${
-                  formErrors.destination ? 'border-red-400 focus:ring-red-200' : 'border-slate-300 focus:ring-amber-200'
+                placeholder="Mumbai Airport Terminal 2"
+                className={`w-full p-2.5 rounded-lg border text-sm text-neutral-900 bg-white focus:outline-none focus:ring-1 ${
+                  formErrors.destination ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 focus:ring-amber-300'
                 }`}
               />
               {formErrors.destination && (
-                <p className="text-red-600 text-[11px] mt-1 flex items-center gap-1">
-                  <AlertCircle className="w-3 h-3" /> {formErrors.destination}
-                </p>
+                <p className="text-red-600 text-[11px] mt-1">{formErrors.destination}</p>
               )}
             </div>
           </div>
@@ -210,14 +202,12 @@ export const DirectInquirySection: React.FC = () => {
                   setTravelDate(e.target.value);
                   if (formErrors.travelDate) setFormErrors({ ...formErrors, travelDate: '' });
                 }}
-                className={`w-full p-3 rounded-xl border text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 ${
-                  formErrors.travelDate ? 'border-red-400 focus:ring-red-200' : 'border-slate-300 focus:ring-amber-200'
+                className={`w-full p-2.5 rounded-lg border text-sm text-neutral-900 bg-white focus:outline-none focus:ring-1 ${
+                  formErrors.travelDate ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 focus:ring-amber-300'
                 }`}
               />
               {formErrors.travelDate && (
-                <p className="text-red-600 text-[11px] mt-1 flex items-center gap-1">
-                  <AlertCircle className="w-3 h-3" /> {formErrors.travelDate}
-                </p>
+                <p className="text-red-600 text-[11px] mt-1">{formErrors.travelDate}</p>
               )}
             </div>
 
@@ -229,12 +219,12 @@ export const DirectInquirySection: React.FC = () => {
                 id="service-type"
                 value={serviceType}
                 onChange={(e) => setServiceType(e.target.value)}
-                className="w-full p-3 rounded-xl border border-slate-300 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-200"
+                className="w-full p-2.5 rounded-lg border border-slate-300 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-1 focus:ring-amber-300"
               >
                 <option value="Outstation Trip">Outstation Trip</option>
-                <option value="Airport Transfer (Mumbai / Ahmedabad)">Airport Transfer (Mumbai / Ahmedabad)</option>
+                <option value="Surat Local Drop (Airport/Station)">Surat Local Drop (Airport/Station)</option>
                 <option value="Local Hourly Rental (Surat)">Local Hourly Rental (Surat)</option>
-                <option value="Corporate / Event Fleet">Corporate / Event Fleet</option>
+                <option value="Corporate Fleet">Corporate Fleet</option>
               </select>
             </div>
           </div>
@@ -245,25 +235,25 @@ export const DirectInquirySection: React.FC = () => {
             </label>
             <textarea
               id="extra-notes"
-              rows={3}
+              rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="e.g. Need Innova Crysta for 4 adults with 4 large suitcases. Pickup at 4:00 AM."
-              className="w-full p-3 rounded-xl border border-slate-300 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-200"
+              placeholder="Innova Crysta or Kia Carens for 4 passengers. Morning 5:00 AM pickup."
+              className="w-full p-2.5 rounded-lg border border-slate-300 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-1 focus:ring-amber-300"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full py-3.5 px-6 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-amber-500 shadow-sm flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-3 px-5 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-amber-500 shadow-2xs flex items-center justify-center gap-2 transition-colors"
           >
             <WhatsAppIcon className="w-4 h-4 text-emerald-800" />
             <span>Send Inquiry on WhatsApp</span>
-            <Send className="w-3.5 h-3.5 ml-1" />
+            <ArrowRightIcon className="w-3.5 h-3.5 ml-1" />
           </button>
 
           <p className="text-[11px] text-slate-500 text-center">
-            This inquiry form connects directly to our Surat operations desk via WhatsApp. No payment is required to check availability.
+            Connects directly to our Surat operations desk via WhatsApp. No advance payment required to check availability.
           </p>
 
         </form>

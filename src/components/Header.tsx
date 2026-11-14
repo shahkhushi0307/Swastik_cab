@@ -1,8 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Popover, Transition } from '@headlessui/react';
-import { ChevronDown, Menu, X, Phone, ShieldCheck, User } from 'lucide-react';
 import { SWASTIK_INFO, OUTSTATION_ROUTES } from '../lib/data';
-import { SwastikBrandLogo, WhatsAppIcon, PhoneCallIcon } from './BrandIcons';
+import { 
+  SwastikBrandLogo, 
+  WhatsAppIcon, 
+  PhoneCallIcon,
+  PhoneIcon as Phone,
+  ChevronDownIcon as ChevronDown,
+  MenuIcon as Menu,
+  CloseIcon as X,
+  ShieldCheckIcon as ShieldCheck,
+  UserIcon as User
+} from './BrandIcons';
 import { useAuth } from '../lib/AuthContext';
 
 interface HeaderProps {
