@@ -5,9 +5,10 @@ import { SwastikBrandLogo, WhatsAppIcon, PhoneCallIcon } from './BrandIcons';
 
 interface FooterProps {
   onNavClick: (page: string) => void;
+  onOpenAuth: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavClick }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenAuth }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -178,13 +179,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick }) => {
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavClick('safety')} className="hover:text-amber-400 text-left">
-                  Diamond Bourse Transit
+                <button type="button" onClick={() => onNavClick('profile')} className="hover:text-amber-400 text-left">
+                  Rider Profile & Settings
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavClick('inquiry')} className="hover:text-amber-400 text-left">
-                  Wedding Guest Fleets
+                <button type="button" onClick={onOpenAuth} className="hover:text-amber-400 text-left">
+                  Corporate Login / Sign Up
                 </button>
               </li>
             </ul>

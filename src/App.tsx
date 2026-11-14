@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AuthProvider } from './lib/AuthContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { FleetShowroom } from './components/FleetShowroom';
@@ -13,11 +14,20 @@ import { Footer } from './components/Footer';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { TermsAndConditions } from './components/TermsAndConditions';
 import { NotFoundPage } from './components/NotFoundPage';
+import { ProfileSettingsPage } from './components/ProfileSettingsPage';
+import { AuthModal } from './components/AuthModal';
 import { CookieConsent } from './components/CookieConsent';
 import { StickyMobileCTA } from './components/StickyMobileCTA';
 
-export function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms' | '404'>('home');
+export function AppContent() {
+  const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms' | 'profile' | '404'>('home');
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState<'login' | 'signup' | 'forgot'>('login');
+
+  const openAuth = (mode: 'login' | 'signup' | 'forgot' = 'login') => {
+    setAuthModalMode(mode);
+    setAuthModalOpen(true);
+  };
 
   const handleNavClick = (target: string) => {
     if (target === 'privacy') {
@@ -27,6 +37,11 @@ export function App() {
     }
     if (target === 'terms') {
       setCurrentPage('terms');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (target === 'profile') {
+      setCurrentPage('profile');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -55,8 +70,12 @@ export function App() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-800 font-sans selection:bg-amber-400 selection:text-neutral-950 pb-16 sm:pb-0 overflow-x-hidden">
       
-      {/* 1. Header with Clickable Logo, Phone, WhatsApp */}
-      <Header onNavClick={handleNavClick} currentPage={currentPage} />
+      {/* 1. Header with Clickable Logo, Phone, WhatsApp, and Profile/Auth */}
+      <Header 
+        onNavClick={handleNavClick} 
+        currentPage={currentPage} 
+        onOpenAuth={() => openAuth('login')} 
+      />
 
       {/* 2. Page Router */}
       {currentPage === 'privacy' && (
@@ -65,6 +84,13 @@ export function App() {
 
       {currentPage === 'terms' && (
         <TermsAndConditions onBack={() => handleNavClick('home')} />
+      )}
+
+      {currentPage === 'profile' && (
+        <ProfileSettingsPage 
+          onBack={() => handleNavClick('home')} 
+          onOpenAuth={() => openAuth('login')} 
+        />
       )}
 
       {currentPage === '404' && (
@@ -88,15 +114,34 @@ export function App() {
         </main>
       )}
 
-      {/* 3. Enterprise Footer with verified links and current year */}
-      <Footer onNavClick={handleNavClick} />
+      {/* 3. Enterprise Footer */}
+      <Footer 
+        onNavClick={handleNavClick} 
+        onOpenAuth={() => openAuth('login')} 
+      />
 
-      {/* 4. Cookie Consent Banner */}
+      {/* 4. Login / Signup / Forgot Password Modal */}
+      <AuthModal
+        isOpen={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        initialMode={authModalMode}
+        onSuccess={() => handleNavClick('profile')}
+      />
+
+      {/* 5. Cookie Consent Banner */}
       <CookieConsent onLearnMore={() => handleNavClick('privacy')} />
 
-      {/* 5. Mobile Sticky CTA */}
+      {/* 6. Mobile Sticky CTA */}
       <StickyMobileCTA onInquireClick={() => handleNavClick('inquiry')} />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 }
 

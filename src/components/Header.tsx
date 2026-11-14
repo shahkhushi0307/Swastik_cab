@@ -1,15 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Popover, Transition } from '@headlessui/react';
-import { ChevronDown, Menu, X, Phone, ShieldCheck } from 'lucide-react';
+import { ChevronDown, Menu, X, Phone, ShieldCheck, User } from 'lucide-react';
 import { SWASTIK_INFO, OUTSTATION_ROUTES } from '../lib/data';
 import { SwastikBrandLogo, WhatsAppIcon, PhoneCallIcon } from './BrandIcons';
+import { useAuth } from '../lib/AuthContext';
 
 interface HeaderProps {
   onNavClick: (page: string) => void;
   currentPage: string;
+  onOpenAuth: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage }) => {
+export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenAuth }) => {
+  const { user, isAuthenticated } = useAuth();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -141,11 +144,11 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage }) => {
             })}
           </nav>
 
-          {/* Right Direct Inquiry CTAs */}
+          {/* Right Direct Inquiry & Auth CTAs */}
           <div className="hidden sm:flex items-center gap-3">
             <a
               href={`tel:${SWASTIK_INFO.phoneRaw}`}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-neutral-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-neutral-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors"
               title="Call Surat Dispatch"
             >
               <Phone className="w-3.5 h-3.5 text-neutral-900" />
@@ -156,11 +159,35 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage }) => {
               href={SWASTIK_INFO.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-neutral-950 bg-amber-400 hover:bg-amber-300 border border-amber-500 shadow-sm transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-neutral-950 bg-amber-400 hover:bg-amber-300 border border-amber-500 shadow-sm transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4 text-emerald-800" />
-              <span>WhatsApp Inquiry</span>
+              <span>Inquiry</span>
             </a>
+
+            {/* Profile / Login Button */}
+            {isAuthenticated ? (
+              <button
+                type="button"
+                onClick={() => handleItemClick('profile')}
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-neutral-950 bg-white border border-slate-300 hover:border-amber-400 shadow-2xs transition-all"
+                title="View Profile & Settings"
+              >
+                <div className="w-5 h-5 rounded-full bg-amber-400 text-neutral-950 text-[10px] font-black flex items-center justify-center">
+                  {user?.name?.[0] || 'U'}
+                </div>
+                <span className="hidden md:inline">{user?.name?.split(' ')[0]}</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenAuth}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-neutral-950 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors"
+              >
+                <User className="w-3.5 h-3.5" />
+                <span>Sign In</span>
+              </button>
+            )}
           </div>
 
           {/* Mobile Controls */}
@@ -209,6 +236,25 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage }) => {
           </div>
 
           <div className="pt-4 mt-3 border-t border-slate-100 flex flex-col gap-2">
+            {isAuthenticated ? (
+              <button
+                type="button"
+                onClick={() => handleItemClick('profile')}
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-slate-100 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-slate-300"
+              >
+                <User className="w-4 h-4 text-amber-600" />
+                <span>My Profile & Settings</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => { setMobileMenuOpen(false); onOpenAuth(); }}
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-slate-100 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-slate-300"
+              >
+                <User className="w-4 h-4 text-slate-700" />
+                <span>Sign In / Register</span>
+              </button>
+            )}
             <a
               href={`tel:${SWASTIK_INFO.phoneRaw}`}
               className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-neutral-950 text-white font-bold text-xs uppercase tracking-wider"
