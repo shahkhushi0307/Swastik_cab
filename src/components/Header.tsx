@@ -69,9 +69,6 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
                   SURAT
                 </span>
               </div>
-              <span className="text-[11px] font-semibold text-slate-500 tracking-wide block mt-0.5">
-                Chauffeur Taxi Service
-              </span>
             </div>
           </button>
 
