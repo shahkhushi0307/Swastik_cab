@@ -119,6 +119,7 @@ export const FLEET_DATA: FleetVehicle[] = [
 
 export interface OutstationRoute {
   id: string;
+  type: "outstation" | "local_surat";
   from: string;
   to: string;
   distance: string;
@@ -130,8 +131,10 @@ export interface OutstationRoute {
 }
 
 export const OUTSTATION_ROUTES: OutstationRoute[] = [
+  // Outstation Corridors
   {
     id: "surat-mumbai",
+    type: "outstation",
     from: "Surat",
     to: "Mumbai Airport (BOM T1/T2)",
     distance: "285 KM",
@@ -143,6 +146,7 @@ export const OUTSTATION_ROUTES: OutstationRoute[] = [
   },
   {
     id: "surat-ahmedabad",
+    type: "outstation",
     from: "Surat",
     to: "Ahmedabad Airport / City",
     distance: "265 KM",
@@ -154,6 +158,7 @@ export const OUTSTATION_ROUTES: OutstationRoute[] = [
   },
   {
     id: "surat-statue-of-unity",
+    type: "outstation",
     from: "Surat",
     to: "Statue of Unity (Kevadia)",
     distance: "155 KM",
@@ -165,6 +170,7 @@ export const OUTSTATION_ROUTES: OutstationRoute[] = [
   },
   {
     id: "surat-vadodara",
+    type: "outstation",
     from: "Surat",
     to: "Vadodara City / Alkapuri",
     distance: "150 KM",
@@ -176,6 +182,7 @@ export const OUTSTATION_ROUTES: OutstationRoute[] = [
   },
   {
     id: "surat-saputara",
+    type: "outstation",
     from: "Surat",
     to: "Saputara Hill Station",
     distance: "160 KM",
@@ -187,6 +194,7 @@ export const OUTSTATION_ROUTES: OutstationRoute[] = [
   },
   {
     id: "surat-vapi-daman",
+    type: "outstation",
     from: "Surat",
     to: "Vapi / Daman Coast",
     distance: "125 KM",
@@ -194,6 +202,80 @@ export const OUTSTATION_ROUTES: OutstationRoute[] = [
     oneWayRate: "₹2,100",
     roundTripRate: "₹3,400",
     highlights: ["GIDC Industrial & Beach Travel", "Clean Corporate Invoicing", "Same-Day Return Friendly"],
+    recommendedVehicle: "Maruti Dzire / Etios"
+  },
+
+  // Surat Local Intra-City Fixed Runs (Surat me locally)
+  {
+    id: "surat-airport-local",
+    type: "local_surat",
+    from: "Anywhere in Surat (Adajan / Vesu / Deladva)",
+    to: "Surat Airport (STV - Magdalla)",
+    distance: "15 - 25 KM",
+    duration: "30 - 45 min",
+    oneWayRate: "₹750",
+    roundTripRate: "₹1,300",
+    highlights: ["Doorstep Luggage Assist", "On-Time Flight Departure", "AC Clean Sedan / SUV"],
+    recommendedVehicle: "Maruti Dzire / Ertiga"
+  },
+  {
+    id: "surat-diamond-bourse",
+    type: "local_surat",
+    from: "Surat Railway Station / Adajan",
+    to: "Surat Diamond Bourse (SDB Khajod)",
+    distance: "20 - 28 KM",
+    duration: "35 - 50 min",
+    oneWayRate: "₹850",
+    roundTripRate: "₹1,500",
+    highlights: ["Corporate Client Transfers", "Full Day Standing Option", "Punctual Executive Chauffeur"],
+    recommendedVehicle: "Innova Crysta / Carens / Sedan"
+  },
+  {
+    id: "surat-hazira-gidc",
+    type: "local_surat",
+    from: "Surat City / Dindoli / Ring Road",
+    to: "Hazira Industrial Belt / Port (L&T, Reliance)",
+    distance: "32 - 40 KM",
+    duration: "45 - 60 min",
+    oneWayRate: "₹1,100",
+    roundTripRate: "₹1,950",
+    highlights: ["Industrial Gate Entry Permitted", "Safety Helmet / Shoes Compliant", "Fixed Flat Fare"],
+    recommendedVehicle: "Maruti Ertiga / Carens"
+  },
+  {
+    id: "surat-dumas-beach",
+    type: "local_surat",
+    from: "Surat City / Deladva / Varachha",
+    to: "Dumas Beach & Sultanabad",
+    distance: "22 - 30 KM",
+    duration: "40 - 55 min",
+    oneWayRate: "₹800",
+    roundTripRate: "₹1,400",
+    highlights: ["Family Leisure Outing", "Chauffeur Waits at Beach", "Bhajiya Spot Sightseeing"],
+    recommendedVehicle: "Ertiga / Kia Carens (7 Seater)"
+  },
+  {
+    id: "surat-station-drop",
+    type: "local_surat",
+    from: "Vesu / Pal / Adajan / Dindoli",
+    to: "Surat Main Railway Station",
+    distance: "10 - 18 KM",
+    duration: "25 - 40 min",
+    oneWayRate: "₹650",
+    roundTripRate: "₹1,150",
+    highlights: ["Heavy Baggage Assistance", "Platform Entry Coordination", "Midnight Train Drop/Pickup"],
+    recommendedVehicle: "Maruti Dzire"
+  },
+  {
+    id: "surat-sachin-gidc",
+    type: "local_surat",
+    from: "Deladva / Royal Star / City",
+    to: "Sachin GIDC / Textile Park",
+    distance: "18 - 25 KM",
+    duration: "30 - 45 min",
+    oneWayRate: "₹750",
+    roundTripRate: "₹1,350",
+    highlights: ["Textile Market & Plant Visits", "Zero Traffic Delay Routing", "Same-Day Return Friendly"],
     recommendedVehicle: "Maruti Dzire / Etios"
   }
 ];
@@ -298,6 +380,10 @@ export const TRUST_PILLARS = [
 
 export const FAQS = [
   {
+    question: "Do you provide local rides inside Surat city?",
+    answer: "Yes! In addition to outstation travel, we offer fixed-rate Surat local transfers (e.g. Surat Airport STV, Surat Diamond Bourse SDB, Hazira Port/L&T, Dumas Beach, and Railway Station drops) as well as hourly packages (4 Hrs / 8 Hrs / 12 Hrs) with unlimited stops."
+  },
+  {
     question: "How do I confirm a cab without paying an online booking fee?",
     answer: "Call or send a WhatsApp message to our Surat office. We share vehicle details and chauffeur contact immediately. Payment is handled directly after service completion via UPI, Cash, or Net Banking."
   },
@@ -323,6 +409,6 @@ export const FAQS = [
   },
   {
     question: "Do you operate midnight and early morning airport transfers?",
-    answer: "Yes, our drivers operate 24 hours a day for flights departing from Mumbai CSIA (BOM) or Ahmedabad SVPIA (AMD)."
+    answer: "Yes, our drivers operate 24 hours a day for flights departing from Surat Airport (STV), Mumbai CSIA (BOM) or Ahmedabad SVPIA (AMD)."
   }
 ];

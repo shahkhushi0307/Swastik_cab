@@ -37,7 +37,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) {
-      setError('Please provide both email and password.');
+      setError('Please provide your email / phone and password.');
       return;
     }
     setError('');
@@ -66,6 +66,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
     setError('');
     setResetSent(true);
+  };
+
+  const handleGoogleSignIn = () => {
+    // Quick sign-in with Google simulation
+    setError('');
+    login('rider.google@gmail.com', 'google_auth_token');
+    if (onSuccess) onSuccess();
+    onClose();
   };
 
   return (
@@ -98,9 +106,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             {mode === 'forgot' && 'Reset Your Password'}
           </h2>
           <p className="text-xs text-slate-500 mt-1">
-            {mode === 'login' && 'Access your trip history, corporate GST invoices, and saved routes.'}
+            {mode === 'login' && 'Access your trip receipts, GST billing, and saved Surat routes.'}
             {mode === 'signup' && 'Join over 18,000+ satisfied passengers across Gujarat.'}
-            {mode === 'forgot' && 'Enter your email and we will send you secure recovery instructions.'}
+            {mode === 'forgot' && 'Enter your email or phone and we will send recovery instructions.'}
           </p>
         </div>
 
@@ -110,21 +118,49 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </div>
         )}
 
+        {/* GOOGLE ONE-CLICK SOCIAL BUTTON (with Official SVG Logo) */}
+        {mode !== 'forgot' && (
+          <div className="mb-5">
+            <button
+              type="button"
+              onClick={handleGoogleSignIn}
+              className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-300 shadow-2xs hover:shadow-xs transition-all"
+            >
+              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+
+            <div className="relative my-4">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-slate-200" />
+              </div>
+              <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-wider text-slate-400">
+                <span className="bg-white px-2">Or continue with Email / Phone</span>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* 1. LOGIN FORM */}
         {mode === 'login' && (
           <form onSubmit={handleLoginSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-bold text-slate-800 mb-1" htmlFor="login-email">
-                Email Address
+                Email Address or Phone Number
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   id="login-email"
-                  type="email"
+                  type="text"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@example.com"
+                  placeholder="name@example.com or 98251 77210"
                   className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-slate-300 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-200"
                   required
                 />
@@ -187,7 +223,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
         {/* 2. SIGNUP FORM */}
         {mode === 'signup' && (
-          <form onSubmit={handleSignupSubmit} className="space-y-3.5">
+          <form onSubmit={handleSignupSubmit} className="space-y-3">
             <div>
               <label className="block text-xs font-bold text-slate-800 mb-1" htmlFor="signup-name">
                 Full Name
@@ -206,41 +242,39 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-bold text-slate-800 mb-1" htmlFor="signup-email">
-                  Email
-                </label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-                  <input
-                    id="signup-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@email.com"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-200"
-                    required
-                  />
-                </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-800 mb-1" htmlFor="signup-phone">
+                Phone Number (WhatsApp Verified)
+              </label>
+              <div className="relative">
+                <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                <input
+                  id="signup-phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+91 98765 43210"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-200"
+                  required
+                />
               </div>
+            </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-800 mb-1" htmlFor="signup-phone">
-                  Phone
-                </label>
-                <div className="relative">
-                  <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-                  <input
-                    id="signup-phone"
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="98765 43210"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-200"
-                    required
-                  />
-                </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-800 mb-1" htmlFor="signup-email">
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                <input
+                  id="signup-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@email.com"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-200"
+                  required
+                />
               </div>
             </div>
 
@@ -299,7 +333,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </div>
                 <h3 className="font-black text-lg text-neutral-950">Reset Instructions Sent</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  We have sent a secure password reset link to <strong>{forgotEmail}</strong>. Please check your inbox or spam folder.
+                  We have sent secure password recovery instructions to <strong>{forgotEmail}</strong>. Please check your messages.
                 </p>
                 <button
                   type="button"
@@ -314,16 +348,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <form onSubmit={handleForgotSubmit} className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-800 mb-1" htmlFor="forgot-email">
-                    Registered Email Address
+                    Registered Email Address or Phone Number
                   </label>
                   <div className="relative">
                     <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                     <input
                       id="forgot-email"
-                      type="email"
+                      type="text"
                       value={forgotEmail}
                       onChange={(e) => setForgotEmail(e.target.value)}
-                      placeholder="name@example.com"
+                      placeholder="name@example.com or 98765 43210"
                       className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-slate-300 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-200"
                       required
                     />
