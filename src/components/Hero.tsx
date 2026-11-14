@@ -23,19 +23,6 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
           
           {/* Left Column: Bold Editorial Mobility Architecture */}
           <div className="lg:col-span-7 space-y-7">
-            
-            {/* Live Status Pill */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/95 border border-amber-300 shadow-xs backdrop-blur-md">
-              <span className="flex h-2.5 w-2.5 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-              </span>
-              <span className="text-xs font-black text-neutral-950 tracking-wide uppercase">
-                24/7 Surat Dispatch Desk Active
-              </span>
-              <span className="text-slate-300 font-light">•</span>
-              <span className="text-xs font-bold text-amber-700">Surat & Outstation</span>
-            </div>
 
             {/* Display Headline */}
             <div className="space-y-2">
