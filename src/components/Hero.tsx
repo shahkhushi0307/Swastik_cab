@@ -9,118 +9,122 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) => {
   return (
-    <div className="relative bg-neutral-950 text-white overflow-hidden">
+    <div className="relative bg-[#F7F5EE] text-slate-900 overflow-hidden">
       
       {/* =========================================================================
-          1. FULL-BLEED LUXURY AUTOMOTIVE HERO (100VH) — BMW INDIA AESTHETIC
+          1. FULL-BLEED LUXURY AUTOMOTIVE HERO (100VH) — LIGHT THEME & COHESIVE PALETTE
           ========================================================================= */}
-      <section className="relative w-full h-screen min-h-[680px] flex items-center overflow-hidden bg-black select-none">
+      <section className="relative w-full h-screen min-h-[680px] flex items-center overflow-hidden bg-[#F7F5EE] select-none">
         
-        {/* Background Image: High-resolution twilight waterfront scene with 2 MUV cabs */}
+        {/* Background Image: Sunlit wide-angle skyline & plaza waterfront with clean MUVs */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/assets/bmw-hero-twilight.jpg"
-            alt="Swastik Cab Luxury Fleet at Twilight Waterfront Skyline"
+            src="/assets/swastik-hero-daylight.jpg"
+            alt="Swastik Cab Verified Fleet at Sunlit Waterfront"
             className="w-full h-full object-cover object-right md:object-center transform scale-100 transition-transform duration-1000 ease-out"
             loading="eager"
             fetchPriority="high"
           />
         </div>
 
-        {/* Desktop Left-to-Right Dark Gradient Overlay (high contrast for text, cars preserved) */}
+        {/* Desktop Left-to-Right Warm Ivory/Sand Gradient Overlay */}
         <div 
           className="hidden md:block absolute inset-0 z-10 pointer-events-none"
           style={{
-            background: 'linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0) 65%)'
+            background: 'linear-gradient(90deg, #F7F5EE 0%, rgba(247, 245, 238, 0.94) 34%, rgba(247, 245, 238, 0.45) 58%, rgba(247, 245, 238, 0) 80%)'
           }}
         />
 
-        {/* Mobile Bottom-to-Top Dark Gradient Overlay */}
+        {/* Mobile Bottom-to-Top Warm Gradient Overlay */}
         <div 
           className="block md:hidden absolute inset-0 z-10 pointer-events-none"
           style={{
-            background: 'linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.65) 45%, #000000 90%)'
+            background: 'linear-gradient(180deg, rgba(247,245,238,0.2) 0%, rgba(247,245,238,0.85) 45%, #F7F5EE 92%)'
           }}
         />
 
-        {/* Ambient Top Shadow for sticky header clarity */}
-        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/80 to-transparent z-10 pointer-events-none" />
+        {/* Smooth Top Blend into Navbar */}
+        <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#F7F5EE]/90 to-transparent z-10 pointer-events-none" />
 
         {/* Hero Content Layer */}
         <div className="relative z-20 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full flex flex-col justify-center h-full pt-20 pb-12">
           
           <div className="max-w-xl lg:max-w-2xl flex flex-col items-start text-left space-y-4 md:space-y-6">
             
-            {/* 1. Eyebrow Text */}
+            {/* 1. Eyebrow Text: Warm amber-gold (#D97706), 13px, letter-spacing: 0.25em, bold uppercase */}
             <span 
-              className="text-white text-[14px] font-sans font-medium uppercase tracking-[0.25em] block leading-none"
+              className="text-[#D97706] text-[13px] font-sans font-bold uppercase tracking-[0.25em] block leading-none"
               style={{ letterSpacing: '0.25em' }}
             >
               S W A S T I K &nbsp; C A B
             </span>
 
-            {/* 2. Hero Display Title: No.1 in oversized, sharp high-contrast serif/display font */}
+            {/* 2. Display Heading: Deep obsidian charcoal (#111827), 120px–144px editorial serif, tight line-height (0.95) */}
             <h1 
-              className="font-serif font-black text-white text-7xl sm:text-8xl md:text-[130px] lg:text-[145px] leading-[0.92] tracking-tight m-0 p-0 drop-shadow-2xl select-none"
+              className="font-serif font-black text-[#111827] text-7xl sm:text-8xl md:text-[124px] lg:text-[144px] leading-[0.95] tracking-tight m-0 p-0 drop-shadow-sm select-none"
               style={{
-                fontFamily: 'Playfair Display, Didot, "Cinzel", "Bodoni MT", Georgia, serif',
-                lineHeight: 0.92
+                fontFamily: 'Playfair Display, "Fraunces", Didot, "Cinzel", "Bodoni MT", Georgia, serif',
+                lineHeight: 0.95
               }}
             >
               No.1
             </h1>
 
-            {/* 3. Primary Subtitle */}
-            <h2 className="text-white text-xl sm:text-2xl md:text-[24px] font-sans font-medium tracking-normal leading-snug">
+            {/* 3. Primary Subtitle: Rich slate (#1F2937), 24px, medium weight */}
+            <h2 className="text-[#1F2937] text-xl sm:text-2xl md:text-[24px] font-sans font-medium tracking-normal leading-snug">
               Your Trusted Travel Partner
             </h2>
 
-            {/* 4. Pricing Subtext */}
-            <p className="text-[#E0E0E0] text-sm sm:text-base md:text-[16px] font-sans font-light tracking-wide">
-              Premium cab service starting at ₹12/km*
+            {/* 4. Pricing Subtext: Muted charcoal (#4B5563) with ₹12/km* highlighted in #D97706 */}
+            <p className="text-[#4B5563] text-sm sm:text-base md:text-[16px] font-sans font-normal tracking-wide">
+              Premium cab service starting at <span className="font-bold text-[#D97706]">₹12/km*</span>
             </p>
 
-            {/* 5. Minimalist Ghost CTA Button */}
+            {/* 5. Brand-Aligned CTA Buttons */}
             <div className="pt-2 sm:pt-4 flex flex-wrap items-center gap-4">
+              
+              {/* Primary CTA (BOOK NOW): Solid dark charcoal (#111827) with #F59E0B hover transition */}
               <button
                 type="button"
                 onClick={onInquireClick}
-                className="group relative inline-flex items-center justify-center border border-white bg-transparent text-white text-[14px] font-medium tracking-widest uppercase transition-all duration-300 ease-out hover:bg-white hover:text-black hover:scale-[1.02] active:scale-[0.99] shadow-lg hover:shadow-2xl"
+                className="group relative inline-flex items-center justify-center bg-[#111827] hover:bg-[#F59E0B] text-white hover:text-neutral-950 text-[14px] font-bold tracking-widest uppercase transition-all duration-300 ease-out shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.99]"
                 style={{
-                  padding: '14px 48px',
-                  borderRadius: '0px' // sharp corners
+                  padding: '14px 42px',
+                  borderRadius: '0px'
                 }}
               >
                 <span>Book Now</span>
               </button>
 
+              {/* Secondary CTA (CALL SURAT DESK): Clean text/outline link with warm gold phone icon */}
               <a
                 href={`tel:${SWASTIK_INFO.phoneRaw}`}
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300 hover:text-white transition-colors px-2 py-3"
+                className="inline-flex items-center gap-2.5 text-[#111827] hover:text-[#D97706] text-xs font-bold uppercase tracking-wider transition-colors px-4 py-3 rounded-none border border-transparent hover:border-stone-300"
               >
-                <PhoneIcon className="w-3.5 h-3.5 text-amber-400" />
+                <PhoneIcon className="w-4 h-4 text-[#D97706]" />
                 <span>Call Surat Desk</span>
               </a>
+
             </div>
 
           </div>
 
         </div>
 
-        {/* Bottom subtle scroll indicator */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 opacity-60 hover:opacity-100 transition-opacity">
-          <span className="text-[10px] uppercase tracking-widest text-white/70 font-sans">Scroll to explore</span>
-          <div className="w-4 h-7 border border-white/40 rounded-full flex justify-center p-1">
-            <div className="w-1 h-2 bg-white rounded-full animate-bounce" />
+        {/* Bottom Scroll Indicator in dark slate (#374151) */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 opacity-70 hover:opacity-100 transition-opacity">
+          <span className="text-[10px] uppercase tracking-widest text-[#374151] font-sans font-semibold">Scroll to explore</span>
+          <div className="w-4 h-7 border border-[#374151] rounded-full flex justify-center p-1">
+            <div className="w-1 h-2 bg-[#374151] rounded-full animate-bounce" />
           </div>
         </div>
 
       </section>
 
       {/* =========================================================================
-          2. FIXED UPFRONT TARIFFS & VALUES SECTION (PROPERLY POSITIONED BELOW)
+          2. FIXED UPFRONT TARIFFS & VALUES SECTION (COHESIVE LIGHT PALETTE)
           ========================================================================= */}
-      <section className="relative py-16 md:py-24 bg-white text-neutral-950 border-b border-slate-200">
+      <section className="relative py-16 md:py-24 bg-white text-neutral-950 border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="max-w-3xl space-y-4">
@@ -141,7 +145,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
           {/* 4 Clean Value Points Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-8">
             
-            <div className="p-5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors flex items-start gap-3.5 shadow-sm">
+            <div className="p-5 rounded-xl bg-[#F7F5EE]/60 hover:bg-[#F7F5EE] border border-stone-200 transition-colors flex items-start gap-3.5 shadow-sm">
               <div className="p-1 rounded-md bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
                 <CheckIcon className="w-4 h-4" />
               </div>
@@ -151,7 +155,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
               </div>
             </div>
 
-            <div className="p-5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors flex items-start gap-3.5 shadow-sm">
+            <div className="p-5 rounded-xl bg-[#F7F5EE]/60 hover:bg-[#F7F5EE] border border-stone-200 transition-colors flex items-start gap-3.5 shadow-sm">
               <div className="p-1 rounded-md bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
                 <CheckIcon className="w-4 h-4" />
               </div>
@@ -161,7 +165,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
               </div>
             </div>
 
-            <div className="p-5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors flex items-start gap-3.5 shadow-sm">
+            <div className="p-5 rounded-xl bg-[#F7F5EE]/60 hover:bg-[#F7F5EE] border border-stone-200 transition-colors flex items-start gap-3.5 shadow-sm">
               <div className="p-1 rounded-md bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
                 <CheckIcon className="w-4 h-4" />
               </div>
@@ -171,7 +175,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
               </div>
             </div>
 
-            <div className="p-5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors flex items-start gap-3.5 shadow-sm">
+            <div className="p-5 rounded-xl bg-[#F7F5EE]/60 hover:bg-[#F7F5EE] border border-stone-200 transition-colors flex items-start gap-3.5 shadow-sm">
               <div className="p-1 rounded-md bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
                 <CheckIcon className="w-4 h-4" />
               </div>
