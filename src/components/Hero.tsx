@@ -12,26 +12,26 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
     <div className="relative bg-[#F7F5EE] text-slate-900 overflow-hidden">
       
       {/* =========================================================================
-          1. FULL-BLEED LUXURY AUTOMOTIVE HERO (100VH) — LIGHT THEME & COHESIVE PALETTE
+          1. FULL-BLEED LUXURY AUTOMOTIVE HERO (100VH) — STUDIO-GRADE STUDIO HERO
           ========================================================================= */}
-      <section className="relative w-full h-screen min-h-[680px] flex items-center overflow-hidden bg-[#F7F5EE] select-none">
+      <section className="relative w-full h-screen min-h-[700px] flex items-center overflow-hidden bg-[#F7F5EE] select-none">
         
-        {/* Background Image: Sunlit wide-angle skyline & plaza waterfront with clean MUVs */}
+        {/* Unified Background: Cohesive sunlit waterfront plaza with firmly grounded Innova Crysta & Dzire */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/assets/swastik-hero-daylight.jpg"
-            alt="Swastik Cab Verified Fleet at Sunlit Waterfront"
-            className="w-full h-full object-cover object-right md:object-center transform scale-100 transition-transform duration-1000 ease-out"
+            src="/assets/swastik-hero-studio.jpg"
+            alt="Swastik Cab Verified Luxury Fleet - Toyota Innova Crysta & Maruti Suzuki Dzire"
+            className="w-full h-full object-cover object-right md:object-center transform scale-100 transition-transform duration-1000 ease-out pointer-events-none"
             loading="eager"
             fetchPriority="high"
           />
         </div>
 
-        {/* Desktop Left-to-Right Warm Ivory/Sand Gradient Overlay */}
+        {/* Desktop Left-to-Right Smooth Warm-Ivory Wash */}
         <div 
           className="hidden md:block absolute inset-0 z-10 pointer-events-none"
           style={{
-            background: 'linear-gradient(90deg, #F7F5EE 0%, rgba(247, 245, 238, 0.94) 34%, rgba(247, 245, 238, 0.45) 58%, rgba(247, 245, 238, 0) 80%)'
+            background: 'linear-gradient(90deg, #F7F5EE 0%, #F7F5EE 32%, rgba(247, 245, 238, 0.85) 48%, rgba(247, 245, 238, 0) 72%)'
           }}
         />
 
@@ -39,15 +39,15 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
         <div 
           className="block md:hidden absolute inset-0 z-10 pointer-events-none"
           style={{
-            background: 'linear-gradient(180deg, rgba(247,245,238,0.2) 0%, rgba(247,245,238,0.85) 45%, #F7F5EE 92%)'
+            background: 'linear-gradient(180deg, rgba(247,245,238,0.15) 0%, rgba(247,245,238,0.85) 42%, #F7F5EE 88%)'
           }}
         />
 
-        {/* Smooth Top Blend into Navbar */}
-        <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#F7F5EE]/90 to-transparent z-10 pointer-events-none" />
+        {/* Top Smooth Transition under Navbar */}
+        <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-[#F7F5EE]/95 to-transparent z-10 pointer-events-none" />
 
-        {/* Hero Content Layer */}
-        <div className="relative z-20 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full flex flex-col justify-center h-full pt-20 pb-12">
+        {/* Left Column Content Layer (Crisp, High Contrast & Vertically Balanced) */}
+        <div className="relative z-20 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full flex flex-col justify-center h-full pt-20 pb-16">
           
           <div className="max-w-xl lg:max-w-2xl flex flex-col items-start text-left space-y-4 md:space-y-6">
             
@@ -59,7 +59,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
               S W A S T I K &nbsp; C A B
             </span>
 
-            {/* 2. Display Heading: Deep obsidian charcoal (#111827), 120px–144px editorial serif, tight line-height (0.95) */}
+            {/* 2. Display Heading: Deep obsidian charcoal (#111827), oversized editorial serif, tight line-height (0.95) */}
             <h1 
               className="font-serif font-black text-[#111827] text-7xl sm:text-8xl md:text-[124px] lg:text-[144px] leading-[0.95] tracking-tight m-0 p-0 drop-shadow-sm select-none"
               style={{
@@ -80,7 +80,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
               Premium cab service starting at <span className="font-bold text-[#D97706]">₹12/km*</span>
             </p>
 
-            {/* 5. Brand-Aligned CTA Buttons */}
+            {/* 5. Brand-Aligned Action Buttons */}
             <div className="pt-2 sm:pt-4 flex flex-wrap items-center gap-4">
               
               {/* Primary CTA (BOOK NOW): Solid dark charcoal (#111827) with #F59E0B hover transition */}
@@ -111,11 +111,11 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
 
         </div>
 
-        {/* Bottom Scroll Indicator in dark slate (#374151) */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 opacity-70 hover:opacity-100 transition-opacity">
-          <span className="text-[10px] uppercase tracking-widest text-[#374151] font-sans font-semibold">Scroll to explore</span>
-          <div className="w-4 h-7 border border-[#374151] rounded-full flex justify-center p-1">
-            <div className="w-1 h-2 bg-[#374151] rounded-full animate-bounce" />
+        {/* Bottom Scroll Indicator (Cleanly centered with subtle light backdrop so it never overlaps the car bumper) */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-sm border border-stone-200/80 shadow-sm opacity-80 hover:opacity-100 transition-opacity">
+          <span className="text-[10px] uppercase tracking-widest text-[#374151] font-sans font-bold">Scroll to explore</span>
+          <div className="w-3.5 h-6 border border-[#374151] rounded-full flex justify-center p-0.5">
+            <div className="w-1 h-1.5 bg-[#374151] rounded-full animate-bounce" />
           </div>
         </div>
 
