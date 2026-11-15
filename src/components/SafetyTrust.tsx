@@ -79,13 +79,13 @@ export const SafetyTrust: React.FC = () => {
                 href="https://wa.me/919173307039?text=Hello%20Swastik%20Cab%2C%20I%20would%20like%20to%20inquire%20about%20corporate%20mobility%20and%20GST%20billing."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full text-center py-2.5 px-4 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-colors"
+                className="w-full text-center py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99]"
               >
                 Inquire Corporate Mobility
               </a>
               <a
                 href={`tel:${SWASTIK_INFO.phoneRaw}`}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-xs border border-neutral-700 transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-xs border border-neutral-700 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99]"
               >
                 <PhoneIcon className="w-3.5 h-3.5 text-amber-400" />
                 <span>Call Support: {SWASTIK_INFO.phone}</span>

@@ -129,11 +129,11 @@ export const FleetShowroom: React.FC = () => {
                     href={`https://wa.me/919173307039?text=${encodeURIComponent(vehicle.inquiryMsg)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors"
+                    className="group/btn w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-neutral-950 hover:bg-amber-400 text-white hover:text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99]"
                   >
-                    <WhatsAppIcon className="w-4 h-4 text-amber-400" />
+                    <WhatsAppIcon className="w-4 h-4 text-amber-400 group-hover/btn:text-emerald-800 transition-colors" />
                     <span>Inquire {vehicle.name.split('/')[0]} on WhatsApp</span>
-                    <ArrowRightIcon className="w-3.5 h-3.5 ml-1 text-slate-400" />
+                    <ArrowRightIcon className="w-3.5 h-3.5 ml-1 text-slate-400 group-hover/btn:text-neutral-950 group-hover/btn:translate-x-1 transition-all" />
                   </a>
                 </div>
               </motion.div>

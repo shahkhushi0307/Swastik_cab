@@ -146,11 +146,11 @@ export const OutstationBento: React.FC = () => {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-white hover:bg-neutral-950 text-neutral-950 hover:text-white border border-slate-300 hover:border-neutral-950 font-bold text-xs uppercase tracking-wider transition-colors"
+                className="group/btn w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-white hover:bg-neutral-950 text-neutral-950 hover:text-white border border-slate-300 hover:border-neutral-950 font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99]"
               >
-                <WhatsAppIcon className="w-4 h-4 text-emerald-700" />
+                <WhatsAppIcon className="w-4 h-4 text-emerald-700 group-hover/btn:text-amber-400 transition-colors" />
                 <span>Inquire This Route</span>
-                <ArrowRightIcon className="w-3.5 h-3.5" />
+                <ArrowRightIcon className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
               </a>
             </motion.div>
           ))}

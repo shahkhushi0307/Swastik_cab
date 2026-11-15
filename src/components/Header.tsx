@@ -152,7 +152,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
             <a
               href={`tel:${SWASTIK_INFO.phoneRaw}`}
               className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-neutral-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors"
-              title="Call Surat Dispatch"
+              title="Call Dispatch"
             >
               <Phone className="w-3.5 h-3.5 text-neutral-900" />
               <span>{SWASTIK_INFO.phone}</span>
@@ -221,7 +221,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
           <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-100">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Navigation Menu</span>
             <span className="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5" /> Surat Hub
+              <ShieldCheck className="w-3.5 h-3.5" /> Verified Fleet
             </span>
           </div>
 
