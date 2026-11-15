@@ -74,9 +74,6 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
                 <span className="font-extrabold text-lg sm:text-xl tracking-tight text-neutral-950 font-sans leading-none">
                   Swastik <span className="text-amber-500">Cab</span>
                 </span>
-                <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
-                  Surat
-                </span>
               </div>
             </div>
           </button>

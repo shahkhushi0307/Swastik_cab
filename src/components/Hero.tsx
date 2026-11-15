@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SWASTIK_INFO } from '../lib/data';
-import { WhatsAppIcon, PhoneIcon, ArrowRightIcon, CheckIcon, MapPinIcon } from './BrandIcons';
+import { WhatsAppIcon, PhoneIcon, ArrowRightIcon, CheckIcon, MapPinIcon, StarIcon, ExternalLinkIcon, GoogleLogoSvg } from './BrandIcons';
 
 interface HeroProps {
   onExploreFleet: () => void;
@@ -15,7 +15,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
       {/* =========================================================================
           1. FULL-BLEED LUXURY AUTOMOTIVE HERO — TAPI RIVERFRONT, SURAT
           ========================================================================= */}
-      <section className="relative w-full min-h-[88vh] lg:h-[calc(100vh-76px)] flex items-center overflow-hidden bg-[#F7F5EE] select-none">
+      <section className="relative w-full min-h-[90vh] lg:h-[calc(100vh-76px)] flex items-center overflow-hidden bg-[#F7F5EE] select-none">
         
         {/* Single-Frame Ultra-HD Background: Tapi Riverfront Surat, Cable Bridge, Kia Carens & Dzire */}
         <div className="absolute inset-0 z-0">
@@ -32,7 +32,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
         <div 
           className="hidden md:block absolute inset-0 z-10 pointer-events-none"
           style={{
-            background: 'linear-gradient(90deg, #F7F5EE 0%, #F7F5EE 30%, rgba(247, 245, 238, 0.88) 46%, rgba(247, 245, 238, 0) 70%)'
+            background: 'linear-gradient(90deg, #F7F5EE 0%, #F7F5EE 32%, rgba(247, 245, 238, 0.90) 48%, rgba(247, 245, 238, 0) 74%)'
           }}
         />
 
@@ -40,7 +40,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
         <div 
           className="block md:hidden absolute inset-0 z-10 pointer-events-none"
           style={{
-            background: 'linear-gradient(180deg, rgba(247,245,238,0.2) 0%, rgba(247,245,238,0.75) 35%, #F7F5EE 82%)'
+            background: 'linear-gradient(180deg, rgba(247,245,238,0.2) 0%, rgba(247,245,238,0.85) 35%, #F7F5EE 84%)'
           }}
         />
 
@@ -50,13 +50,39 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
         {/* Left Column Content Layer (Vertically Centered, Max-W-XL) */}
         <div className="relative z-20 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full flex flex-col justify-center h-full pt-20 pb-16">
           
-          <div className="max-w-xl lg:max-w-2xl flex flex-col items-start text-left space-y-4 md:space-y-6">
+          <div className="max-w-xl lg:max-w-2xl flex flex-col items-start text-left space-y-4 md:space-y-5">
             
-            {/* 1. Eyebrow: S W A S T I K   C A B (13px, tracking-[0.28em], bold in #D97706) */}
+            {/* 1. Verified Google Reviews Trust Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.05, ease: 'easeOut' }}
+              className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-stone-200/90 shadow-2xs hover:shadow-xs transition-all"
+            >
+              <GoogleLogoSvg className="w-4 h-4 shrink-0" />
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <StarIcon key={i} className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                ))}
+              </div>
+              <span className="text-xs font-black text-neutral-900 font-mono">4.9</span>
+              <span className="text-stone-300">•</span>
+              <a 
+                href={SWASTIK_INFO.googleReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] font-bold text-neutral-800 hover:text-amber-600 transition-colors inline-flex items-center gap-1 underline underline-offset-2 decoration-stone-300"
+              >
+                <span>Google Verified Reviews</span>
+                <ExternalLinkIcon className="w-2.5 h-2.5 text-amber-600" />
+              </a>
+            </motion.div>
+
+            {/* 2. Eyebrow: S W A S T I K   C A B */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+              transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
             >
               <span 
                 className="text-[#D97706] text-[13px] font-sans font-bold uppercase tracking-[0.28em] block leading-none"
@@ -66,14 +92,14 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
               </span>
             </motion.div>
 
-            {/* 2. Hero Display Title: No.1 (120px to 148px desktop / 76px mobile, editorial serif, leading-[0.92], #111827) */}
+            {/* 3. Hero Display Title: No.1 */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
+              transition={{ duration: 0.5, delay: 0.25, ease: 'easeOut' }}
             >
               <h1 
-                className="font-serif font-black text-[#111827] text-7xl sm:text-8xl md:text-[128px] lg:text-[148px] leading-[0.92] tracking-tight m-0 p-0 drop-shadow-sm select-none"
+                className="font-serif font-black text-[#111827] text-7xl sm:text-8xl md:text-[124px] lg:text-[144px] leading-[0.92] tracking-tight m-0 p-0 drop-shadow-sm select-none"
                 style={{
                   fontFamily: 'Playfair Display, "Fraunces", Didot, "Cinzel", "Bodoni MT", Georgia, serif',
                   lineHeight: 0.92
@@ -83,37 +109,36 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
               </h1>
             </motion.div>
 
-            {/* 3. Primary Subtitle: Your Trusted Travel Partner (24px–28px, medium, #1F2937) */}
+            {/* 4. Primary Subtitle: Your Trusted Travel Partner */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3, ease: 'easeOut' }}
+              transition={{ duration: 0.5, delay: 0.35, ease: 'easeOut' }}
             >
               <h2 className="text-[#1F2937] text-xl sm:text-2xl md:text-[26px] lg:text-[28px] font-sans font-medium tracking-normal leading-snug">
                 Your Trusted Travel Partner
               </h2>
             </motion.div>
 
-            {/* 4. Pricing Subtext: Premium cab service starting at ₹12/km* (16px, #4B5563 with ₹12/km* in #D97706) */}
+            {/* 5. Pricing Subtext */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4, ease: 'easeOut' }}
+              transition={{ duration: 0.5, delay: 0.45, ease: 'easeOut' }}
             >
               <p className="text-[#4B5563] text-sm sm:text-base md:text-[16px] font-sans font-normal tracking-wide">
                 Premium cab service starting at <span className="font-bold text-[#D97706]">₹12/km*</span>
               </p>
             </motion.div>
 
-            {/* 5. Brand-Aligned Action Buttons */}
+            {/* 6. Brand-Aligned Action Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5, ease: 'easeOut' }}
+              transition={{ duration: 0.5, delay: 0.55, ease: 'easeOut' }}
               className="pt-2 sm:pt-4 flex flex-wrap items-center gap-4"
             >
-              
-              {/* Primary CTA (BOOK NOW): Sharp-cornered luxury button (bg-[#111827] text-white px-10 py-4 text-xs font-semibold tracking-[0.18em]) */}
+              {/* Primary CTA (BOOK NOW) */}
               <button
                 type="button"
                 onClick={onInquireClick}
@@ -125,7 +150,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
                 <span>Book Now</span>
               </button>
 
-              {/* Secondary CTA (CALL SURAT DESK): Interactive link (tel:+919173307039) with warm amber phone icon */}
+              {/* Secondary CTA (CALL SURAT DESK) */}
               <a
                 href={`tel:${SWASTIK_INFO.phoneRaw}`}
                 className="inline-flex items-center gap-2.5 text-[#111827] hover:text-[#D97706] text-xs font-semibold tracking-[0.14em] uppercase transition-colors px-4 py-3 border border-transparent hover:border-stone-300"
@@ -133,7 +158,6 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
                 <PhoneIcon className="w-4 h-4 text-[#D97706]" />
                 <span>Call Surat Desk</span>
               </a>
-
             </motion.div>
 
           </div>
@@ -156,7 +180,13 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
       <section className="relative py-16 md:py-24 bg-white text-neutral-950 border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="max-w-3xl space-y-4">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl space-y-4"
+          >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
               <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
               Official Surat Taxi & Outstation Fleet Service
@@ -169,12 +199,18 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
               Travel comfortably between Surat, Mumbai Airport, Ahmedabad, and the Statue of Unity. Sanitized vehicles, background-checked chauffeurs, direct Fastag digital billing, and genuine 24/7 human dispatch.
             </p>
-          </div>
+          </motion.div>
 
           {/* 4 Clean Value Points Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-8">
             
-            <div className="p-5 rounded-xl bg-[#F7F5EE]/60 hover:bg-[#F7F5EE] border border-stone-200 transition-colors flex items-start gap-3.5 shadow-sm">
+            <motion.div 
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="p-5 rounded-xl bg-[#F7F5EE]/60 hover:bg-[#F7F5EE] border border-stone-200 transition-all hover:shadow-md flex items-start gap-3.5 shadow-2xs"
+            >
               <div className="p-1 rounded-md bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
                 <CheckIcon className="w-4 h-4" />
               </div>
@@ -182,9 +218,15 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
                 <h3 className="text-sm font-bold text-neutral-950">Doorstep Pickup Across Surat</h3>
                 <p className="text-xs text-slate-600 mt-1 font-medium leading-relaxed">Adajan, Vesu, Ring Road, Varachha & Pal</p>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="p-5 rounded-xl bg-[#F7F5EE]/60 hover:bg-[#F7F5EE] border border-stone-200 transition-colors flex items-start gap-3.5 shadow-sm">
+            <motion.div 
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="p-5 rounded-xl bg-[#F7F5EE]/60 hover:bg-[#F7F5EE] border border-stone-200 transition-all hover:shadow-md flex items-start gap-3.5 shadow-2xs"
+            >
               <div className="p-1 rounded-md bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
                 <CheckIcon className="w-4 h-4" />
               </div>
@@ -192,9 +234,15 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
                 <h3 className="text-sm font-bold text-neutral-950">Zero Surge Guarantee</h3>
                 <p className="text-xs text-slate-600 mt-1 font-medium leading-relaxed">No weather spikes or festival multipliers</p>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="p-5 rounded-xl bg-[#F7F5EE]/60 hover:bg-[#F7F5EE] border border-stone-200 transition-colors flex items-start gap-3.5 shadow-sm">
+            <motion.div 
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="p-5 rounded-xl bg-[#F7F5EE]/60 hover:bg-[#F7F5EE] border border-stone-200 transition-all hover:shadow-md flex items-start gap-3.5 shadow-2xs"
+            >
               <div className="p-1 rounded-md bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
                 <CheckIcon className="w-4 h-4" />
               </div>
@@ -202,9 +250,15 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
                 <h3 className="text-sm font-bold text-neutral-950">Fastag Passthrough Billing</h3>
                 <p className="text-xs text-slate-600 mt-1 font-medium leading-relaxed">Transparent tolls verified with electronic receipts</p>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="p-5 rounded-xl bg-[#F7F5EE]/60 hover:bg-[#F7F5EE] border border-stone-200 transition-colors flex items-start gap-3.5 shadow-sm">
+            <motion.div 
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="p-5 rounded-xl bg-[#F7F5EE]/60 hover:bg-[#F7F5EE] border border-stone-200 transition-all hover:shadow-md flex items-start gap-3.5 shadow-2xs"
+            >
               <div className="p-1 rounded-md bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
                 <CheckIcon className="w-4 h-4" />
               </div>
@@ -212,12 +266,18 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
                 <h3 className="text-sm font-bold text-neutral-950">Commercial RTO Tourist Plates</h3>
                 <p className="text-xs text-slate-600 mt-1 font-medium leading-relaxed">Fully licensed yellow plate interstate fleets</p>
               </div>
-            </div>
+            </motion.div>
 
           </div>
 
           {/* Action CTAs & Office Line */}
-          <div className="flex flex-wrap items-center gap-3 pt-8">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="flex flex-wrap items-center gap-3 pt-8"
+          >
             <a
               href={SWASTIK_INFO.whatsappUrl}
               target="_blank"
@@ -245,7 +305,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
               <span>View Tariffs</span>
               <ArrowRightIcon className="w-3.5 h-3.5 text-slate-500" />
             </button>
-          </div>
+          </motion.div>
 
           {/* Office Address Location Line */}
           <div className="mt-8 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-600">

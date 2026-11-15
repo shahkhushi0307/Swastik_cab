@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { OUTSTATION_ROUTES } from '../lib/data';
 import { WhatsAppIcon, ArrowRightIcon, MapPinIcon } from './BrandIcons';
 
@@ -14,7 +15,13 @@ export const OutstationBento: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4"
+        >
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded">
               Corridors & Local City Routes
@@ -57,14 +64,18 @@ export const OutstationBento: React.FC = () => {
               Surat Local (6)
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {/* 2-Column or 3-Column Clean Flat Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredRoutes.map((route, idx) => (
-            <div
+            <motion.div
               key={route.id}
-              className="bg-slate-50 hover:bg-white rounded-xl p-5 border border-slate-200 hover:border-amber-400 shadow-2xs hover:shadow-xs transition-colors flex flex-col justify-between"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: (idx % 6) * 0.08 }}
+              className="bg-slate-50 hover:bg-white rounded-xl p-5 border border-slate-200 hover:border-amber-400 shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between"
             >
               <div>
                 {/* Header Badge */}
@@ -141,7 +152,7 @@ export const OutstationBento: React.FC = () => {
                 <span>Inquire This Route</span>
                 <ArrowRightIcon className="w-3.5 h-3.5" />
               </a>
-            </div>
+            </motion.div>
           ))}
         </div>
 

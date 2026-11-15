@@ -1,6 +1,7 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { SWASTIK_INFO } from '../lib/data';
-import { WhatsAppIcon, PhoneIcon, MapPinIcon, ExternalLinkIcon } from './BrandIcons';
+import { WhatsAppIcon, PhoneIcon, MapPinIcon, ExternalLinkIcon, StarIcon } from './BrandIcons';
 
 export const LocationMapSection: React.FC = () => {
   return (
@@ -8,7 +9,13 @@ export const LocationMapSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="max-w-3xl mb-8">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="max-w-3xl mb-8"
+        >
           <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded">
             Our Official Location
           </span>
@@ -18,12 +25,18 @@ export const LocationMapSection: React.FC = () => {
           <p className="text-slate-600 text-sm mt-1">
             Headquartered in Deladva Gam, Surat. Fast vehicle dispatch to Dindoli, Ring Road, Vesu, and Adajan.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Left: Office Address & Contact Card */}
-          <div className="lg:col-span-5 bg-white rounded-xl p-6 border border-slate-200 shadow-2xs flex flex-col justify-between">
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-5 bg-white rounded-xl p-6 border border-slate-200 shadow-2xs flex flex-col justify-between"
+          >
             <div className="space-y-5">
               
               <div className="space-y-1.5">
@@ -61,6 +74,17 @@ export const LocationMapSection: React.FC = () => {
               {/* Direct Dial & Map Action Buttons */}
               <div className="space-y-2 pt-1">
                 <a
+                  href={SWASTIK_INFO.googleReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs uppercase tracking-wider border border-amber-300 transition-colors"
+                >
+                  <StarIcon className="w-4 h-4 text-amber-700" />
+                  <span>Rate Swastik Cab on Google</span>
+                  <ExternalLinkIcon className="w-3.5 h-3.5 ml-1 text-amber-700" />
+                </a>
+
+                <a
                   href={SWASTIK_INFO.googleMapsShareUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -95,10 +119,16 @@ export const LocationMapSection: React.FC = () => {
             <p className="text-[11px] text-slate-400 pt-4 mt-4 border-t border-slate-100">
               Pickups arranged from all Surat railway stations, Surat Airport (STV), and residential societies.
             </p>
-          </div>
+          </motion.div>
 
           {/* Right: Embedded Google Map */}
-          <div className="lg:col-span-7 bg-white rounded-xl p-2 border border-slate-200 shadow-2xs overflow-hidden min-h-[360px] flex flex-col">
+          <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-7 bg-white rounded-xl p-2 border border-slate-200 shadow-2xs overflow-hidden min-h-[360px] flex flex-col"
+          >
             <div className="w-full h-full rounded-lg overflow-hidden relative border border-slate-100 flex-1 min-h-[350px]">
               <iframe
                 title="Swastik Cab Office Location on Google Maps"
@@ -112,7 +142,7 @@ export const LocationMapSection: React.FC = () => {
                 className="w-full h-full"
               />
             </div>
-          </div>
+          </motion.div>
 
         </div>
 

@@ -8,6 +8,7 @@ export const SWASTIK_INFO = {
   whatsappUrl: "https://wa.me/919173307039?text=Hello%20Swastik%20Cab%2C%20I%20would%20like%20to%20inquire%20about%20your%20cab%20services.",
   address: "Maa Anandi Township, Royal Star Township, Maa Krupa Society, Deladva Gam, Surat, Gujarat 394210",
   googleMapsShareUrl: "https://share.google/NZ37qkdeiIkD5dtkm",
+  googleReviewUrl: "https://g.page/r/CdSApao1kW2yEAE/review",
   googleMapsEmbedQuery: "Maa+Anandi+Township+Royal+Star+Township+Maa+Krupa+Society+Deladva+Gam+Surat+Gujarat+394210",
   domain: "https://swastikcab.com",
   features: [

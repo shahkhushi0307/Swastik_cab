@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { TRUST_PILLARS, SWASTIK_INFO } from '../lib/data';
 import { ShieldIcon, PhoneIcon } from './BrandIcons';
 
@@ -8,7 +9,13 @@ export const SafetyTrust: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="max-w-3xl mb-10">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="max-w-3xl mb-10"
+        >
           <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded">
             Safety & Standards
           </span>
@@ -18,14 +25,18 @@ export const SafetyTrust: React.FC = () => {
           <p className="text-slate-600 text-sm mt-1">
             Swastik Cab works with full-time, vetted chauffeurs committed to highway safety and reliable service across South Gujarat.
           </p>
-        </div>
+        </motion.div>
 
         {/* 4 Trust Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {TRUST_PILLARS.map((item) => (
-            <div
+          {TRUST_PILLARS.map((item, idx) => (
+            <motion.div
               key={item.title}
-              className="bg-white rounded-xl p-5 border border-slate-200 shadow-2xs flex flex-col justify-between"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: idx * 0.1 }}
+              className="bg-white rounded-xl p-5 border border-slate-200 hover:border-amber-400 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -44,7 +55,7 @@ export const SafetyTrust: React.FC = () => {
                   {item.desc}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
