@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { SWASTIK_INFO } from '../lib/data';
 import { WhatsAppIcon, PhoneIcon, ArrowRightIcon, CheckIcon, MapPinIcon } from './BrandIcons';
 
@@ -12,110 +13,138 @@ export const Hero: React.FC<HeroProps> = ({ onExploreFleet, onInquireClick }) =>
     <div className="relative bg-[#F7F5EE] text-slate-900 overflow-hidden">
       
       {/* =========================================================================
-          1. FULL-BLEED LUXURY AUTOMOTIVE HERO (100VH) — STUDIO-GRADE STUDIO HERO
+          1. FULL-BLEED LUXURY AUTOMOTIVE HERO — TAPI RIVERFRONT, SURAT
           ========================================================================= */}
-      <section className="relative w-full h-screen min-h-[700px] flex items-center overflow-hidden bg-[#F7F5EE] select-none">
+      <section className="relative w-full min-h-[88vh] lg:h-[calc(100vh-76px)] flex items-center overflow-hidden bg-[#F7F5EE] select-none">
         
-        {/* Unified Background: Cohesive sunlit waterfront plaza with firmly grounded Innova Crysta & Dzire */}
+        {/* Single-Frame Ultra-HD Background: Tapi Riverfront Surat, Cable Bridge, Kia Carens & Dzire */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/assets/swastik-hero-studio.jpg"
-            alt="Swastik Cab Verified Luxury Fleet - Toyota Innova Crysta & Maruti Suzuki Dzire"
-            className="w-full h-full object-cover object-right md:object-center transform scale-100 transition-transform duration-1000 ease-out pointer-events-none"
+            src="/images/swastik-hero-surat.webp"
+            alt="Swastik Cab Verified Fleet at Tapi Riverfront Promenade overlooking Surat Cable-Stayed Bridge"
+            className="w-full h-full object-cover object-right md:object-center pointer-events-none"
             loading="eager"
             fetchPriority="high"
           />
         </div>
 
-        {/* Desktop Left-to-Right Smooth Warm-Ivory Wash */}
+        {/* Desktop Left-to-Right Warm Ivory Wash Gradient */}
         <div 
           className="hidden md:block absolute inset-0 z-10 pointer-events-none"
           style={{
-            background: 'linear-gradient(90deg, #F7F5EE 0%, #F7F5EE 32%, rgba(247, 245, 238, 0.85) 48%, rgba(247, 245, 238, 0) 72%)'
+            background: 'linear-gradient(90deg, #F7F5EE 0%, #F7F5EE 30%, rgba(247, 245, 238, 0.88) 46%, rgba(247, 245, 238, 0) 70%)'
           }}
         />
 
-        {/* Mobile Bottom-to-Top Warm Gradient Overlay */}
+        {/* Mobile Bottom/Top Ivory Fade */}
         <div 
           className="block md:hidden absolute inset-0 z-10 pointer-events-none"
           style={{
-            background: 'linear-gradient(180deg, rgba(247,245,238,0.15) 0%, rgba(247,245,238,0.85) 42%, #F7F5EE 88%)'
+            background: 'linear-gradient(180deg, rgba(247,245,238,0.2) 0%, rgba(247,245,238,0.75) 35%, #F7F5EE 82%)'
           }}
         />
 
-        {/* Top Smooth Transition under Navbar */}
-        <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-[#F7F5EE]/95 to-transparent z-10 pointer-events-none" />
+        {/* Seamless Blend under #F7F5EE Top Navigation Bar */}
+        <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-[#F7F5EE] via-[#F7F5EE]/70 to-transparent z-10 pointer-events-none" />
 
-        {/* Left Column Content Layer (Crisp, High Contrast & Vertically Balanced) */}
+        {/* Left Column Content Layer (Vertically Centered, Max-W-XL) */}
         <div className="relative z-20 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full flex flex-col justify-center h-full pt-20 pb-16">
           
           <div className="max-w-xl lg:max-w-2xl flex flex-col items-start text-left space-y-4 md:space-y-6">
             
-            {/* 1. Eyebrow Text: Warm amber-gold (#D97706), 13px, letter-spacing: 0.25em, bold uppercase */}
-            <span 
-              className="text-[#D97706] text-[13px] font-sans font-bold uppercase tracking-[0.25em] block leading-none"
-              style={{ letterSpacing: '0.25em' }}
+            {/* 1. Eyebrow: S W A S T I K   C A B (13px, tracking-[0.28em], bold in #D97706) */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
             >
-              S W A S T I K &nbsp; C A B
-            </span>
+              <span 
+                className="text-[#D97706] text-[13px] font-sans font-bold uppercase tracking-[0.28em] block leading-none"
+                style={{ letterSpacing: '0.28em' }}
+              >
+                S W A S T I K &nbsp; C A B
+              </span>
+            </motion.div>
 
-            {/* 2. Display Heading: Deep obsidian charcoal (#111827), oversized editorial serif, tight line-height (0.95) */}
-            <h1 
-              className="font-serif font-black text-[#111827] text-7xl sm:text-8xl md:text-[124px] lg:text-[144px] leading-[0.95] tracking-tight m-0 p-0 drop-shadow-sm select-none"
-              style={{
-                fontFamily: 'Playfair Display, "Fraunces", Didot, "Cinzel", "Bodoni MT", Georgia, serif',
-                lineHeight: 0.95
-              }}
+            {/* 2. Hero Display Title: No.1 (120px to 148px desktop / 76px mobile, editorial serif, leading-[0.92], #111827) */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
             >
-              No.1
-            </h1>
+              <h1 
+                className="font-serif font-black text-[#111827] text-7xl sm:text-8xl md:text-[128px] lg:text-[148px] leading-[0.92] tracking-tight m-0 p-0 drop-shadow-sm select-none"
+                style={{
+                  fontFamily: 'Playfair Display, "Fraunces", Didot, "Cinzel", "Bodoni MT", Georgia, serif',
+                  lineHeight: 0.92
+                }}
+              >
+                No.1
+              </h1>
+            </motion.div>
 
-            {/* 3. Primary Subtitle: Rich slate (#1F2937), 24px, medium weight */}
-            <h2 className="text-[#1F2937] text-xl sm:text-2xl md:text-[24px] font-sans font-medium tracking-normal leading-snug">
-              Your Trusted Travel Partner
-            </h2>
+            {/* 3. Primary Subtitle: Your Trusted Travel Partner (24px–28px, medium, #1F2937) */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3, ease: 'easeOut' }}
+            >
+              <h2 className="text-[#1F2937] text-xl sm:text-2xl md:text-[26px] lg:text-[28px] font-sans font-medium tracking-normal leading-snug">
+                Your Trusted Travel Partner
+              </h2>
+            </motion.div>
 
-            {/* 4. Pricing Subtext: Muted charcoal (#4B5563) with ₹12/km* highlighted in #D97706 */}
-            <p className="text-[#4B5563] text-sm sm:text-base md:text-[16px] font-sans font-normal tracking-wide">
-              Premium cab service starting at <span className="font-bold text-[#D97706]">₹12/km*</span>
-            </p>
+            {/* 4. Pricing Subtext: Premium cab service starting at ₹12/km* (16px, #4B5563 with ₹12/km* in #D97706) */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4, ease: 'easeOut' }}
+            >
+              <p className="text-[#4B5563] text-sm sm:text-base md:text-[16px] font-sans font-normal tracking-wide">
+                Premium cab service starting at <span className="font-bold text-[#D97706]">₹12/km*</span>
+              </p>
+            </motion.div>
 
             {/* 5. Brand-Aligned Action Buttons */}
-            <div className="pt-2 sm:pt-4 flex flex-wrap items-center gap-4">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.5, ease: 'easeOut' }}
+              className="pt-2 sm:pt-4 flex flex-wrap items-center gap-4"
+            >
               
-              {/* Primary CTA (BOOK NOW): Solid dark charcoal (#111827) with #F59E0B hover transition */}
+              {/* Primary CTA (BOOK NOW): Sharp-cornered luxury button (bg-[#111827] text-white px-10 py-4 text-xs font-semibold tracking-[0.18em]) */}
               <button
                 type="button"
                 onClick={onInquireClick}
-                className="group relative inline-flex items-center justify-center bg-[#111827] hover:bg-[#F59E0B] text-white hover:text-neutral-950 text-[14px] font-bold tracking-widest uppercase transition-all duration-300 ease-out shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.99]"
+                className="group relative inline-flex items-center justify-center bg-[#111827] hover:bg-[#F59E0B] text-white hover:text-[#111827] px-10 py-4 text-xs font-semibold tracking-[0.18em] uppercase transition-all duration-300 ease-out shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.99]"
                 style={{
-                  padding: '14px 42px',
                   borderRadius: '0px'
                 }}
               >
                 <span>Book Now</span>
               </button>
 
-              {/* Secondary CTA (CALL SURAT DESK): Clean text/outline link with warm gold phone icon */}
+              {/* Secondary CTA (CALL SURAT DESK): Interactive link (tel:+919173307039) with warm amber phone icon */}
               <a
                 href={`tel:${SWASTIK_INFO.phoneRaw}`}
-                className="inline-flex items-center gap-2.5 text-[#111827] hover:text-[#D97706] text-xs font-bold uppercase tracking-wider transition-colors px-4 py-3 rounded-none border border-transparent hover:border-stone-300"
+                className="inline-flex items-center gap-2.5 text-[#111827] hover:text-[#D97706] text-xs font-semibold tracking-[0.14em] uppercase transition-colors px-4 py-3 border border-transparent hover:border-stone-300"
               >
                 <PhoneIcon className="w-4 h-4 text-[#D97706]" />
                 <span>Call Surat Desk</span>
               </a>
 
-            </div>
+            </motion.div>
 
           </div>
 
         </div>
 
-        {/* Bottom Scroll Indicator (Cleanly centered with subtle light backdrop so it never overlaps the car bumper) */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-sm border border-stone-200/80 shadow-sm opacity-80 hover:opacity-100 transition-opacity">
-          <span className="text-[10px] uppercase tracking-widest text-[#374151] font-sans font-bold">Scroll to explore</span>
-          <div className="w-3.5 h-6 border border-[#374151] rounded-full flex justify-center p-0.5">
-            <div className="w-1 h-1.5 bg-[#374151] rounded-full animate-bounce" />
+        {/* Scroll Indicator: Minimal mouse icon centered cleanly in a frosted ivory pill */}
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 px-4 py-1.5 rounded-full bg-[#F7F5EE]/85 backdrop-blur-sm border border-stone-200/80 shadow-sm opacity-90 hover:opacity-100 transition-opacity">
+          <span className="text-[10px] uppercase tracking-[0.2em] text-[#374151] font-sans font-bold">Scroll to explore</span>
+          <div className="w-3.5 h-5 border border-[#374151] rounded-full flex justify-center p-0.5">
+            <div className="w-1 h-1 bg-[#374151] rounded-full animate-bounce" />
           </div>
         </div>
 
