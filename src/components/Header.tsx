@@ -59,19 +59,19 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between flex-nowrap">
           
           {/* Logo (Fully clickable) */}
           <button
             type="button"
             onClick={() => handleItemClick('home')}
-            className="flex items-center gap-3 text-left focus:outline-none group"
+            className="flex items-center gap-3 text-left focus:outline-none group shrink-0"
             aria-label="Swastik Cabs Home"
           >
             <SwastikBrandLogo className="w-10 h-10 sm:w-11 sm:h-11 group-hover:scale-105 transition-transform" />
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-lg sm:text-xl tracking-tight text-neutral-950 font-sans leading-none">
+                <span className="font-extrabold text-lg sm:text-xl tracking-tight text-neutral-950 font-sans leading-none whitespace-nowrap">
                   Swastik <span className="text-amber-500">Cab</span>
                 </span>
               </div>
@@ -79,7 +79,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1">
+          <nav className="hidden lg:flex items-center space-x-1 shrink-0 flex-nowrap">
             {navItems.map((item) => {
               if (item.hasDropdown) {
                 return (
@@ -87,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
                     {({ open }) => (
                       <>
                         <Popover.Button
-                          className={`px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors flex items-center gap-1 focus:outline-none ${
+                          className={`px-3 py-2 text-sm font-semibold rounded-lg transition-colors flex items-center gap-1 focus:outline-none whitespace-nowrap ${
                             open ? 'text-neutral-950 bg-slate-100' : 'text-slate-700 hover:text-neutral-950 hover:bg-slate-50'
                           }`}
                         >
@@ -137,7 +137,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
                   key={item.name}
                   type="button"
                   onClick={() => handleItemClick(item.target)}
-                  className={`px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
+                  className={`px-3 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
                     isActive ? 'text-neutral-950 bg-amber-100 font-bold' : 'text-slate-700 hover:text-neutral-950 hover:bg-slate-100'
                   }`}
                 >
@@ -148,23 +148,23 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
           </nav>
 
           {/* Right Direct Inquiry & Auth CTAs */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2.5 shrink-0 flex-nowrap">
             <a
               href={`tel:${SWASTIK_INFO.phoneRaw}`}
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-neutral-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-neutral-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors whitespace-nowrap shrink-0"
               title="Call Dispatch"
             >
-              <Phone className="w-3.5 h-3.5 text-neutral-900" />
-              <span>{SWASTIK_INFO.phone}</span>
+              <Phone className="w-3.5 h-3.5 text-neutral-900 shrink-0" />
+              <span className="whitespace-nowrap">{SWASTIK_INFO.phone}</span>
             </a>
 
             <a
               href={SWASTIK_INFO.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-neutral-950 bg-amber-400 hover:bg-amber-300 border border-amber-500 shadow-sm transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-neutral-950 bg-amber-400 hover:bg-amber-300 border border-amber-500 shadow-sm transition-colors whitespace-nowrap shrink-0"
             >
-              <WhatsAppIcon className="w-4 h-4 text-emerald-800" />
+              <WhatsAppIcon className="w-4 h-4 text-emerald-800 shrink-0" />
               <span>Inquiry</span>
             </a>
 
@@ -173,22 +173,22 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
               <button
                 type="button"
                 onClick={() => handleItemClick('profile')}
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-neutral-950 bg-white border border-slate-300 hover:border-amber-400 shadow-2xs transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-neutral-950 bg-white border border-slate-300 hover:border-amber-400 shadow-2xs transition-all whitespace-nowrap shrink-0"
                 title="View Profile & Settings"
               >
-                <div className="w-5 h-5 rounded-full bg-amber-400 text-neutral-950 text-[10px] font-black flex items-center justify-center">
+                <div className="w-5 h-5 rounded-full bg-amber-400 text-neutral-950 text-[10px] font-black flex items-center justify-center shrink-0">
                   {user?.name?.[0] || 'U'}
                 </div>
-                <span className="hidden md:inline">{user?.name?.split(' ')[0]}</span>
+                <span className="hidden md:inline whitespace-nowrap">{user?.name?.split(' ')[0]}</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-neutral-950 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-neutral-950 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors whitespace-nowrap shrink-0"
               >
-                <User className="w-3.5 h-3.5" />
-                <span>Sign In</span>
+                <User className="w-3.5 h-3.5 shrink-0" />
+                <span className="whitespace-nowrap">Sign In</span>
               </button>
             )}
           </div>
