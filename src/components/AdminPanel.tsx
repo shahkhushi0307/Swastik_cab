@@ -1,0 +1,536 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { useAppConfig } from '../lib/AppConfigContext';
+import { useAuth } from '../lib/AuthContext';
+import { 
+  SwastikBrandLogo, 
+  HomeIcon as Home, 
+  CheckIcon
+} from './BrandIcons';
+
+interface AdminPanelProps {
+  onGoHome: () => void;
+}
+
+export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
+  const { user } = useAuth();
+  const { 
+    fleetItems, 
+    updateFleetItem, 
+    resetFleetItems,
+    faqItems, 
+    updateFaqItem, 
+    addFaqItem,
+    deleteFaqItem,
+    metrics, 
+    updateMetrics,
+    events,
+    totalVisitors,
+    totalSignups,
+    totalLogins,
+    clearAnalytics
+  } = useAppConfig();
+
+  const [activeTab, setActiveTab] = useState<'overview' | 'fleet' | 'faqs' | 'metrics'>('overview');
+  const [saveToast, setSaveToast] = useState<string | null>(null);
+
+  // New FAQ Form State
+  const [newQuestion, setNewQuestion] = useState('');
+  const [newBlufAnswer, setNewBlufAnswer] = useState('');
+  const [newSupporting, setNewSupporting] = useState('');
+  const [showAddFaqModal, setShowAddFaqModal] = useState(false);
+
+  const showNotification = (msg: string) => {
+    setSaveToast(msg);
+    setTimeout(() => setSaveToast(null), 3000);
+  };
+
+  const handleAddNewFaq = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newQuestion.trim() || !newBlufAnswer.trim()) return;
+    addFaqItem({
+      id: `faq-${Date.now()}`,
+      question: newQuestion.trim(),
+      blufAnswer: newBlufAnswer.trim(),
+      supportingText: newSupporting.trim() || undefined,
+      inquiryPayload: `Hello Swastik Cab, inquiry about: ${newQuestion.trim()}`,
+    });
+    setNewQuestion('');
+    setNewBlufAnswer('');
+    setNewSupporting('');
+    setShowAddFaqModal(false);
+    showNotification('New FAQ added successfully!');
+  };
+
+  return (
+    <div className="pt-24 pb-20 min-h-screen bg-[#F7F5EE] text-slate-800 font-sans">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        
+        {/* Toast Notification */}
+        {saveToast && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed top-6 right-6 z-50 bg-neutral-950 text-white px-5 py-3 rounded-2xl shadow-xl border border-amber-400 flex items-center gap-2.5 text-xs font-bold"
+          >
+            <CheckIcon className="w-4 h-4 text-amber-400" />
+            <span>{saveToast}</span>
+          </motion.div>
+        )}
+
+        {/* Top Header */}
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <SwastikBrandLogo className="w-12 h-12" />
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="text-2xl font-black text-neutral-950 tracking-tight">
+                  Swastik Cab Admin Console
+                </h1>
+                <span className="bg-amber-400 text-neutral-950 text-[10px] font-black uppercase px-2 py-0.5 rounded-full">
+                  Admin
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Logged in as <strong className="text-slate-800">{user?.email || 'admin@swastikcab.com'}</strong> • Live sync enabled
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onGoHome}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-colors border border-slate-300"
+            >
+              <Home className="w-4 h-4 text-amber-600" />
+              <span>View Live Website</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Navigation Tabs */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-300/80">
+          {[
+            { id: 'overview', label: 'Traffic & Activity' },
+            { id: 'fleet', label: 'Fleet Pricing & Car Images' },
+            { id: 'faqs', label: 'Manage FAQs & Answers' },
+            { id: 'metrics', label: 'Trust Numbers & Metrics' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id as any)}
+              className={`px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all whitespace-nowrap ${
+                activeTab === tab.id
+                  ? 'bg-neutral-950 text-white shadow-sm'
+                  : 'bg-white text-slate-600 hover:text-neutral-950 border border-slate-200 hover:bg-slate-50'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* TAB 1: OVERVIEW & TRAFFIC */}
+        {activeTab === 'overview' && (
+          <div className="space-y-6">
+            {/* Stat Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Total Website Visitors</span>
+                <span className="text-3xl font-black font-mono text-neutral-950 block mt-2">{totalVisitors.toLocaleString()}</span>
+                <span className="text-[11px] text-emerald-700 font-bold mt-1 inline-block">↑ Live active tracking</span>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">User Logins</span>
+                <span className="text-3xl font-black font-mono text-neutral-950 block mt-2">{totalLogins.toLocaleString()}</span>
+                <span className="text-[11px] text-amber-700 font-bold mt-1 inline-block">Verified rider sessions</span>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Rider Signups</span>
+                <span className="text-3xl font-black font-mono text-neutral-950 block mt-2">{totalSignups.toLocaleString()}</span>
+                <span className="text-[11px] text-emerald-700 font-bold mt-1 inline-block">New accounts created</span>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Google Rating</span>
+                <span className="text-3xl font-black font-mono text-amber-500 block mt-2">5.0 ★</span>
+                <span className="text-[11px] text-slate-500 font-bold mt-1 inline-block">16 Verified Reviews</span>
+              </div>
+            </div>
+
+            {/* Live Event Stream */}
+            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-2xs space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-black text-neutral-950">Live Traffic & Auth Log</h3>
+                  <p className="text-xs text-slate-500">Real-time visitor visits, logins, signups, and route inquiries.</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={clearAnalytics}
+                  className="text-xs text-slate-400 hover:text-rose-600 underline"
+                >
+                  Clear logs
+                </button>
+              </div>
+
+              <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto">
+                {events.length === 0 ? (
+                  <p className="text-xs text-slate-400 py-4">No events logged yet.</p>
+                ) : (
+                  events.map((ev) => (
+                    <div key={ev.id} className="py-3 flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-3">
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${
+                          ev.type === 'login' ? 'bg-amber-100 text-amber-900' :
+                          ev.type === 'signup' ? 'bg-emerald-100 text-emerald-900' :
+                          ev.type === 'inquiry' ? 'bg-purple-100 text-purple-900' :
+                          'bg-slate-100 text-slate-700'
+                        }`}>
+                          {ev.type}
+                        </span>
+                        <span className="font-medium text-slate-800">{ev.meta || ev.userEmail || 'Active session'}</span>
+                      </div>
+                      <span className="text-slate-400 font-mono text-[11px]">{ev.timestamp}</span>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: FLEET PRICING & CAR IMAGES */}
+        {activeTab === 'fleet' && (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-xl font-black text-neutral-950">Vehicle Fleet, Pricing & Card Images</h3>
+                <p className="text-xs text-slate-500">Edit per-km rates, min km/day, or replace car image URLs live across the entire website.</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  resetFleetItems();
+                  showNotification('Reset fleet cards to default values!');
+                }}
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 border border-slate-300"
+              >
+                Reset to Default
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {fleetItems.map((vehicle) => (
+                <div key={vehicle.id} className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs space-y-4">
+                  {/* Image Preview & URL */}
+                  <div className="space-y-2">
+                    <div className="h-40 rounded-xl bg-slate-100 overflow-hidden relative border border-slate-200">
+                      <img
+                        src={vehicle.imageUrl}
+                        alt={vehicle.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          // Fallback placeholder
+                          (e.currentTarget as HTMLImageElement).src = '/images/swastik-hero-surat.webp';
+                        }}
+                      />
+                      <span className="absolute top-2 left-2 bg-neutral-950 text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                        {vehicle.tag}
+                      </span>
+                    </div>
+
+                    <div>
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                        Car Photo URL / Path
+                      </label>
+                      <input
+                        type="text"
+                        value={vehicle.imageUrl}
+                        onChange={(e) => {
+                          updateFleetItem(vehicle.id, { imageUrl: e.target.value });
+                        }}
+                        className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:border-amber-400 font-mono"
+                        placeholder="https://... or /assets/car.jpg"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Name & Rate Settings */}
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                        Vehicle Name
+                      </label>
+                      <input
+                        type="text"
+                        value={vehicle.name}
+                        onChange={(e) => updateFleetItem(vehicle.id, { name: e.target.value })}
+                        className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:border-amber-400 font-bold"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                        Rate Per KM
+                      </label>
+                      <input
+                        type="text"
+                        value={vehicle.ratePerKm}
+                        onChange={(e) => updateFleetItem(vehicle.id, { ratePerKm: e.target.value })}
+                        className="w-full px-3 py-2 text-xs rounded-xl border border-amber-300 bg-amber-50/50 focus:bg-white focus:outline-none focus:border-amber-500 font-mono font-bold text-amber-950"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                        Min KM / Day
+                      </label>
+                      <input
+                        type="text"
+                        value={vehicle.minKm}
+                        onChange={(e) => updateFleetItem(vehicle.id, { minKm: e.target.value })}
+                        className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:border-amber-400 font-mono text-xs"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                        Badge Tag
+                      </label>
+                      <input
+                        type="text"
+                        value={vehicle.tag}
+                        onChange={(e) => updateFleetItem(vehicle.id, { tag: e.target.value })}
+                        className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:border-amber-400 text-xs"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => showNotification(`Updated ${vehicle.name} card!`)}
+                    className="w-full py-2.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors"
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: MANAGE FAQS */}
+        {activeTab === 'faqs' && (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-xl font-black text-neutral-950">Frequently Asked Questions (AEO Answers)</h3>
+                <p className="text-xs text-slate-500">Edit, add, or remove questions and direct voice-search answers.</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAddFaqModal(true)}
+                className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider shadow-xs"
+              >
+                + Add New FAQ
+              </button>
+            </div>
+
+            {/* Add FAQ Form Modal */}
+            {showAddFaqModal && (
+              <form onSubmit={handleAddNewFaq} className="bg-white p-6 rounded-2xl border border-amber-300 shadow-md space-y-4">
+                <h4 className="font-extrabold text-sm text-neutral-950">Create New Voice FAQ</h4>
+                <div>
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Question</label>
+                  <input
+                    type="text"
+                    value={newQuestion}
+                    onChange={(e) => setNewQuestion(e.target.value)}
+                    placeholder="e.g., Do you provide baby seats?"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Direct Answer (BLUF)</label>
+                  <textarea
+                    rows={2}
+                    value={newBlufAnswer}
+                    onChange={(e) => setNewBlufAnswer(e.target.value)}
+                    placeholder="Yes, Swastik Cab provides baby seats on advance notice..."
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Supporting Details (Optional)</label>
+                  <textarea
+                    rows={2}
+                    value={newSupporting}
+                    onChange={(e) => setNewSupporting(e.target.value)}
+                    placeholder="Additional context or timing..."
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
+                  />
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="submit"
+                    className="px-4 py-2 rounded-xl bg-neutral-950 text-white font-bold text-xs uppercase tracking-wider"
+                  >
+                    Add FAQ
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowAddFaqModal(false)}
+                    className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs uppercase tracking-wider"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* List of FAQs */}
+            <div className="space-y-4">
+              {faqItems.map((faq, idx) => (
+                <div key={faq.id} className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">
+                      FAQ #{idx + 1}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        deleteFaqItem(faq.id);
+                        showNotification('FAQ removed.');
+                      }}
+                      className="text-xs text-rose-600 hover:text-rose-800 font-bold"
+                    >
+                      Delete
+                    </button>
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.question}
+                      onChange={(e) => updateFaqItem(faq.id, { question: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 font-bold focus:outline-none focus:border-amber-400"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                      Direct Answer (Voice & AI Extracted)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.blufAnswer}
+                      onChange={(e) => updateFaqItem(faq.id, { blufAnswer: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-amber-300 bg-amber-50/40 focus:outline-none focus:border-amber-500 leading-relaxed font-medium"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                      Supporting Context
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.supportingText || ''}
+                      onChange={(e) => updateFaqItem(faq.id, { supportingText: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 text-slate-700 focus:outline-none focus:border-amber-400"
+                    />
+                  </div>
+
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() => showNotification('FAQ updated!')}
+                      className="px-4 py-2 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider"
+                    >
+                      Save FAQ
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 4: TRUST NUMBERS & METRICS */}
+        {activeTab === 'metrics' && (
+          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-2xs space-y-6">
+            <div>
+              <h3 className="text-xl font-black text-neutral-950">Trust Numbers & Metric Badges</h3>
+              <p className="text-xs text-slate-500">
+                Update the official rating and trip volume figures shown in the GEO authority header card.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                  Overall Rating
+                </label>
+                <input
+                  type="text"
+                  value={metrics.rating}
+                  onChange={(e) => updateMetrics({ rating: e.target.value })}
+                  className="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 font-bold focus:outline-none focus:border-amber-400"
+                  placeholder="5.0/5.0"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                  Verified Reviews Text
+                </label>
+                <input
+                  type="text"
+                  value={metrics.reviewCount}
+                  onChange={(e) => updateMetrics({ reviewCount: e.target.value })}
+                  className="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 font-bold focus:outline-none focus:border-amber-400"
+                  placeholder="16+ Google Reviews"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                  Completed Trips
+                </label>
+                <input
+                  type="text"
+                  value={metrics.tripsCount}
+                  onChange={(e) => updateMetrics({ tripsCount: e.target.value })}
+                  className="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 font-bold focus:outline-none focus:border-amber-400"
+                  placeholder="25,000+ Trips Completed"
+                />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => showNotification('Trust numbers updated successfully!')}
+              className="px-5 py-2.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider"
+            >
+              Update Metrics Across Site
+            </button>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+};

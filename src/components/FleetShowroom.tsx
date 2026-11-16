@@ -1,16 +1,22 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import * as Tabs from '@radix-ui/react-tabs';
-import { FLEET_DATA } from '../lib/data';
+import { useAppConfig } from '../lib/AppConfigContext';
 import { WhatsAppIcon, ArrowRightIcon, CheckIcon } from './BrandIcons';
 
 export const FleetShowroom: React.FC = () => {
+  const { fleetItems } = useAppConfig();
   const [activeTab, setActiveTab] = useState<string>('All');
   const categories = ['All', 'Sedan', 'SUV', 'Luxury'];
 
   const filteredFleet = activeTab === 'All' 
-    ? FLEET_DATA 
-    : FLEET_DATA.filter((item) => item.category === activeTab);
+    ? fleetItems 
+    : fleetItems.filter((item) => {
+        if (activeTab === 'Sedan') return item.id.includes('dzire') || item.id.includes('etios');
+        if (activeTab === 'SUV') return item.id.includes('ertiga') || item.id.includes('carens');
+        if (activeTab === 'Luxury') return item.id.includes('crysta');
+        return true;
+      });
 
   return (
     <section id="fleet" className="py-16 md:py-20 bg-slate-50 border-b border-slate-200">
@@ -103,9 +109,8 @@ export const FleetShowroom: React.FC = () => {
 
                     {/* Specs info */}
                     <div className="flex flex-wrap gap-2 mb-3 text-xs font-medium text-slate-700">
-                      <span className="px-2 py-1 rounded bg-slate-100">{vehicle.seats}</span>
-                      <span className="px-2 py-1 rounded bg-slate-100">{vehicle.bags}</span>
-                      <span className="px-2 py-1 rounded bg-slate-100">{vehicle.ac}</span>
+                      <span className="px-2 py-1 rounded bg-slate-100 font-semibold">{vehicle.minKm}</span>
+                      <span className="px-2 py-1 rounded bg-slate-100 font-semibold">{vehicle.tag}</span>
                     </div>
 
                     <p className="text-xs text-slate-600 mb-4 leading-relaxed">
@@ -114,12 +119,22 @@ export const FleetShowroom: React.FC = () => {
 
                     {/* Features list */}
                     <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 text-xs text-slate-700">
-                      {vehicle.features.map((f) => (
-                        <div key={f} className="flex items-center gap-1.5">
-                          <CheckIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span className="truncate">{f}</span>
-                        </div>
-                      ))}
+                      <div className="flex items-center gap-1.5">
+                        <CheckIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span className="truncate">Commercial Permit</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <CheckIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span className="truncate">Fastag Digital Toll</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <CheckIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span className="truncate">Chilled Dual AC</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <CheckIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span className="truncate">Zero Surge Fare</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -128,7 +143,7 @@ export const FleetShowroom: React.FC = () => {
                 <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-1">
                   <motion.a
                     whileTap={{ scale: 0.98 }}
-                    href={`https://wa.me/919173307039?text=${encodeURIComponent(vehicle.inquiryMsg)}`}
+                    href={`https://wa.me/919173307039?text=${encodeURIComponent(`Hello Swastik Cab, I want to inquire about ${vehicle.name} (${vehicle.ratePerKm}).`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group/btn w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-neutral-950 hover:bg-amber-400 text-white hover:text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-sm hover:shadow-md active:scale-[0.98]"

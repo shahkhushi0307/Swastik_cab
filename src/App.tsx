@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AuthProvider } from './lib/AuthContext';
+import { AppConfigProvider, useAppConfig } from './lib/AppConfigContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { SeoGeoSections } from './components/SeoGeoSections';
@@ -16,15 +17,17 @@ import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { TermsAndConditions } from './components/TermsAndConditions';
 import { NotFoundPage } from './components/NotFoundPage';
 import { ProfileSettingsPage } from './components/ProfileSettingsPage';
+import { AdminPanel } from './components/AdminPanel';
 import { AuthModal } from './components/AuthModal';
 import { CookieConsent } from './components/CookieConsent';
 import { StickyMobileCTA } from './components/StickyMobileCTA';
 import { JsonLdSchema } from './components/JsonLdSchema';
 
 export function AppContent() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms' | 'profile' | '404'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms' | 'profile' | 'admin' | '404'>('home');
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'signup' | 'forgot'>('login');
+  const { trackEvent } = useAppConfig();
 
   const openAuth = (mode: 'login' | 'signup' | 'forgot' = 'login') => {
     setAuthModalMode(mode);
@@ -44,6 +47,11 @@ export function AppContent() {
     }
     if (target === 'profile') {
       setCurrentPage('profile');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (target === 'admin') {
+      setCurrentPage('admin');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -98,6 +106,10 @@ export function AppContent() {
         />
       )}
 
+      {currentPage === 'admin' && (
+        <AdminPanel onGoHome={() => handleNavClick('home')} />
+      )}
+
       {currentPage === '404' && (
         <NotFoundPage 
           onGoHome={() => handleNavClick('home')} 
@@ -134,7 +146,10 @@ export function AppContent() {
         isOpen={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
         initialMode={authModalMode}
-        onSuccess={() => handleNavClick('profile')}
+        onSuccess={() => {
+          trackEvent(authModalMode === 'signup' ? 'signup' : 'login', `User ${authModalMode} successfully`);
+          handleNavClick('profile');
+        }}
       />
 
       {/* 5. Cookie Consent Banner */}
@@ -149,7 +164,9 @@ export function AppContent() {
 export function App() {
   return (
     <AuthProvider>
-      <AppContent />
+      <AppConfigProvider>
+        <AppContent />
+      </AppConfigProvider>
     </AuthProvider>
   );
 }
