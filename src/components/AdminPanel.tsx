@@ -1,11 +1,15 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { useAppConfig } from '../lib/AppConfigContext';
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useAppConfig, FleetItemConfig } from '../lib/AppConfigContext';
 import { 
   SwastikBrandLogo, 
   HomeIcon as Home, 
   CheckIcon, 
-  LockIcon
+  LockIcon,
+  CloseIcon,
+  CheckIcon as CheckCircle,
+  WhatsAppIcon,
+  ArrowRightIcon
 } from './BrandIcons';
 
 interface AdminPanelProps {
@@ -30,7 +34,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     clearAnalytics
   } = useAppConfig();
 
-  // Admin Security Pin / Passcode simulation
+  // Admin Security Pin
   const [isAdminUnlocked, setIsAdminUnlocked] = useState<boolean>(() => {
     return sessionStorage.getItem('swastik_admin_unlocked') === 'true';
   });
@@ -49,6 +53,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
   // Filter & Search states
   const [carSearch, setCarSearch] = useState('');
 
+  // 2-STEP CONFIRMATION MODAL STATE FOR CAR IMAGE & DETAILS
+  const [pendingVehicle, setPendingVehicle] = useState<FleetItemConfig | null>(null);
+  const [previewStep, setPreviewStep] = useState<'idle' | 'step1_preview' | 'step2_confirmed'>('idle');
+
+  // File input ref for camera/gallery upload
+  const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
+
   const showNotification = (msg: string) => {
     setSaveToast(msg);
     setTimeout(() => setSaveToast(null), 3000);
@@ -56,7 +67,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
-    // Default pass key: 'admin' or '91733' (matching phone last 5 digits) or '1234'
     if (pinInput.trim() === 'admin' || pinInput.trim() === '91733' || pinInput.trim() === '1234') {
       setIsAdminUnlocked(true);
       sessionStorage.setItem('swastik_admin_unlocked', 'true');
@@ -69,6 +79,68 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
   const handleLockOut = () => {
     setIsAdminUnlocked(false);
     sessionStorage.removeItem('swastik_admin_unlocked');
+  };
+
+  // Direct Phone/Device Photo Upload (Base64 conversion with auto-compression)
+  const handlePhonePhotoUpload = (vehicleId: string, e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('Please select a valid image file (JPG, PNG, WebP).');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        // Compress canvas to ensure snappy rendering & avoid huge local storage
+        const canvas = document.createElement('canvas');
+        const MAX_WIDTH = 1200;
+        const scale = MAX_WIDTH / img.width;
+        canvas.width = img.width > MAX_WIDTH ? MAX_WIDTH : img.width;
+        canvas.height = img.width > MAX_WIDTH ? img.height * scale : img.height;
+
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL('image/webp', 0.82);
+          
+          const vehicle = fleetItems.find(v => v.id === vehicleId);
+          if (vehicle) {
+            // Trigger 2-Step Confirmation Flow directly with new uploaded photo!
+            setPendingVehicle({
+              ...vehicle,
+              imageUrl: compressedDataUrl
+            });
+            setPreviewStep('step1_preview');
+          }
+        }
+      };
+      img.src = event.target?.result as string;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // Trigger Confirmation Flow for Card
+  const initiateCardSave = (vehicle: FleetItemConfig) => {
+    setPendingVehicle(vehicle);
+    setPreviewStep('step1_preview');
+  };
+
+  // Step 2: Final Publish Live
+  const handleFinalConfirmLive = () => {
+    if (!pendingVehicle) return;
+    updateFleetItem(pendingVehicle.id, pendingVehicle);
+    setPreviewStep('idle');
+    setPendingVehicle(null);
+    showNotification(`✅ Successfully updated ${pendingVehicle.name} live on the website!`);
+  };
+
+  const handleCancelPreview = () => {
+    setPreviewStep('idle');
+    setPendingVehicle(null);
   };
 
   const handleAddNewFaq = (e: React.FormEvent) => {
@@ -173,6 +245,108 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
             <span>{saveToast}</span>
           </motion.div>
         )}
+
+        {/* 2-STEP CONFIRMATION MODAL (Step 1: Preview -> Step 2: Live Publish) */}
+        <AnimatePresence>
+          {previewStep === 'step1_preview' && pendingVehicle && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-amber-400 space-y-6 overflow-hidden"
+              >
+                {/* Modal Header */}
+                <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                  <div>
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded">
+                      Step 1 of 2 • Visual Card Preview
+                    </span>
+                    <h3 className="text-xl font-black text-neutral-950 tracking-tight mt-1">
+                      Review How It Looks Before Publishing
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCancelPreview}
+                    className="p-1 rounded-full text-slate-400 hover:text-neutral-950 hover:bg-slate-100"
+                  >
+                    <CloseIcon className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* EXACT LIVE CARD PREVIEW (Simulating the Showroom card) */}
+                <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                  <div className="bg-white rounded-xl border border-amber-400 shadow-md overflow-hidden max-w-sm mx-auto">
+                    <div className="relative h-48 bg-slate-100 overflow-hidden">
+                      <img
+                        src={pendingVehicle.imageUrl}
+                        alt={pendingVehicle.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = '/images/swastik-hero-surat.webp';
+                        }}
+                      />
+                      <div className="absolute top-2.5 left-2.5 flex gap-2">
+                        <span className="text-xs font-bold bg-neutral-950 text-white px-2 py-0.5 rounded">
+                          {pendingVehicle.tag}
+                        </span>
+                        <span className="text-xs font-mono font-bold bg-amber-400 text-neutral-950 px-2 py-0.5 rounded">
+                          {pendingVehicle.ratePerKm}
+                        </span>
+                      </div>
+                      <div className="absolute bottom-2.5 right-2.5">
+                        <span className="text-[10px] font-mono font-bold bg-black/80 text-white px-2 py-0.5 rounded">
+                          Min: {pendingVehicle.minKm}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-4 space-y-2">
+                      <h4 className="text-lg font-bold text-neutral-950">{pendingVehicle.name}</h4>
+                      <p className="text-xs text-slate-600">
+                        <strong>Suitability:</strong> {pendingVehicle.idealFor}
+                      </p>
+                    </div>
+
+                    <div className="px-4 pb-4">
+                      <div className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-neutral-950 text-white font-bold text-xs uppercase tracking-wider">
+                        <WhatsAppIcon className="w-3.5 h-3.5 text-amber-400" />
+                        <span>Inquire on WhatsApp</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Confirm / Action Bar */}
+                <div className="space-y-3 pt-2">
+                  <div className="flex items-center gap-2 text-xs text-slate-600 bg-amber-50 p-3 rounded-xl border border-amber-200">
+                    <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Confirm 2nd time to push this image & details live for all riders across Surat.</span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onClick={handleCancelPreview}
+                      className="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider transition-colors"
+                    >
+                      Cancel / Edit More
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleFinalConfirmLive}
+                      className="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-md flex items-center justify-center gap-1.5"
+                    >
+                      <span>2nd Confirm: Go Live!</span>
+                      <ArrowRightIcon className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
 
         {/* Top Control Bar */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -312,8 +486,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="text-xl font-black text-neutral-950">Vehicle Fleet, Pricing & Card Images</h3>
-                <p className="text-xs text-slate-500">Edit per-km rates, min km/day, or replace car image URLs live across the entire website.</p>
+                <h3 className="text-xl font-black text-neutral-950">Vehicle Fleet, Pricing & Car Images</h3>
+                <p className="text-xs text-slate-500">
+                  Upload directly from your phone camera/gallery or paste an image link. Includes a <strong>2-Step Preview confirmation</strong> before publishing live.
+                </p>
               </div>
               <div className="flex items-center gap-3">
                 <input
@@ -339,9 +515,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {filteredFleet.map((vehicle) => (
                 <div key={vehicle.id} className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs space-y-4">
-                  {/* Image Preview & URL */}
-                  <div className="space-y-2">
-                    <div className="h-44 rounded-xl bg-slate-100 overflow-hidden relative border border-slate-200">
+                  {/* Image Preview & Direct Phone Upload */}
+                  <div className="space-y-3">
+                    <div className="h-48 rounded-xl bg-slate-100 overflow-hidden relative border border-slate-200">
                       <img
                         src={vehicle.imageUrl}
                         alt={vehicle.name}
@@ -355,9 +531,30 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                       </span>
                     </div>
 
+                    {/* Direct Phone Upload Button */}
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        ref={(el) => {
+                          fileInputRefs.current[vehicle.id] = el;
+                        }}
+                        onChange={(e) => handlePhonePhotoUpload(vehicle.id, e)}
+                        className="hidden"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => fileInputRefs.current[vehicle.id]?.click()}
+                        className="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-2xs"
+                      >
+                        <span>📸 Upload Photo From Phone</span>
+                      </button>
+                    </div>
+
+                    {/* Or Paste URL */}
                     <div>
                       <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
-                        Car Photo URL / Image Path
+                        Or Paste Web Image URL
                       </label>
                       <input
                         type="text"
@@ -366,7 +563,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                           updateFleetItem(vehicle.id, { imageUrl: e.target.value });
                         }}
                         className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:border-amber-400 font-mono"
-                        placeholder="https://... or /assets/car.jpg"
+                        placeholder="https://... or data:image/..."
                       />
                     </div>
                   </div>
@@ -424,12 +621,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                     </div>
                   </div>
 
+                  {/* 2-STEP CONFIRMATION BUTTON */}
                   <button
                     type="button"
-                    onClick={() => showNotification(`Saved changes for ${vehicle.name}!`)}
-                    className="w-full py-2.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors"
+                    onClick={() => initiateCardSave(vehicle)}
+                    className="w-full py-3 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-sm"
                   >
-                    Save Vehicle Card
+                    <span>1st Step: Preview Card & Changes</span>
+                    <ArrowRightIcon className="w-3.5 h-3.5 text-amber-400" />
                   </button>
                 </div>
               ))}
