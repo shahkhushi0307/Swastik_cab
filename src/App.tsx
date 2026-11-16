@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { AuthProvider } from './lib/AuthContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { SeoGeoSections } from './components/SeoGeoSections';
 import { FleetShowroom } from './components/FleetShowroom';
 import { OutstationBento } from './components/OutstationBento';
 import { SafetyTrust } from './components/SafetyTrust';
 import { TariffTable } from './components/TariffTable';
 import { GoogleReviewsSection } from './components/GoogleReviewsSection';
 import { LocationMapSection } from './components/LocationMapSection';
-import { TestimonialsFAQ } from './components/TestimonialsFAQ';
+import { FaqSection } from './components/FaqSection';
 import { DirectInquirySection } from './components/DirectInquirySection';
 import { Footer } from './components/Footer';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
@@ -18,6 +19,7 @@ import { ProfileSettingsPage } from './components/ProfileSettingsPage';
 import { AuthModal } from './components/AuthModal';
 import { CookieConsent } from './components/CookieConsent';
 import { StickyMobileCTA } from './components/StickyMobileCTA';
+import { JsonLdSchema } from './components/JsonLdSchema';
 
 export function AppContent() {
   const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms' | 'profile' | '404'>('home');
@@ -70,6 +72,9 @@ export function AppContent() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-800 font-sans selection:bg-amber-400 selection:text-neutral-950 pb-16 sm:pb-0 overflow-x-hidden">
       
+      {/* Dynamic JSON-LD Structured Data for Search Engine & AI Overviews */}
+      <JsonLdSchema />
+      
       {/* 1. Header with Clickable Logo, Phone, WhatsApp, and Profile/Auth */}
       <Header 
         onNavClick={handleNavClick} 
@@ -103,13 +108,14 @@ export function AppContent() {
             onExploreFleet={() => handleNavClick('fleet')} 
             onInquireClick={() => handleNavClick('inquiry')} 
           />
+          <SeoGeoSections />
           <FleetShowroom />
           <OutstationBento />
           <SafetyTrust />
           <TariffTable />
           <GoogleReviewsSection />
           <LocationMapSection />
-          <TestimonialsFAQ />
+          <FaqSection />
           <DirectInquirySection />
         </main>
       )}

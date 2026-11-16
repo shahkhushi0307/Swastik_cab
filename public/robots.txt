@@ -2,8 +2,30 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+# Direct AI Search Crawlers & Generative Engine Indexers (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 # Sitemap Location
-Sitemap: https://swastikcabs.com/sitemap.xml
+Sitemap: https://swastikcab.com/sitemap.xml
 
 # Crawl Delay
 Crawl-delay: 1
