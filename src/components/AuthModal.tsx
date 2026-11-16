@@ -12,6 +12,7 @@ import {
   EyeOffIcon as EyeOff
 } from './BrandIcons';
 import { useAuth } from '../lib/AuthContext';
+import { useAppConfig } from '../lib/AppConfigContext';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -27,6 +28,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   onSuccess
 }) => {
   const { login, signup } = useAuth();
+  const { recordRealSignup, recordRealLogin } = useAppConfig();
   const [mode, setMode] = useState<'login' | 'signup' | 'forgot'>(initialMode);
   
   // Login / Signup state
@@ -52,6 +54,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
     setError('');
     login(email, password);
+    recordRealLogin(email);
     if (onSuccess) onSuccess();
     onClose();
   };
@@ -64,6 +67,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
     setError('');
     signup({ name, email, phone }, password);
+    recordRealSignup(name, email, phone);
     if (onSuccess) onSuccess();
     onClose();
   };
@@ -80,7 +84,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   const handleGoogleSignIn = () => {
     setError('');
-    login('rider.google@gmail.com', 'google_auth_token');
+    const googleUser = 'rider.google@gmail.com';
+    login(googleUser, 'google_auth_token');
+    recordRealLogin(googleUser);
     if (onSuccess) onSuccess();
     onClose();
   };

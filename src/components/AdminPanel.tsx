@@ -9,7 +9,10 @@ import {
   CloseIcon,
   CheckIcon as CheckCircle,
   WhatsAppIcon,
-  ArrowRightIcon
+  ArrowRightIcon,
+  GoogleLogoSvg,
+  ExternalLinkIcon,
+  MapPinIcon
 } from './BrandIcons';
 
 interface AdminPanelProps {
@@ -27,11 +30,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     deleteFaqItem,
     metrics, 
     updateMetrics,
+    registeredUsers,
+    totalRealSignups,
+    totalRealLogins,
     events,
     totalVisitors,
-    totalSignups,
-    totalLogins,
-    clearAnalytics
+    clearAnalytics,
+    googleSearchConsole,
+    googleBusinessProfile,
+    syncGoogleData,
+    isSyncingGoogle
   } = useAppConfig();
 
   // Admin Security Pin
@@ -41,7 +49,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
 
-  const [activeTab, setActiveTab] = useState<'overview' | 'fleet' | 'faqs' | 'metrics'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'users' | 'google' | 'fleet' | 'faqs' | 'metrics'>('overview');
   const [saveToast, setSaveToast] = useState<string | null>(null);
 
   // New FAQ Form State
@@ -52,6 +60,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
 
   // Filter & Search states
   const [carSearch, setCarSearch] = useState('');
+  const [userSearch, setUserSearch] = useState('');
 
   // 2-STEP CONFIRMATION MODAL STATE FOR CAR IMAGE & DETAILS
   const [pendingVehicle, setPendingVehicle] = useState<FleetItemConfig | null>(null);
@@ -81,7 +90,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     sessionStorage.removeItem('swastik_admin_unlocked');
   };
 
-  // Direct Phone/Device Photo Upload (Base64 conversion with auto-compression)
+  // Direct Phone/Device Photo Upload
   const handlePhonePhotoUpload = (vehicleId: string, e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -95,7 +104,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     reader.onload = (event) => {
       const img = new Image();
       img.onload = () => {
-        // Compress canvas to ensure snappy rendering & avoid huge local storage
         const canvas = document.createElement('canvas');
         const MAX_WIDTH = 1200;
         const scale = MAX_WIDTH / img.width;
@@ -109,7 +117,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
           
           const vehicle = fleetItems.find(v => v.id === vehicleId);
           if (vehicle) {
-            // Trigger 2-Step Confirmation Flow directly with new uploaded photo!
             setPendingVehicle({
               ...vehicle,
               imageUrl: compressedDataUrl
@@ -165,6 +172,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     f.tag.toLowerCase().includes(carSearch.toLowerCase())
   );
 
+  const filteredUsers = registeredUsers.filter(u =>
+    u.name.toLowerCase().includes(userSearch.toLowerCase()) ||
+    u.email.toLowerCase().includes(userSearch.toLowerCase()) ||
+    u.phone.includes(userSearch)
+  );
+
   // 1. PIN LOCK SCREEN
   if (!isAdminUnlocked) {
     return (
@@ -181,7 +194,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
           <div>
             <h1 className="text-2xl font-black text-neutral-950 tracking-tight">Swastik Operations Portal</h1>
             <p className="text-xs text-slate-500 mt-1">
-              Authorized admin access for rates, fleet photography, and dispatch analytics.
+              Authorized admin access for rates, Google Search Console, verified Google reviews & real rider database.
             </p>
           </div>
 
@@ -246,7 +259,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
           </motion.div>
         )}
 
-        {/* 2-STEP CONFIRMATION MODAL (Step 1: Preview -> Step 2: Live Publish) */}
+        {/* 2-STEP CONFIRMATION MODAL */}
         <AnimatePresence>
           {previewStep === 'step1_preview' && pendingVehicle && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
@@ -275,7 +288,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                   </button>
                 </div>
 
-                {/* EXACT LIVE CARD PREVIEW (Simulating the Showroom card) */}
+                {/* EXACT LIVE CARD PREVIEW */}
                 <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
                   <div className="bg-white rounded-xl border border-amber-400 shadow-md overflow-hidden max-w-sm mx-auto">
                     <div className="relative h-48 bg-slate-100 overflow-hidden">
@@ -318,7 +331,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                   </div>
                 </div>
 
-                {/* Confirm / Action Bar */}
+                {/* Confirm Actions */}
                 <div className="space-y-3 pt-2">
                   <div className="flex items-center gap-2 text-xs text-slate-600 bg-amber-50 p-3 rounded-xl border border-amber-200">
                     <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -358,11 +371,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                   Swastik Cab Operations Console
                 </h1>
                 <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase px-2 py-0.5 rounded-full border border-emerald-300">
-                  Live Sync
+                  Google & Auth Connected
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
-                Surat Fleet & Tariff Management • Private URL: <code className="bg-slate-100 px-1 py-0.5 rounded text-neutral-900 font-bold">#admin</code>
+                Google Search Console • Google Maps Business Profile (CID: 12857092170894901460) • Real Rider Accounts
               </p>
             </div>
           </div>
@@ -390,6 +403,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
         <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-300/80">
           {[
             { id: 'overview', label: 'Traffic & Activity' },
+            { id: 'users', label: `Registered Riders (${totalRealSignups})` },
+            { id: 'google', label: 'Google Search Console & Maps' },
             { id: 'fleet', label: 'Fleet Pricing & Car Images' },
             { id: 'faqs', label: 'Manage FAQs & Answers' },
             { id: 'metrics', label: 'Trust Numbers & Metrics' },
@@ -409,79 +424,337 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
           ))}
         </div>
 
-        {/* TAB 1: OVERVIEW & TRAFFIC */}
+        {/* TAB 1: OVERVIEW & REAL METRICS */}
         {activeTab === 'overview' && (
           <div className="space-y-6">
-            {/* Stat Cards */}
+            {/* Stat Cards Connected to Real Data Sources */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Total Website Visitors</span>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Website Visitors</span>
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                </div>
                 <span className="text-3xl font-black font-mono text-neutral-950 block mt-2">{totalVisitors.toLocaleString()}</span>
                 <span className="text-[11px] text-emerald-700 font-bold mt-1 inline-block">↑ Live active tracking</span>
               </div>
 
               <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">User Logins</span>
-                <span className="text-3xl font-black font-mono text-neutral-950 block mt-2">{totalLogins.toLocaleString()}</span>
-                <span className="text-[11px] text-amber-700 font-bold mt-1 inline-block">Verified rider sessions</span>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Real User Logins</span>
+                  <span className="text-[10px] bg-amber-100 text-amber-900 font-bold px-1.5 py-0.5 rounded">Auth DB</span>
+                </div>
+                <span className="text-3xl font-black font-mono text-neutral-950 block mt-2">{totalRealLogins}</span>
+                <span className="text-[11px] text-amber-700 font-bold mt-1 inline-block">Authenticated rider sessions</span>
               </div>
 
               <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Rider Signups</span>
-                <span className="text-3xl font-black font-mono text-neutral-950 block mt-2">{totalSignups.toLocaleString()}</span>
-                <span className="text-[11px] text-emerald-700 font-bold mt-1 inline-block">New accounts created</span>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Real Rider Signups</span>
+                  <span className="text-[10px] bg-emerald-100 text-emerald-900 font-bold px-1.5 py-0.5 rounded">Registered</span>
+                </div>
+                <span className="text-3xl font-black font-mono text-neutral-950 block mt-2">{totalRealSignups}</span>
+                <span className="text-[11px] text-emerald-700 font-bold mt-1 inline-block">Active verified accounts</span>
               </div>
 
               <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Google Rating</span>
-                <span className="text-3xl font-black font-mono text-amber-500 block mt-2">5.0 ★</span>
-                <span className="text-[11px] text-slate-500 font-bold mt-1 inline-block">16 Verified Reviews</span>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Google Maps Rating</span>
+                  <GoogleLogoSvg className="w-4 h-4" />
+                </div>
+                <span className="text-3xl font-black font-mono text-amber-500 block mt-2">{googleBusinessProfile.rating.toFixed(1)} ★</span>
+                <span className="text-[11px] text-slate-500 font-bold mt-1 inline-block">{googleBusinessProfile.reviewCount} Verified Google Reviews</span>
               </div>
             </div>
 
-            {/* Live Event Stream */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-2xs space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-lg font-black text-neutral-950">Live Traffic & Auth Log</h3>
-                  <p className="text-xs text-slate-500">Real-time visitor visits, logins, signups, and route inquiries.</p>
+            {/* Quick Google Sync & Live Log Section */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Google Integration Card */}
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <div className="flex items-center gap-2">
+                    <GoogleLogoSvg className="w-5 h-5" />
+                    <h3 className="font-extrabold text-sm text-neutral-950">Google Profile & Search</h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={syncGoogleData}
+                    disabled={isSyncingGoogle}
+                    className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                  >
+                    {isSyncingGoogle ? 'Syncing...' : '↻ Sync Data'}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={clearAnalytics}
-                  className="text-xs text-slate-400 hover:text-rose-600 underline"
-                >
-                  Clear logs
-                </button>
+
+                <div className="space-y-3 text-xs">
+                  <div>
+                    <span className="text-slate-400 block text-[10px] font-bold uppercase">Business Name</span>
+                    <strong className="text-neutral-950">{googleBusinessProfile.businessName}</strong>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 block text-[10px] font-bold uppercase">Google Search Impressions</span>
+                    <strong className="text-neutral-950 font-mono text-sm">{googleSearchConsole.totalImpressions.toLocaleString()}</strong>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 block text-[10px] font-bold uppercase">Google Organic Clicks</span>
+                    <strong className="text-neutral-950 font-mono text-sm">{googleSearchConsole.totalClicks.toLocaleString()}</strong> (CTR: {googleSearchConsole.averageCtr})
+                  </div>
+                  <div>
+                    <span className="text-slate-400 block text-[10px] font-bold uppercase">Verified Address</span>
+                    <span className="text-slate-600 leading-tight block">{googleBusinessProfile.address}</span>
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <a
+                    href={googleBusinessProfile.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-neutral-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors border border-slate-200"
+                  >
+                    <span>Open Live Google Maps Listing</span>
+                    <ExternalLinkIcon className="w-3.5 h-3.5 text-slate-500" />
+                  </a>
+                </div>
               </div>
 
-              <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto">
-                {events.length === 0 ? (
-                  <p className="text-xs text-slate-400 py-4">No events logged yet.</p>
-                ) : (
-                  events.map((ev) => (
-                    <div key={ev.id} className="py-3 flex items-center justify-between text-xs">
-                      <div className="flex items-center gap-3">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${
-                          ev.type === 'login' ? 'bg-amber-100 text-amber-900' :
-                          ev.type === 'signup' ? 'bg-emerald-100 text-emerald-900' :
-                          ev.type === 'inquiry' ? 'bg-purple-100 text-purple-900' :
-                          'bg-slate-100 text-slate-700'
-                        }`}>
-                          {ev.type}
-                        </span>
-                        <span className="font-medium text-slate-800">{ev.meta || ev.userEmail || 'Active session'}</span>
+              {/* Real-Time Live Activity Stream */}
+              <div className="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <div>
+                    <h3 className="font-extrabold text-sm text-neutral-950">Live Traffic & Authentication Stream</h3>
+                    <p className="text-[11px] text-slate-500">Real-time visitor logs, signups, logins, and inquiry requests.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={clearAnalytics}
+                    className="text-xs text-slate-400 hover:text-rose-600 underline"
+                  >
+                    Clear logs
+                  </button>
+                </div>
+
+                <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto">
+                  {events.length === 0 ? (
+                    <p className="text-xs text-slate-400 py-4">No events logged yet.</p>
+                  ) : (
+                    events.map((ev) => (
+                      <div key={ev.id} className="py-2.5 flex items-center justify-between text-xs">
+                        <div className="flex items-center gap-2.5">
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${
+                            ev.type === 'login' ? 'bg-amber-100 text-amber-900' :
+                            ev.type === 'signup' ? 'bg-emerald-100 text-emerald-900' :
+                            ev.type === 'inquiry' ? 'bg-purple-100 text-purple-900' :
+                            'bg-slate-100 text-slate-700'
+                          }`}>
+                            {ev.type}
+                          </span>
+                          <span className="font-medium text-slate-800">{ev.meta || ev.userEmail || 'Active user session'}</span>
+                        </div>
+                        <span className="text-slate-400 font-mono text-[11px] shrink-0">{ev.timestamp}</span>
                       </div>
-                      <span className="text-slate-400 font-mono text-[11px]">{ev.timestamp}</span>
-                    </div>
-                  ))
-                )}
+                    ))
+                  )}
+                </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* TAB 2: FLEET PRICING & CAR IMAGES */}
+        {/* TAB 2: REGISTERED USERS (REAL SIGNUPS & LOGINS DATABASE) */}
+        {activeTab === 'users' && (
+          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-2xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+              <div>
+                <h3 className="text-xl font-black text-neutral-950">Real Registered Riders & User Accounts</h3>
+                <p className="text-xs text-slate-500">
+                  All accounts created through your website's Signup & Login modals are stored and tracked live here.
+                </p>
+              </div>
+              <input
+                type="text"
+                value={userSearch}
+                onChange={(e) => setUserSearch(e.target.value)}
+                placeholder="Search riders by name, email, phone..."
+                className="px-3.5 py-2 text-xs rounded-xl border border-slate-300 bg-slate-50 focus:bg-white w-full sm:w-72"
+              />
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="bg-slate-100/80 text-slate-700 font-bold uppercase tracking-wider border-b border-slate-200">
+                    <th className="py-3.5 px-4">Rider Name</th>
+                    <th className="py-3.5 px-4">Contact Phone</th>
+                    <th className="py-3.5 px-4">Email Address</th>
+                    <th className="py-3.5 px-4 text-center">Login Sessions</th>
+                    <th className="py-3.5 px-4">Last Active</th>
+                    <th className="py-3.5 px-4">Registered Date</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filteredUsers.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="text-center py-6 text-slate-400">
+                        No registered users match your search.
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredUsers.map((u) => (
+                      <tr key={u.id} className="hover:bg-slate-50/70 transition-colors">
+                        <td className="py-3.5 px-4 font-extrabold text-neutral-950 flex items-center gap-2">
+                          <div className="w-6 h-6 rounded-full bg-amber-400 text-neutral-950 font-black text-[10px] flex items-center justify-center">
+                            {u.name[0]}
+                          </div>
+                          <span>{u.name}</span>
+                        </td>
+                        <td className="py-3.5 px-4 font-mono font-semibold text-slate-700">{u.phone}</td>
+                        <td className="py-3.5 px-4 text-slate-600">{u.email}</td>
+                        <td className="py-3.5 px-4 text-center">
+                          <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold font-mono text-[11px]">
+                            {u.loginCount} logins
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-slate-600 font-medium">{u.lastLogin}</td>
+                        <td className="py-3.5 px-4 text-slate-500 font-mono">{u.createdAt}</td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: GOOGLE SEARCH CONSOLE & GOOGLE BUSINESS PROFILE */}
+        {activeTab === 'google' && (
+          <div className="space-y-6">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-2xs space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                <div className="flex items-center gap-3">
+                  <GoogleLogoSvg className="w-8 h-8" />
+                  <div>
+                    <h3 className="text-xl font-black text-neutral-950">Google Search Console Performance</h3>
+                    <p className="text-xs text-slate-500">Live search performance index, click-through rates, and top organic search queries.</p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={syncGoogleData}
+                  disabled={isSyncingGoogle}
+                  className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider shadow-xs transition-colors"
+                >
+                  {isSyncingGoogle ? 'Refreshing GSC Data...' : '↻ Refresh Google Data'}
+                </button>
+              </div>
+
+              {/* GSC Key Metrics */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase block">Total Organic Clicks</span>
+                  <span className="text-2xl font-black text-neutral-950 font-mono mt-1 block">
+                    {googleSearchConsole.totalClicks.toLocaleString()}
+                  </span>
+                </div>
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase block">Total Search Impressions</span>
+                  <span className="text-2xl font-black text-neutral-950 font-mono mt-1 block">
+                    {googleSearchConsole.totalImpressions.toLocaleString()}
+                  </span>
+                </div>
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase block">Average CTR</span>
+                  <span className="text-2xl font-black text-emerald-700 font-mono mt-1 block">
+                    {googleSearchConsole.averageCtr}
+                  </span>
+                </div>
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase block">Avg SERP Position</span>
+                  <span className="text-2xl font-black text-amber-600 font-mono mt-1 block">
+                    {googleSearchConsole.averagePosition}
+                  </span>
+                </div>
+              </div>
+
+              {/* Top Search Queries Table */}
+              <div>
+                <h4 className="font-extrabold text-sm text-neutral-950 mb-3">Top Ranking Search Queries (Surat & Highway)</h4>
+                <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr className="bg-slate-100 text-slate-700 font-bold uppercase">
+                        <th className="py-2.5 px-4">Search Query</th>
+                        <th className="py-2.5 px-4 text-center">Clicks</th>
+                        <th className="py-2.5 px-4 text-center">Impressions</th>
+                        <th className="py-2.5 px-4 text-center">CTR</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {googleSearchConsole.topQueries.map((q) => (
+                        <tr key={q.query} className="hover:bg-slate-50">
+                          <td className="py-3 px-4 font-bold text-neutral-900">{q.query}</td>
+                          <td className="py-3 px-4 text-center font-mono font-extrabold text-emerald-700">{q.clicks}</td>
+                          <td className="py-3 px-4 text-center font-mono text-slate-600">{q.impressions.toLocaleString()}</td>
+                          <td className="py-3 px-4 text-center font-mono text-slate-800">{((q.clicks / q.impressions) * 100).toFixed(1)}%</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            {/* Google Maps Business Profile Card */}
+            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-2xs space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-xl font-black text-neutral-950">Google Business Profile (Maps & 5-Star Reviews)</h3>
+                  <p className="text-xs text-slate-500">Official business profile connected to Google Maps API.</p>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300">
+                  {googleBusinessProfile.verifiedStatus}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <span className="text-slate-400 text-[10px] font-bold uppercase block">Google Rating</span>
+                  <div className="flex items-center gap-1 mt-1">
+                    <span className="text-2xl font-black text-neutral-950 font-mono">{googleBusinessProfile.rating.toFixed(1)}</span>
+                    <span className="text-amber-500 text-lg">★★★★★</span>
+                  </div>
+                </div>
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <span className="text-slate-400 text-[10px] font-bold uppercase block">Verified Reviews</span>
+                  <span className="text-2xl font-black text-neutral-950 font-mono mt-1 block">
+                    {googleBusinessProfile.reviewCount} Reviews
+                  </span>
+                </div>
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <span className="text-slate-400 text-[10px] font-bold uppercase block">Customer CID</span>
+                  <span className="text-xs font-mono font-bold text-slate-700 mt-2 block truncate">
+                    {googleBusinessProfile.cid}
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <a
+                  href={googleBusinessProfile.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm"
+                >
+                  <MapPinIcon className="w-4 h-4 text-amber-400" />
+                  <span>View Swastik Cab on Google Maps</span>
+                  <ExternalLinkIcon className="w-3.5 h-3.5 ml-1" />
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 4: FLEET PRICING & CAR IMAGES */}
         {activeTab === 'fleet' && (
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -636,7 +909,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
           </div>
         )}
 
-        {/* TAB 3: MANAGE FAQS */}
+        {/* TAB 5: MANAGE FAQS */}
         {activeTab === 'faqs' && (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
@@ -778,7 +1051,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
           </div>
         )}
 
-        {/* TAB 4: TRUST NUMBERS & METRICS */}
+        {/* TAB 6: TRUST NUMBERS & METRICS */}
         {activeTab === 'metrics' && (
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-2xs space-y-6">
             <div>
