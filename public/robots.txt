@@ -25,7 +25,7 @@ User-agent: Applebot-Extended
 Allow: /
 
 # Sitemap Location
-Sitemap: https://swastikcab.com/sitemap.xml
+Sitemap: https://swastik-cab.vercel.app/sitemap.xml
 
 # Crawl Delay
 Crawl-delay: 1

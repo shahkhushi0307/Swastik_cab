@@ -31,7 +31,7 @@ export default function robots(): RobotsConfig {
         allow: '/',
       },
     ],
-    sitemap: 'https://swastikcab.com/sitemap.xml',
-    host: 'https://swastikcab.com',
+    sitemap: 'https://swastik-cab.vercel.app/sitemap.xml',
+    host: 'https://swastik-cab.vercel.app',
   };
 }

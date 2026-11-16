@@ -10,7 +10,7 @@ export const SWASTIK_INFO = {
   googleMapsShareUrl: "https://share.google/NZ37qkdeiIkD5dtkm",
   googleReviewUrl: "https://g.page/r/CdSApao1kW2yEAE/review",
   googleMapsEmbedQuery: "Maa+Anandi+Township+Royal+Star+Township+Maa+Krupa+Society+Deladva+Gam+Surat+Gujarat+394210",
-  domain: "https://swastikcab.com",
+  domain: "https://swastik-cab.vercel.app",
   features: [
     "Commercial Tourist Permit Fleet",
     "Police Verified Full-Time Drivers",

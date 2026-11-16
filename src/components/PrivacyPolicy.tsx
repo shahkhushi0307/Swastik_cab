@@ -36,7 +36,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBack }) => {
           <section>
             <h2 className="text-sm font-bold text-neutral-950">1. Commitment to Rider Privacy</h2>
             <p className="mt-1">
-              Swastik Cab operates the website <code>https://swastikcab.com</code> and related chauffeur dispatch communication channels in Surat, Gujarat. We respect your personal privacy and handle your travel inquiry details strictly for arranging vehicle transport.
+              Swastik Cab operates the website <code>https://swastik-cab.vercel.app</code> and related chauffeur dispatch communication channels in Surat, Gujarat. We respect your personal privacy and handle your travel inquiry details strictly for arranging vehicle transport.
             </p>
           </section>
 

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { WhatsAppIcon, ArrowRightIcon, CheckIcon } from './BrandIcons';
+import { BookingInquirySchema, sanitizeString } from '../lib/security';
 
 export const DirectInquirySection: React.FC = () => {
   const [name, setName] = useState('');
@@ -13,41 +14,52 @@ export const DirectInquirySection: React.FC = () => {
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Honeypot field for bot/spam protection
-  const [botField, setBotField] = useState('');
-
-  const validate = () => {
-    const errors: Record<string, string> = {};
-    if (!name.trim()) errors.name = 'Please provide your full name.';
-    if (!phone.trim()) {
-      errors.phone = 'Please provide your contact phone number.';
-    } else if (!/^[0-9+ -]{10,14}$/.test(phone.trim())) {
-      errors.phone = 'Please enter a valid 10-digit mobile number.';
-    }
-    if (!pickup.trim()) errors.pickup = 'Please provide a pickup location.';
-    if (!destination.trim()) errors.destination = 'Please provide a drop location.';
-    if (!travelDate) errors.travelDate = 'Please select your intended travel date.';
-
-    setFormErrors(errors);
-    return Object.keys(errors).length === 0;
-  };
+  // Honeypot field for bot/spam protection (hidden visually)
+  const [websiteUrlHoneypot, setWebsiteUrlHoneypot] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Spam / bot check: if honeypot is filled, abort silently
-    if (botField) {
-      console.warn('Spam submission detected and blocked.');
+    // 1. Bot Honeypot detection
+    if (websiteUrlHoneypot) {
+      console.warn('Bot submission silently discarded.');
       return;
     }
 
-    if (!validate()) return;
+    // 2. Strict Zod input validation & DOMPurify sanitization
+    const validationResult = BookingInquirySchema.safeParse({
+      fullName: name,
+      phone,
+      pickupLocation: pickup,
+      dropLocation: destination,
+      travelDate,
+      honeypot: websiteUrlHoneypot,
+    });
+
+    if (!validationResult.success) {
+      const errors: Record<string, string> = {};
+      validationResult.error.issues.forEach((err) => {
+        const fieldName = err.path[0] as string;
+        if (fieldName === 'fullName') errors.name = err.message;
+        else if (fieldName === 'phone') errors.phone = err.message;
+        else if (fieldName === 'pickupLocation') errors.pickup = err.message;
+        else if (fieldName === 'dropLocation') errors.destination = err.message;
+        else if (fieldName === 'travelDate') errors.travelDate = err.message;
+      });
+      setFormErrors(errors);
+      return;
+    }
+
+    setFormErrors({});
+    const safeData = validationResult.data;
 
     if (typeof (window as any).swastikAnalytics !== 'undefined') {
       (window as any).swastikAnalytics.track('inquiry_submitted', { service: serviceType });
     }
 
-    const message = `Hello Swastik Cab, I want to inquire about a taxi service.%0A%0A*Name:* ${encodeURIComponent(name.trim())}%0A*Phone:* ${encodeURIComponent(phone.trim())}%0A*Pickup:* ${encodeURIComponent(pickup.trim())}%0A*Destination:* ${encodeURIComponent(destination.trim())}%0A*Date:* ${encodeURIComponent(travelDate)}%0A*Service:* ${encodeURIComponent(serviceType)}%0A*Details:* ${encodeURIComponent(notes.trim() || 'None')}`;
+    // 3. Strictly sanitized and encoded payload
+    const safeNotes = sanitizeString(notes, 150) || 'None';
+    const message = `Hello Swastik Cab Dispatch,%0A%0A*Name:* ${encodeURIComponent(safeData.fullName)}%0A*Phone:* %2B91${encodeURIComponent(safeData.phone)}%0A*Pickup:* ${encodeURIComponent(safeData.pickupLocation)}%0A*Destination:* ${encodeURIComponent(safeData.dropLocation)}%0A*Date:* ${encodeURIComponent(safeData.travelDate || 'Immediate')}%0A*Service:* ${encodeURIComponent(serviceType)}%0A*Notes:* ${encodeURIComponent(safeNotes)}`;
 
     setIsSubmitted(true);
     window.open(`https://wa.me/919173307039?text=${message}`, '_blank', 'noopener,noreferrer');
@@ -83,14 +95,16 @@ export const DirectInquirySection: React.FC = () => {
 
         <form onSubmit={handleSubmit} noValidate className="bg-slate-50 p-6 sm:p-8 rounded-xl border border-slate-200 shadow-2xs space-y-4">
           
-          {/* Honeypot for spam protection (hidden from humans) */}
-          <div className="hidden" aria-hidden="true">
-            <label>
+          {/* Honeypot for spam / bot protection (hidden from humans) */}
+          <div className="hidden" aria-hidden="true" style={{ display: 'none' }}>
+            <label htmlFor="website_url_honeypot">
               Leave this empty
               <input 
+                id="website_url_honeypot"
                 type="text" 
-                value={botField} 
-                onChange={(e) => setBotField(e.target.value)} 
+                name="website_url"
+                value={websiteUrlHoneypot} 
+                onChange={(e) => setWebsiteUrlHoneypot(e.target.value)} 
                 tabIndex={-1} 
                 autoComplete="off" 
               />
