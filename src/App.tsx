@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { AuthProvider } from './lib/AuthContext';
 import { AppConfigProvider, useAppConfig } from './lib/AppConfigContext';
 import { Header } from './components/Header';
@@ -29,6 +29,28 @@ export function AppContent() {
   const [authModalMode, setAuthModalMode] = useState<'login' | 'signup' | 'forgot'>('login');
   const { trackEvent } = useAppConfig();
 
+  // Check URL path or hash on initial load
+  useEffect(() => {
+    const checkPath = () => {
+      const path = window.location.pathname.toLowerCase();
+      const hash = window.location.hash.toLowerCase();
+      if (path === '/admin' || hash === '#admin') {
+        setCurrentPage('admin');
+      } else if (path === '/privacy-policy') {
+        setCurrentPage('privacy');
+      } else if (path === '/terms-and-conditions') {
+        setCurrentPage('terms');
+      }
+    };
+    checkPath();
+    window.addEventListener('popstate', checkPath);
+    window.addEventListener('hashchange', checkPath);
+    return () => {
+      window.removeEventListener('popstate', checkPath);
+      window.removeEventListener('hashchange', checkPath);
+    };
+  }, []);
+
   const openAuth = (mode: 'login' | 'signup' | 'forgot' = 'login') => {
     setAuthModalMode(mode);
     setAuthModalOpen(true);
@@ -51,6 +73,7 @@ export function AppContent() {
       return;
     }
     if (target === 'admin') {
+      window.history.pushState({}, '', '#admin');
       setCurrentPage('admin');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
