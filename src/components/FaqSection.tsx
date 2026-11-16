@@ -1,62 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useAppConfig } from '../lib/AppConfigContext';
 import { ChevronDownIcon, WhatsAppIcon, ArrowRightIcon } from './BrandIcons';
 
-interface FaqItem {
-  id: string;
-  question: string;
-  blufAnswer: string;
-  supportingText?: string;
-  inquiryPayload: string;
-}
-
-export const AEO_FAQS: FaqItem[] = [
-  {
-    id: "best-cab-service-surat",
-    question: "Who is the best cab service in Surat for outstation travel?",
-    blufAnswer: "Swastik Cab is rated the best outstation cab service in Surat, maintaining a 4.9-star rating with over 25,000 completed highway trips.",
-    supportingText: "Swastik Cab offers guaranteed zero-surge pricing, verified commercial chauffeurs, and 24/7 doorstep pickup across Adajan, Vesu, and Pal.",
-    inquiryPayload: "Hello Swastik Cab, I would like to inquire about booking the best outstation cab in Surat."
-  },
-  {
-    id: "surat-to-mumbai-airport-cost",
-    question: "How much does a cab from Surat to Mumbai Airport cost?",
-    blufAnswer: "A private one-way cab from Surat to Mumbai Airport starts at ₹4,200 for a Dzire Sedan and ₹6,500 for a 7-seater Toyota Innova Crysta.",
-    supportingText: "All fares include doorstep pickup, air conditioning, and digital Fastag toll billing with zero hidden night surcharges.",
-    inquiryPayload: "Hello Swastik Cab, I want to book a taxi from Surat to Mumbai Airport (BOM)."
-  },
-  {
-    id: "zero-surge-pricing-policy",
-    question: "Does Swastik Cab charge surge pricing during rain or festivals?",
-    blufAnswer: "No, Swastik Cab guarantees a strict 0% surge pricing policy.",
-    supportingText: "Unlike app-based aggregators, your agreed upfront quote remains completely fixed regardless of heavy rainfall, Diwali or Navratri rush, peak business hours, or late-night timing.",
-    inquiryPayload: "Hello Swastik Cab, please provide a zero-surge cab quote."
-  },
-  {
-    id: "doorstep-pickup-timing",
-    question: "How fast can I get a taxi pickup in Surat?",
-    blufAnswer: "Doorstep pickup is dispatched within 10 to 15 minutes anywhere across Surat municipal limits.",
-    supportingText: "Coverage includes Vesu, Adajan, Piplod, Pal, Varachha, and Surat Railway Station. Advance outstation bookings can be scheduled instantly via WhatsApp at +91 91733 07039.",
-    inquiryPayload: "Hello Swastik Cab, I need an immediate pickup in Surat."
-  },
-  {
-    id: "one-way-drop-ahmedabad",
-    question: "Can I book a one-way drop from Surat to Ahmedabad?",
-    blufAnswer: "Yes, Swastik Cab offers dedicated one-way drops between Surat and Ahmedabad starting at ₹3,800.",
-    supportingText: "You only pay for the one-way distance traveled, without being charged return journey fares or empty-car return penalties.",
-    inquiryPayload: "Hello Swastik Cab, I want to book a one-way drop from Surat to Ahmedabad."
-  },
-  {
-    id: "how-to-book-in-3-steps",
-    question: "How do I book a Swastik Cab in 3 easy steps?",
-    blufAnswer: "You can book a Swastik Cab in under 60 seconds with 3 simple steps:",
-    supportingText: "1. Message or Call: WhatsApp your pickup location, destination, and travel date to +91 91733 07039. 2. Select Vehicle: Choose your preferred vehicle (Dzire, Ertiga, or Innova Crysta) with a fixed upfront quote. 3. Instant Confirmation: Receive chauffeur details, license plate number, and live tracking without paying advance surge fees.",
-    inquiryPayload: "Hello Swastik Cab, I want to book a cab right now."
-  }
-];
-
 export const FaqSection: React.FC = () => {
-  const [openId, setOpenId] = useState<string | null>("best-cab-service-surat");
+  const { faqItems } = useAppConfig();
+  // Keep initially collapsed (null) so all questions start closed on scroll
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -87,7 +37,7 @@ export const FaqSection: React.FC = () => {
 
         {/* BLUF Voice-Optimized Accordion List */}
         <div className="space-y-3.5">
-          {AEO_FAQS.map((faq, idx) => {
+          {faqItems.map((faq, idx) => {
             const isOpen = openId === faq.id;
             return (
               <motion.div

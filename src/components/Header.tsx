@@ -42,6 +42,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
     { name: 'Reviews', target: 'reviews' },
     { name: 'Location', target: 'location' },
     { name: 'FAQs', target: 'faq' },
+    { name: 'Admin', target: 'admin' },
     { name: 'Inquiry', target: 'inquiry' },
   ];
 
@@ -168,17 +169,29 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
 
             {/* Profile / Login Button */}
             {isAuthenticated ? (
-              <button
-                type="button"
-                onClick={() => handleItemClick('profile')}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-neutral-950 bg-white border border-slate-300 hover:border-amber-400 shadow-2xs transition-all whitespace-nowrap"
-                title="View Profile & Settings"
-              >
-                <div className="w-5 h-5 rounded-full bg-amber-400 text-neutral-950 text-[10px] font-black flex items-center justify-center shrink-0">
-                  {user?.name?.[0] || 'U'}
-                </div>
-                <span className="hidden md:inline">{user?.name?.split(' ')[0]}</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleItemClick('admin')}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-neutral-950 bg-amber-400 hover:bg-amber-300 border border-amber-500 shadow-2xs transition-all whitespace-nowrap"
+                  title="Open Admin Dashboard"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-neutral-950" />
+                  <span>Admin</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleItemClick('profile')}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-neutral-950 bg-white border border-slate-300 hover:border-amber-400 shadow-2xs transition-all whitespace-nowrap"
+                  title="View Profile & Settings"
+                >
+                  <div className="w-5 h-5 rounded-full bg-amber-400 text-neutral-950 text-[10px] font-black flex items-center justify-center shrink-0">
+                    {user?.name?.[0] || 'U'}
+                  </div>
+                  <span className="hidden md:inline">{user?.name?.split(' ')[0]}</span>
+                </button>
+              </div>
             ) : (
               <button
                 type="button"

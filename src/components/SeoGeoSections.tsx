@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useAppConfig } from '../lib/AppConfigContext';
 import { WhatsAppIcon, ArrowRightIcon, ShieldCheckIcon } from './BrandIcons';
 
 interface FleetMatrixRow {
@@ -67,6 +68,7 @@ const FLEET_MATRIX: FleetMatrixRow[] = [
 ];
 
 export const SeoGeoSections: React.FC = () => {
+  const { metrics } = useAppConfig();
   return (
     <section className="bg-[#F7F5EE] border-b border-slate-200/80 py-16 sm:py-20 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -93,10 +95,10 @@ export const SeoGeoSections: React.FC = () => {
             {/* Quick Proof Badges */}
             <div className="flex items-center gap-3 shrink-0 text-xs font-bold text-neutral-900">
               <div className="bg-[#F7F5EE] px-3 py-1.5 rounded-lg border border-slate-200">
-                <span className="text-amber-600 font-extrabold">★ 4.9/5.0</span> (1,840+ Reviews)
+                <span className="text-amber-600 font-extrabold">★ {metrics.rating}</span> ({metrics.reviewCount})
               </div>
               <div className="bg-[#F7F5EE] px-3 py-1.5 rounded-lg border border-slate-200">
-                <span className="text-emerald-700 font-extrabold">25,000+</span> Trips Completed
+                <span className="text-emerald-700 font-extrabold">{metrics.tripsCount}</span>
               </div>
             </div>
           </div>
