@@ -320,39 +320,75 @@ export const LOCAL_PACKAGES = [
 export const GOOGLE_REVIEWS = [
   {
     id: "rev-1",
-    author: "Prashant Zaveri",
+    author: "Bhavin Patel",
     location: "Surat, Gujarat",
-    date: "1 week ago",
+    date: "3 weeks ago",
     rating: 5,
-    text: "Booked Innova Crysta for Mumbai CSIA airport drop from Deladva. Driver arrived 20 minutes prior to time, vehicle was spotless and AC was excellent. Transparent billing with exact Fastag deduction.",
-    routeTaken: "Surat ➔ Mumbai Airport T2"
+    text: "Swastik cab Taxi Service Surat provides excellent service. Clean cars, polite drivers, and a comfortable journey. Highly recommended!",
+    routeTaken: "Surat City & Airport"
   },
   {
     id: "rev-2",
-    author: "Bhavna Patel",
-    location: "Maa Krupa Society, Surat",
-    date: "2 weeks ago",
+    author: "Akshay Ghode",
+    location: "Surat, Gujarat",
+    date: "3 weeks ago",
     rating: 5,
-    text: "Took Kia Carens 7 seater for our family trip to Statue of Unity Kevadia. Very comfortable seating for 6 adults and child, driver drove with utmost care on highway. Genuine rate without any hidden surprise.",
-    routeTaken: "Surat ➔ Statue of Unity (Roundtrip)"
+    text: "One of the best taxi services in Surat. The driver was professional, and the car was neat and clean.",
+    routeTaken: "Surat Local Chauffeur"
   },
   {
     id: "rev-3",
-    author: "Hardik Shah",
-    location: "Royal Star Township, Surat",
+    author: "Jayraj Shin",
+    location: "Surat, Gujarat",
     date: "3 weeks ago",
     rating: 5,
-    text: "Best cab operator in Deladva & Dindoli area. Regularly book Dzire for business trips to Ahmedabad and Vadodara. Always polite chauffeurs and zero surge charge even during heavy monsoon rains.",
-    routeTaken: "Surat ➔ Ahmedabad City"
+    text: "Excellent outstation cab service from Surat. Comfortable journey, safe driving, and reasonable fares.",
+    routeTaken: "Surat Outstation Highway"
   },
   {
     id: "rev-4",
-    author: "Kiranbhai Desai",
-    location: "Adajan, Surat",
-    date: "1 month ago",
+    author: "DAYASHANKAR UPADHYAY",
+    location: "Surat, Gujarat",
+    date: "3 weeks ago",
     rating: 5,
-    text: "Superb service by Swastik Cab. Ertiga was very neat and sanitized. Driver helped our elderly parents with luggage. Highly recommend for any outstation travel in Gujarat.",
-    routeTaken: "Surat ➔ Saputara Hill Tour"
+    text: "Great airport taxi service in Surat. Timely pickup, smooth driving, and excellent customer service.",
+    routeTaken: "Surat Airport (STV) Transfer"
+  },
+  {
+    id: "rev-5",
+    author: "Navin Tiwari",
+    location: "Surat, Gujarat",
+    date: "3 weeks ago",
+    rating: 5,
+    text: "Excellent cab service with a clean car and punctual pickup. Will recommend to others.",
+    routeTaken: "Surat Doorstep Pickup"
+  },
+  {
+    id: "rev-6",
+    author: "Khushboo Tiwari",
+    location: "Surat, Gujarat",
+    date: "3 weeks ago",
+    rating: 5,
+    text: "Great option for local travel, airport transfers, and outstation trips. Good service and a pleasant experience.",
+    routeTaken: "Local & Outstation Trips"
+  },
+  {
+    id: "rev-7",
+    author: "Nirbhay Tiwari",
+    location: "Surat, Gujarat",
+    date: "3 weeks ago",
+    rating: 5,
+    text: "Great airport pickup service. The driver was punctual and professional. Very smooth experience.",
+    routeTaken: "Surat Airport Drop & Pickup"
+  },
+  {
+    id: "rev-8",
+    author: "Pooja Mishra",
+    location: "Surat, Gujarat",
+    date: "4 days ago",
+    rating: 5,
+    text: "Very excellent cab service thank you Swastik cab in surat taxi service.",
+    routeTaken: "Surat Taxi Service"
   }
 ];
 

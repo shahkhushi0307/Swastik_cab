@@ -32,13 +32,13 @@ export const GoogleReviewsSection: React.FC = () => {
           {/* Rating Summary Card */}
           <div className="flex items-center gap-4 bg-slate-50 border border-slate-200 p-3.5 rounded-xl shadow-2xs">
             <div className="text-center">
-              <span className="font-mono text-2xl font-black text-neutral-950 block leading-none">4.9</span>
+              <span className="font-mono text-2xl font-black text-neutral-950 block leading-none">5.0</span>
               <div className="flex items-center gap-0.5 mt-1 justify-center">
                 {[...Array(5)].map((_, i) => (
                   <StarIcon key={i} className="w-3.5 h-3.5 text-amber-500" />
                 ))}
               </div>
-              <span className="text-[10px] text-slate-500 font-semibold block mt-0.5">Google Rating</span>
+              <span className="text-[10px] text-slate-500 font-semibold block mt-0.5">16 Google Reviews</span>
             </div>
             <div className="h-9 w-px bg-slate-200" />
             <div className="flex items-center gap-2">
