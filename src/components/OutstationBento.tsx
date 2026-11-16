@@ -16,10 +16,10 @@ export const OutstationBento: React.FC = () => {
         
         {/* Header */}
         <motion.div 
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
           className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4"
         >
           <div>
@@ -76,7 +76,7 @@ export const OutstationBento: React.FC = () => {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: (idx % 6) * 0.08, ease: "easeOut" }}
               whileHover={{ y: -4 }}
-              className="bg-slate-50 hover:bg-white rounded-xl p-5 border border-slate-200 hover:border-amber-400 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
+              className="bg-slate-50 hover:bg-white rounded-xl p-5 border border-slate-200 hover:border-amber-400 shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 {/* Header Badge */}
@@ -105,7 +105,7 @@ export const OutstationBento: React.FC = () => {
                 </div>
 
                 {/* Distance & Duration */}
-                <div className="flex items-center justify-between p-3 rounded-lg bg-white border border-slate-200 mb-4 text-xs">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-white border border-slate-200 mb-3 text-xs">
                   <div>
                     <span className="text-slate-500 block text-[10px] uppercase font-bold">Distance</span>
                     <span className="font-mono font-bold text-neutral-950">{route.distance}</span>
@@ -118,7 +118,7 @@ export const OutstationBento: React.FC = () => {
                 </div>
 
                 {/* Route bullets */}
-                <ul className="space-y-1.5 mb-5 text-xs text-slate-700">
+                <ul className="space-y-1 mb-4 text-xs text-slate-700">
                   {route.highlights.map((h) => (
                     <li key={h} className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
@@ -128,7 +128,7 @@ export const OutstationBento: React.FC = () => {
                 </ul>
               </div>
 
-              {/* Action Link */}
+              {/* Action Button */}
               <motion.a
                 whileTap={{ scale: 0.98 }}
                 href={`https://wa.me/919173307039?text=${encodeURIComponent(
@@ -136,10 +136,10 @@ export const OutstationBento: React.FC = () => {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/btn w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-white hover:bg-neutral-950 text-neutral-950 hover:text-white border border-slate-300 hover:border-neutral-950 font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-2xs hover:shadow-md"
+                className="group/btn w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-white hover:bg-neutral-950 text-neutral-950 hover:text-white border border-slate-300 hover:border-neutral-950 font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-2xs hover:shadow-md active:scale-[0.98]"
               >
                 <WhatsAppIcon className="w-4 h-4 text-emerald-700 group-hover/btn:text-amber-400 transition-colors" />
-                <span>Inquire This Route</span>
+                <span>Book via WhatsApp</span>
                 <ArrowRightIcon className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
               </motion.a>
             </motion.div>
