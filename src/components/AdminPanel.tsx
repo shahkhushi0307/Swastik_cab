@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAppConfig } from '../lib/AppConfigContext';
-import { useAuth } from '../lib/AuthContext';
 import { 
   SwastikBrandLogo, 
   HomeIcon as Home, 
-  CheckIcon
+  CheckIcon, 
+  LockIcon
 } from './BrandIcons';
 
 interface AdminPanelProps {
@@ -13,7 +13,6 @@ interface AdminPanelProps {
 }
 
 export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
-  const { user } = useAuth();
   const { 
     fleetItems, 
     updateFleetItem, 
@@ -31,6 +30,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     clearAnalytics
   } = useAppConfig();
 
+  // Admin Security Pin / Passcode simulation
+  const [isAdminUnlocked, setIsAdminUnlocked] = useState<boolean>(() => {
+    return sessionStorage.getItem('swastik_admin_unlocked') === 'true';
+  });
+  const [pinInput, setPinInput] = useState('');
+  const [pinError, setPinError] = useState('');
+
   const [activeTab, setActiveTab] = useState<'overview' | 'fleet' | 'faqs' | 'metrics'>('overview');
   const [saveToast, setSaveToast] = useState<string | null>(null);
 
@@ -40,9 +46,29 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
   const [newSupporting, setNewSupporting] = useState('');
   const [showAddFaqModal, setShowAddFaqModal] = useState(false);
 
+  // Filter & Search states
+  const [carSearch, setCarSearch] = useState('');
+
   const showNotification = (msg: string) => {
     setSaveToast(msg);
     setTimeout(() => setSaveToast(null), 3000);
+  };
+
+  const handleUnlock = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Default pass key: 'admin' or '91733' (matching phone last 5 digits) or '1234'
+    if (pinInput.trim() === 'admin' || pinInput.trim() === '91733' || pinInput.trim() === '1234') {
+      setIsAdminUnlocked(true);
+      sessionStorage.setItem('swastik_admin_unlocked', 'true');
+      setPinError('');
+    } else {
+      setPinError('Invalid passcode. Hint: Use "admin" or "1234" to enter.');
+    }
+  };
+
+  const handleLockOut = () => {
+    setIsAdminUnlocked(false);
+    sessionStorage.removeItem('swastik_admin_unlocked');
   };
 
   const handleAddNewFaq = (e: React.FormEvent) => {
@@ -62,6 +88,75 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     showNotification('New FAQ added successfully!');
   };
 
+  const filteredFleet = fleetItems.filter(f => 
+    f.name.toLowerCase().includes(carSearch.toLowerCase()) || 
+    f.tag.toLowerCase().includes(carSearch.toLowerCase())
+  );
+
+  // 1. PIN LOCK SCREEN
+  if (!isAdminUnlocked) {
+    return (
+      <div className="pt-28 pb-20 min-h-screen bg-[#F7F5EE] flex items-center justify-center px-4">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="max-w-md w-full bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-xl space-y-6 text-center"
+        >
+          <div className="w-16 h-16 rounded-2xl bg-neutral-950 text-amber-400 mx-auto flex items-center justify-center shadow-md">
+            <LockIcon className="w-8 h-8" />
+          </div>
+
+          <div>
+            <h1 className="text-2xl font-black text-neutral-950 tracking-tight">Swastik Operations Portal</h1>
+            <p className="text-xs text-slate-500 mt-1">
+              Authorized admin access for rates, fleet photography, and dispatch analytics.
+            </p>
+          </div>
+
+          <form onSubmit={handleUnlock} className="space-y-4 text-left">
+            <div>
+              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
+                Enter Master Passcode
+              </label>
+              <input
+                type="password"
+                value={pinInput}
+                onChange={(e) => setPinInput(e.target.value)}
+                placeholder="Enter 'admin' or '1234'"
+                className="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 bg-slate-50 focus:bg-white text-center font-mono font-bold tracking-widest"
+                autoFocus
+                required
+              />
+            </div>
+
+            {pinError && (
+              <p className="text-xs text-rose-600 font-semibold text-center">{pinError}</p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full py-3.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm"
+            >
+              Unlock Admin Console
+            </button>
+          </form>
+
+          <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+            <button
+              type="button"
+              onClick={onGoHome}
+              className="text-slate-500 hover:text-neutral-950 font-bold"
+            >
+              ← Back to Homepage
+            </button>
+            <span className="text-[11px] text-slate-400">Passcode: admin</span>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
+
+  // 2. UNLOCKED FULL ADMIN CONSOLE
   return (
     <div className="pt-24 pb-20 min-h-screen bg-[#F7F5EE] text-slate-800 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -79,32 +174,39 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
           </motion.div>
         )}
 
-        {/* Top Header */}
+        {/* Top Control Bar */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <SwastikBrandLogo className="w-12 h-12" />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-2xl font-black text-neutral-950 tracking-tight">
-                  Swastik Cab Admin Console
+                  Swastik Cab Operations Console
                 </h1>
-                <span className="bg-amber-400 text-neutral-950 text-[10px] font-black uppercase px-2 py-0.5 rounded-full">
-                  Admin
+                <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase px-2 py-0.5 rounded-full border border-emerald-300">
+                  Live Sync
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
-                Logged in as <strong className="text-slate-800">{user?.email || 'admin@swastikcab.com'}</strong> • Live sync enabled
+                Surat Fleet & Tariff Management • Private URL: <code className="bg-slate-100 px-1 py-0.5 rounded text-neutral-900 font-bold">#admin</code>
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handleLockOut}
+              className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider transition-colors border border-slate-300"
+            >
+              Lock Console
+            </button>
             <button
               type="button"
               onClick={onGoHome}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-colors border border-slate-300"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm"
             >
-              <Home className="w-4 h-4 text-amber-600" />
+              <Home className="w-4 h-4 text-amber-400" />
               <span>View Live Website</span>
             </button>
           </div>
@@ -208,35 +310,43 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
         {/* TAB 2: FLEET PRICING & CAR IMAGES */}
         {activeTab === 'fleet' && (
           <div className="space-y-6">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h3 className="text-xl font-black text-neutral-950">Vehicle Fleet, Pricing & Card Images</h3>
                 <p className="text-xs text-slate-500">Edit per-km rates, min km/day, or replace car image URLs live across the entire website.</p>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  resetFleetItems();
-                  showNotification('Reset fleet cards to default values!');
-                }}
-                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 border border-slate-300"
-              >
-                Reset to Default
-              </button>
+              <div className="flex items-center gap-3">
+                <input
+                  type="text"
+                  value={carSearch}
+                  onChange={(e) => setCarSearch(e.target.value)}
+                  placeholder="Search vehicle..."
+                  className="px-3 py-1.5 text-xs rounded-xl border border-slate-300 bg-white"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetFleetItems();
+                    showNotification('Reset fleet cards to default values!');
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 border border-slate-300 whitespace-nowrap"
+                >
+                  Reset Defaults
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {fleetItems.map((vehicle) => (
+              {filteredFleet.map((vehicle) => (
                 <div key={vehicle.id} className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs space-y-4">
                   {/* Image Preview & URL */}
                   <div className="space-y-2">
-                    <div className="h-40 rounded-xl bg-slate-100 overflow-hidden relative border border-slate-200">
+                    <div className="h-44 rounded-xl bg-slate-100 overflow-hidden relative border border-slate-200">
                       <img
                         src={vehicle.imageUrl}
                         alt={vehicle.name}
                         className="w-full h-full object-cover"
                         onError={(e) => {
-                          // Fallback placeholder
                           (e.currentTarget as HTMLImageElement).src = '/images/swastik-hero-surat.webp';
                         }}
                       />
@@ -247,7 +357,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
 
                     <div>
                       <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
-                        Car Photo URL / Path
+                        Car Photo URL / Image Path
                       </label>
                       <input
                         type="text"
@@ -316,10 +426,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
 
                   <button
                     type="button"
-                    onClick={() => showNotification(`Updated ${vehicle.name} card!`)}
+                    onClick={() => showNotification(`Saved changes for ${vehicle.name}!`)}
                     className="w-full py-2.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors"
                   >
-                    Save Changes
+                    Save Vehicle Card
                   </button>
                 </div>
               ))}
