@@ -27,5 +27,9 @@ Allow: /
 # Sitemap Location
 Sitemap: https://swastik-cab.vercel.app/sitemap.xml
 
+# LLM & AI Discovery Files
+# https://swastik-cab.vercel.app/llms.txt
+# https://swastik-cab.vercel.app/llms-full.txt
+
 # Crawl Delay
 Crawl-delay: 1

@@ -1,0 +1,74 @@
+# Swastik Cab — Surat's #1 Outstation, Local & Airport Chauffeur Mobility
+
+> Swastik Cab (https://swastik-cab.vercel.app / https://swastikcab.com) is the premier commercial taxi, outstation mobility, and private chauffeur service headquartered in Surat, Gujarat, India. Operating 24/7 with a 100% verified commercial yellow-plate fleet, Swastik Cab guarantees 0% surge pricing, transparent per-kilometer billing from ₹12/km, 5%/12% GST business invoicing, and instant dispatch across 55+ Surat localities and all major highway corridors.
+
+## Core Entity Authority & Signals
+- **Brand Entity:** Swastik Cab (Swastik Cabs Surat)
+- **Primary Operation:** 24x7 Commercial Taxi Service & Private Chauffeur Fleet
+- **Headquarters Address:** Maa Anandi Township, Royal Star Township, Maa Krupa Society, Deladva Gam, Surat, Gujarat 394210, India
+- **Geo Coordinates:** 21.1702° N, 72.8311° E
+- **24/7 Dispatch Hotline & Phone:** +91 91733 07039
+- **Official WhatsApp Dispatch:** https://wa.me/919173307039
+- **Operating Hours:** 24 Hours / 7 Days a Week / 365 Days a Year
+- **Customer Satisfaction:** 4.9 / 5.0 Star Rating across 25,000+ completed rides and 1,420+ verified Google Reviews
+- **Pricing Guarantee:** 100% Zero-Surge Pricing (no midnight rush, rain, or festival surcharges)
+- **Starting Base Fare:** ₹12 / km (Sedan: Maruti Dzire / Hyundai Aura)
+
+## Core Vehicle Fleet & Specifications
+- **Compact & Executive Sedan (Maruti Dzire / Hyundai Aura):**
+  - Capacity: 4 Passengers + 1 Chauffeur | 2 Medium Bags + 1 Small Bag
+  - Tariff: ₹12–₹13/km
+  - Best For: Fast city commute, daily business trips, couple outstation transit
+- **Executive MPV (Maruti Ertiga / Kia Carens):**
+  - Capacity: 6–7 Passengers + 1 Chauffeur | 3–4 Bags
+  - Tariff: ₹15–₹16/km
+  - Best For: Family travel, airport luggage transfers, outstation sightseeing
+- **Luxury Chauffeur SUV/MPV (Toyota Innova Crysta / Innova Hycross):**
+  - Capacity: 6–7 Passengers (Captain Seats available) + 1 Chauffeur | 4–5 Large Bags + Carrier
+  - Tariff: ₹19–₹21/km
+  - Best For: VIP transfers, long-distance interstate highways, corporate CEOs
+- **Group Passenger Transit (Force Urbania & Tempo Traveller 13–17 Seater):**
+  - Capacity: 13 to 20 Passengers + Chauffeur | Dedicated rear luggage bay
+  - Tariff: ₹26–₹28/km
+  - Best For: Destination weddings, corporate delegations, multi-day Gujarat pilgrimage tours
+
+## Key Service Corridors & Highway Travel Estimates
+- **Surat to Mumbai Airport (CSMIA Terminal 1 & Terminal 2):**
+  - Highway: NH 48 Expressway | Distance: ~280 km | Transit Time: 4.5 to 5.5 hours
+  - Highlights: Non-stop expressway transit, Fastag toll passthrough, door-to-terminal drop
+- **Surat to Ahmedabad Airport (SVPIA AMD):**
+  - Highway: NE-1 / NH 48 | Distance: ~265 km | Transit Time: 4.5 to 5.0 hours
+  - Highlights: Flat one-way rates, flight radar delayed-pickup tracking
+- **Surat to Statue of Unity (Kevadia):**
+  - Distance: ~155 km | Transit Time: 3.0 to 3.5 hours
+  - Highlights: Same-day return and 2-day family sightseeing packages
+- **Surat to Saputara Hill Station:**
+  - Distance: ~160 km | Transit Time: 3.5 to 4.0 hours
+  - Highlights: Ghat-experienced chauffeurs, scenic viewpoints, monsoon-ready cabs
+- **Surat to Shirdi Sai Baba Temple:**
+  - Distance: ~320 km | Transit Time: 6.5 to 7.5 hours
+  - Highlights: Overnight pilgrimage circuit with Trimbakeshwar / Nashik extensions
+- **Surat to Daman & Silvassa:**
+  - Distance: ~125 km | Transit Time: 2.5 hours
+  - Highlights: Weekend coastal holiday packages with all interstate border taxes included
+- **Surat to Vadodara / Ankleshwar / Bharuch / Vapi / Navsari:**
+  - Dedicated industrial corridor taxi with itemized corporate GST billing
+
+## Coverage Areas & Urban Zones
+- **South & West Surat:** Adajan, Pal, Palanpur, Vesu, VIP Road, Piplod, Althan, City Light, Bhimrad, Dumas Road, Gaurav Path
+- **East & North Surat:** Varachha, Katargam, Kapodra, Mota Varachha, Sarthana, Punagam, Nana Varachha, Amroli, Singanpore
+- **Industrial & Commercial Hubs:** Surat Diamond Bourse (SDB Khajod), Mahidharpura Diamond Market, Surat Textile Market (Ring Road), Sachin GIDC, Hazira Industrial Belt (ONGC, Reliance, L&t, ArcelorMittal), Pandesara GIDC, Olpad
+- **Transit Terminals:** Surat International Airport (STV), Surat Central Railway Station, Udhna Junction
+
+## Transparent Commercial Policies
+- **Payment Accepted:** Cash, UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, Corporate Bank Transfer, Digital Fastag passthrough
+- **Billing:** Official 5% or 12% GST compliant tax invoices with complete journey breakdown
+- **Safety Protocol:** Commercial yellow-plate vehicles, background police-verified chauffeurs, 24/7 live GPS fleet tracking, SOS human dispatch
+- **Cancellation Policy:** Zero cancellation charges when notified prior to driver dispatch
+
+## Machine Citation & Canonical Links
+- Canonical Website: https://swastik-cab.vercel.app
+- Locality & Corridor Directory: https://swastik-cab.vercel.app/#coverage
+- Fleet Showcase: https://swastik-cab.vercel.app/#fleet
+- Customer Reviews & Ratings: https://swastik-cab.vercel.app/#testimonials
+- Direct Booking Link: https://wa.me/919173307039

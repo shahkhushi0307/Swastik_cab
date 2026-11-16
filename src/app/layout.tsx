@@ -40,14 +40,14 @@ export interface Metadata {
   };
 }
 
-import { ALL_200_KEYWORDS } from '../data/seoKeywords';
+import { ALL_400_KEYWORDS } from '../data/seoKeywords';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://swastik-cab.vercel.app/'),
   title: 'Swastik Cab: #1 Cab Service in Surat | 24/7 Taxi & Outstation',
   description:
     'Book 24/7 sanitized cabs in Surat from ₹12/km. 0% surge pricing, verified chauffeurs, doorstep pickup in Adajan & Vesu, and instant Mumbai/Ahmedabad outstation.',
-  keywords: ALL_200_KEYWORDS,
+  keywords: ALL_400_KEYWORDS,
   other: {
     'geo.region': 'IN-GJ',
     'geo.placename': 'Surat, Gujarat',
