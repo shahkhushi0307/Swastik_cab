@@ -18,10 +18,10 @@ export const FleetShowroom: React.FC = () => {
         
         {/* Header */}
         <motion.div 
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
           className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4"
         >
           <div>
@@ -69,7 +69,7 @@ export const FleetShowroom: React.FC = () => {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.08, ease: "easeOut" }}
                 whileHover={{ y: -4 }}
-                className="bg-white rounded-xl border border-slate-200 hover:border-amber-400 shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
+                className="bg-white rounded-xl border border-slate-200 hover:border-amber-400 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
                 <div>
                   {/* Photo with clean details */}
@@ -131,7 +131,7 @@ export const FleetShowroom: React.FC = () => {
                     href={`https://wa.me/919173307039?text=${encodeURIComponent(vehicle.inquiryMsg)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/btn w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-neutral-950 hover:bg-amber-400 text-white hover:text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-sm hover:shadow-md"
+                    className="group/btn w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-neutral-950 hover:bg-amber-400 text-white hover:text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-sm hover:shadow-md active:scale-[0.98]"
                   >
                     <WhatsAppIcon className="w-4 h-4 text-amber-400 group-hover/btn:text-emerald-800 transition-colors" />
                     <span>Inquire {vehicle.name.split('/')[0]} on WhatsApp</span>
