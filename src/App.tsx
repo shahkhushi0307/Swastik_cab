@@ -9,6 +9,7 @@ import { OutstationBento } from './components/OutstationBento';
 import { SafetyTrust } from './components/SafetyTrust';
 import { TariffTable } from './components/TariffTable';
 import { GoogleReviewsSection } from './components/GoogleReviewsSection';
+import { LocalityCoverageSection } from './components/LocalityCoverageSection';
 import { LocationMapSection } from './components/LocationMapSection';
 import { FaqSection } from './components/FaqSection';
 import { DirectInquirySection } from './components/DirectInquirySection';
@@ -152,6 +153,7 @@ export function AppContent() {
           <SafetyTrust />
           <TariffTable />
           <GoogleReviewsSection />
+          <LocalityCoverageSection />
           <LocationMapSection />
           <FaqSection />
           <DirectInquirySection />
