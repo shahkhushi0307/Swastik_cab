@@ -3,6 +3,7 @@ export interface Metadata {
   description?: string;
   keywords?: string[];
   metadataBase?: URL;
+  other?: Record<string, string>;
   alternates?: {
     canonical?: string;
   };
@@ -39,38 +40,20 @@ export interface Metadata {
   };
 }
 
+import { ALL_200_KEYWORDS } from '../data/seoKeywords';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://swastik-cab.vercel.app/'),
   title: 'Swastik Cab: #1 Cab Service in Surat | 24/7 Taxi & Outstation',
   description:
     'Book 24/7 sanitized cabs in Surat from ₹12/km. 0% surge pricing, verified chauffeurs, doorstep pickup in Adajan & Vesu, and instant Mumbai/Ahmedabad outstation.',
-  keywords: [
-    'cab service in surat',
-    'taxi service in surat',
-    'car rental surat',
-    'outstation cab surat',
-    'surat to mumbai airport cab',
-    'surat to ahmedabad cab',
-    'cab service near me surat',
-    'taxi near me adajan',
-    'cab booking vesu',
-    '24 hour taxi near surat railway station',
-    'airport taxi near me surat (STV)',
-    'who is the best cab service in surat',
-    'how much is taxi from surat to mumbai airport',
-    'fixed rate taxi surat to statue of unity',
-    'taxi with zero surge in surat',
-    'Adajan',
-    'Vesu',
-    'Piplod',
-    'Pal',
-    'Varachha',
-    'Katargam',
-    'Ring Road',
-    'Dumas Road',
-    'Surat International Airport (STV)',
-    'Surat Central Railway Station',
-  ],
+  keywords: ALL_200_KEYWORDS,
+  other: {
+    'geo.region': 'IN-GJ',
+    'geo.placename': 'Surat, Gujarat',
+    'geo.position': '21.1702;72.8311',
+    'ICBM': '21.1702, 72.8311',
+  },
   alternates: {
     canonical: 'https://swastik-cab.vercel.app/',
   },
