@@ -6,7 +6,7 @@ export interface SitemapItem {
 }
 
 export default function sitemap(): SitemapItem[] {
-  const baseUrl = 'https://swastikcab.com';
+  const baseUrl = 'https://swastik-cab.vercel.app';
   return [
     {
       url: `${baseUrl}/`,

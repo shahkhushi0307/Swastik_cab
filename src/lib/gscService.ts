@@ -39,7 +39,7 @@ export const getSavedGscCredentials = (): GscCredentials => {
     if (raw) return JSON.parse(raw);
   } catch {}
   return {
-    siteUrl: 'https://swastikcab.com/',
+    siteUrl: 'https://swastik-cab.vercel.app/',
   };
 };
 
@@ -58,7 +58,7 @@ export const fetchLiveGscPerformance = async (
   startDate?: string,
   endDate?: string
 ): Promise<GscFetchResult> => {
-  const targetSite = encodeURIComponent(creds.siteUrl || 'https://swastikcab.com/');
+  const targetSite = encodeURIComponent(creds.siteUrl || 'https://swastik-cab.vercel.app/');
   const endpoint = `https://www.googleapis.com/webmasters/v3/sites/${targetSite}/searchAnalytics/query`;
 
   const now = new Date();

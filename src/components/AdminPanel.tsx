@@ -640,7 +640,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
 
                 <div className="flex items-center gap-2">
                   <a
-                    href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fswastikcab.com%2F"
+                    href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fswastik-cab.vercel.app%2F"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-neutral-900 font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-1.5 border border-slate-300"
@@ -665,7 +665,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-amber-950 flex items-center gap-1.5">
                     <CheckCircle className="w-4 h-4 text-emerald-600" />
-                    <span>Connected GSC Property: <code className="bg-white px-1.5 py-0.5 rounded border border-amber-300 text-neutral-950 font-mono">https://swastikcab.com/</code> &amp; <code className="bg-white px-1.5 py-0.5 rounded border border-amber-300 text-neutral-950 font-mono">https://swastik-cab.vercel.app/</code></span>
+                    <span>Connected GSC Property: <code className="bg-white px-1.5 py-0.5 rounded border border-amber-300 text-neutral-950 font-mono">https://swastik-cab.vercel.app/</code></span>
                   </span>
                   <span className="text-[10px] uppercase font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">Live API Ready</span>
                 </div>

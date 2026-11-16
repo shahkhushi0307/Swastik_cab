@@ -12,12 +12,12 @@ export const JsonLdSchema: React.FC = () => {
     "@graph": [
       {
         "@type": ["TaxiService", "LocalBusiness"],
-        "@id": "https://swastikcab.com/#organization",
+        "@id": "https://swastik-cab.vercel.app/#organization",
         "name": "Swastik Cab",
         "alternateName": "Swastik Cabs Surat",
-        "url": "https://swastikcab.com",
-        "logo": "https://swastikcab.com/images/logo.png",
-        "image": "https://swastikcab.com/images/swastik-hero-surat.webp",
+        "url": "https://swastik-cab.vercel.app",
+        "logo": "https://swastik-cab.vercel.app/images/logo.png",
+        "image": "https://swastik-cab.vercel.app/images/swastik-hero-surat.webp",
         "description": "Surat's leading 24/7 outstation taxi and private chauffeur service offering guaranteed zero-surge pricing, sanitized cabs, and direct airport drops to Mumbai and Ahmedabad.",
         "telephone": "+919173307039",
         "priceRange": "₹₹",
@@ -165,7 +165,7 @@ export const JsonLdSchema: React.FC = () => {
       },
       {
         "@type": "FAQPage",
-        "@id": "https://swastikcab.com/#faq",
+        "@id": "https://swastik-cab.vercel.app/#faq",
         "mainEntity": [
           {
             "@type": "Question",
