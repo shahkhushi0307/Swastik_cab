@@ -99,7 +99,10 @@ export function AppContent() {
       )}
 
       {currentPage === '404' && (
-        <NotFoundPage onGoHome={() => handleNavClick('home')} />
+        <NotFoundPage 
+          onGoHome={() => handleNavClick('home')} 
+          onNavigate={(target) => handleNavClick(target)}
+        />
       )}
 
       {currentPage === 'home' && (
