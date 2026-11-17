@@ -33,14 +33,30 @@ export function AppContent() {
   // Check URL path or hash on initial load
   useEffect(() => {
     const checkPath = () => {
-      const path = window.location.pathname.toLowerCase();
+      const path = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
       const hash = window.location.hash.toLowerCase();
+
+      // Explicit custom routing logic
       if (path === '/admin' || hash === '#admin') {
         setCurrentPage('admin');
       } else if (path === '/privacy-policy') {
         setCurrentPage('privacy');
       } else if (path === '/terms-and-conditions') {
         setCurrentPage('terms');
+      } else if (path === '/profile') {
+        setCurrentPage('profile');
+      } else if (path === '/book') {
+        // If user visits /book, smoothly anchor to inquiry / booking section on home
+        setCurrentPage('home');
+        setTimeout(() => {
+          const el = document.getElementById('inquiry');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      } else if (path === '/' || path === '') {
+        setCurrentPage('home');
+      } else {
+        // Any unknown path (e.g. /unknown, /test-404, /random) renders our branded 404 page
+        setCurrentPage('404');
       }
     };
     checkPath();
