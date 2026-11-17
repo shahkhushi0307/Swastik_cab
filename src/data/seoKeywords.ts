@@ -29,11 +29,13 @@ export interface VoiceFaqItem {
 }
 
 export const SEO_KEYWORD_CLUSTERS = {
-  // Cluster 1: Core Transactional & Brand Dominance (1–25)
+  // Cluster 1: Core Transactional & Brand Dominance (1–27)
   coreTransactional: [
     'cab service in surat',
     'taxi service in surat',
     'best cab service in surat',
+    'best cab in surat',
+    'taxi service near me',
     'top rated taxi service surat',
     '24/7 taxi service surat',
     '24x7 cab booking surat',
