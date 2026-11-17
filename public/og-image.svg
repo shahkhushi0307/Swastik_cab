@@ -1,0 +1,78 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F5EE" />
+      <stop offset="100%" stop-color="#EDE8DF" />
+    </linearGradient>
+    <linearGradient id="amberGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <linearGradient id="cardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0B0F19" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Warm Ivory Canvas -->
+  <rect width="1200" height="630" fill="url(#bgGradient)" />
+
+  <!-- Top Accent Bar -->
+  <rect x="0" y="0" width="1200" height="10" fill="url(#amberGradient)" />
+
+  <!-- Decorative Subtle Grid Elements -->
+  <circle cx="1100" cy="120" r="240" fill="#D97706" opacity="0.05" />
+  <circle cx="150" cy="520" r="180" fill="#D97706" opacity="0.04" />
+
+  <!-- Main Card Container -->
+  <rect x="60" y="50" width="1080" height="530" rx="28" fill="url(#cardGradient)" stroke="#D97706" stroke-opacity="0.3" stroke-width="1.5" />
+
+  <!-- Brand Pill -->
+  <rect x="110" y="100" width="340" height="40" rx="20" fill="#D97706" fill-opacity="0.15" stroke="#F59E0B" stroke-opacity="0.4" />
+  <circle cx="130" cy="120" r="5" fill="#10B981" />
+  <text x="148" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="800" fill="#F59E0B" letter-spacing="2">
+    SURAT'S #1 OUTSTATION FLEET
+  </text>
+
+  <!-- Main Heading -->
+  <text x="110" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="52" font-weight="900" fill="#FFFFFF" letter-spacing="-1.5">
+    Swastik Cab
+  </text>
+
+  <!-- Subheading -->
+  <text x="110" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="600" fill="#E5E7EB">
+    Premium Chauffeur &amp; Airport Mobility • 24/7 Doorstep Dispatch
+  </text>
+
+  <!-- Key Value Props Bar -->
+  <g transform="translate(110, 310)">
+    <!-- Stat 1 -->
+    <rect x="0" y="0" width="210" height="95" rx="16" fill="#1F2937" stroke="#374151" />
+    <text x="20" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#F59E0B">4.9 ★</text>
+    <text x="20" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#9CA3AF">25,000+ Verified Rides</text>
+
+    <!-- Stat 2 -->
+    <rect x="230" y="0" width="210" height="95" rx="16" fill="#1F2937" stroke="#374151" />
+    <text x="250" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#10B981">0% Surge</text>
+    <text x="250" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#9CA3AF">Fixed Upfront Guarantee</text>
+
+    <!-- Stat 3 -->
+    <rect x="460" y="0" width="210" height="95" rx="16" fill="#1F2937" stroke="#374151" />
+    <text x="480" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">From ₹12/km</text>
+    <text x="480" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#9CA3AF">Dzire, Ertiga, Innova</text>
+
+    <!-- Stat 4 -->
+    <rect x="690" y="0" width="240" height="95" rx="16" fill="#1F2937" stroke="#374151" />
+    <text x="710" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="26" font-weight="900" fill="#38BDF8">CSMIA &amp; NMI</text>
+    <text x="710" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#9CA3AF">Mumbai Airport Express</text>
+  </g>
+
+  <!-- Bottom Contact Bar -->
+  <rect x="110" y="445" width="930" height="80" rx="20" fill="#D97706" fill-opacity="0.1" stroke="#D97706" stroke-opacity="0.3" />
+  <text x="140" y="493" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">
+    Dispatch Hotline: <tspan fill="#F59E0B">+91 91733 07039</tspan>
+  </text>
+  <text x="680" y="493" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" fill="#9CA3AF">
+    Official Portal: <tspan fill="#FFFFFF">swastik-cab.vercel.app</tspan>
+  </text>
+</svg>

@@ -17,6 +17,9 @@ import { Footer } from './components/Footer';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { TermsAndConditions } from './components/TermsAndConditions';
 import { NotFoundPage } from './components/NotFoundPage';
+import { RouteDetailView } from './components/RouteDetailView';
+import { CompareDetailView } from './components/CompareDetailView';
+import { PROGRAMMATIC_ROUTES, PROGRAMMATIC_COMPARE_PAGES, ProgrammaticRoutePage, ProgrammaticComparePage } from './data/programmaticSeoPages';
 import { ProfileSettingsPage } from './components/ProfileSettingsPage';
 import { AdminPanel } from './components/AdminPanel';
 import { AuthModal } from './components/AuthModal';
@@ -25,7 +28,9 @@ import { StickyMobileCTA } from './components/StickyMobileCTA';
 import { JsonLdSchema } from './components/JsonLdSchema';
 
 export function AppContent() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms' | 'profile' | 'admin' | '404'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms' | 'profile' | 'admin' | '404' | 'route-detail' | 'compare-detail'>('home');
+  const [activeRoute, setActiveRoute] = useState<ProgrammaticRoutePage | null>(null);
+  const [activeComparePage, setActiveComparePage] = useState<ProgrammaticComparePage | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'signup' | 'forgot'>('login');
   const { trackEvent } = useAppConfig();
@@ -35,6 +40,27 @@ export function AppContent() {
     const checkPath = () => {
       const path = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
       const hash = window.location.hash.toLowerCase();
+
+      // Programmatic route matches
+      if (path.startsWith('/routes/')) {
+        const slug = path.replace('/routes/', '');
+        const matched = PROGRAMMATIC_ROUTES.find((r) => r.slug === slug);
+        if (matched) {
+          setActiveRoute(matched);
+          setCurrentPage('route-detail');
+          return;
+        }
+      }
+
+      if (path.startsWith('/compare/')) {
+        const slug = path.replace('/compare/', '');
+        const matched = PROGRAMMATIC_COMPARE_PAGES.find((c) => c.slug === slug);
+        if (matched) {
+          setActiveComparePage(matched);
+          setCurrentPage('compare-detail');
+          return;
+        }
+      }
 
       // Explicit custom routing logic
       if (path === '/admin' || hash === '#admin') {
@@ -148,6 +174,20 @@ export function AppContent() {
 
       {currentPage === 'admin' && (
         <AdminPanel onGoHome={() => handleNavClick('home')} />
+      )}
+
+      {currentPage === 'route-detail' && activeRoute && (
+        <RouteDetailView 
+          route={activeRoute} 
+          onGoHome={() => handleNavClick('home')} 
+        />
+      )}
+
+      {currentPage === 'compare-detail' && activeComparePage && (
+        <CompareDetailView 
+          page={activeComparePage} 
+          onGoHome={() => handleNavClick('home')} 
+        />
       )}
 
       {currentPage === '404' && (
