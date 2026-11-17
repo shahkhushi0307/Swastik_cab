@@ -5,9 +5,12 @@ export interface SitemapItem {
   priority?: number;
 }
 
+import { PROGRAMMATIC_ROUTES, PROGRAMMATIC_COMPARE_PAGES } from '../data/programmaticSeoPages';
+
 export default function sitemap(): SitemapItem[] {
   const baseUrl = 'https://swastik-cab.vercel.app';
-  return [
+  
+  const baseItems: SitemapItem[] = [
     {
       url: `${baseUrl}/`,
       lastModified: new Date(),
@@ -28,6 +31,12 @@ export default function sitemap(): SitemapItem[] {
     },
     {
       url: `${baseUrl}/#tariffs`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/#coverage`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.9,
@@ -57,4 +66,22 @@ export default function sitemap(): SitemapItem[] {
       priority: 0.5,
     },
   ];
+
+  // Programmatic Highway & Airport Corridors
+  const routeItems: SitemapItem[] = PROGRAMMATIC_ROUTES.map((route) => ({
+    url: `${baseUrl}/routes/${route.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
+  // Programmatic Commercial Comparison Hubs
+  const compareItems: SitemapItem[] = PROGRAMMATIC_COMPARE_PAGES.map((page) => ({
+    url: `${baseUrl}/compare/${page.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
+  return [...baseItems, ...routeItems, ...compareItems];
 }

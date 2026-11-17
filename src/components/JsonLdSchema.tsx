@@ -53,6 +53,8 @@ export const JsonLdSchema: React.FC = () => {
           "longitude": 72.8311
         },
         "knowsAbout": [
+          "Taxi Service Near Me",
+          "Best Cab in Surat",
           "Outstation Cab Service Surat",
           "Surat Airport Taxi Transfers",
           "Surat to Mumbai Airport Cab",
