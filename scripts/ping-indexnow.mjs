@@ -2,43 +2,23 @@
  * Script to automatically ping IndexNow API (Bing, Yandex, Naver, Seznam)
  * submitting all canonical and programmatic landing pages.
  */
+import { 
+  PROGRAMMATIC_ROUTES, 
+  PROGRAMMATIC_COMPARE_PAGES, 
+  PROGRAMMATIC_AREAS 
+} from '../src/data/programmaticSeoPages.ts';
+
 async function pingIndexNow() {
   const host = 'swastik-cab.vercel.app';
   const key = 'b77fca0ac8889d25';
-  
-  const routes = [
-    'surat-to-mumbai-airport-cab',
-    'mumbai-airport-to-surat-cab',
-    'surat-to-ahmedabad-cab',
-    'surat-to-statue-of-unity-cab',
-    'surat-to-saputara-cab',
-    'surat-to-vadodara-cab',
-    'surat-to-navi-mumbai-airport-cab',
-    'navi-mumbai-airport-to-surat-cab',
-    'surat-to-gift-city-gandhinagar-cab',
-    'surat-to-dholera-sir-cab',
-    'surat-to-dahej-gandhar-cab',
-    'surat-to-morbi-rajkot-cab',
-    'surat-to-gir-national-park-diu-cab',
-    'surat-to-dwarka-somnath-tour-cab',
-    'surat-to-lonavala-mahabaleshwar-cab',
-    'surat-to-goa-outstation-cab'
-  ];
-
-  const compares = [
-    'swastik-cab-vs-ola-outstation-surat',
-    'swastik-cab-vs-uber-intercity-surat',
-    'swastik-cab-vs-app-cabs-mumbai-airport',
-    'kia-carens-vs-innova-crysta-cab-surat',
-    'one-way-drop-vs-round-trip-outstation-cab'
-  ];
 
   const urlList = [
     `https://${host}/`,
     `https://${host}/privacy-policy`,
     `https://${host}/terms-and-conditions`,
-    ...routes.map(r => `https://${host}/routes/${r}`),
-    ...compares.map(c => `https://${host}/compare/${c}`)
+    ...PROGRAMMATIC_ROUTES.map(r => `https://${host}/routes/${r.slug}`),
+    ...PROGRAMMATIC_COMPARE_PAGES.map(c => `https://${host}/compare/${c.slug}`),
+    ...PROGRAMMATIC_AREAS.map(a => `https://${host}/areas/${a.slug}`),
   ];
 
   const payload = {

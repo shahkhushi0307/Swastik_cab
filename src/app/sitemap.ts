@@ -5,7 +5,11 @@ export interface SitemapItem {
   priority?: number;
 }
 
-import { PROGRAMMATIC_ROUTES, PROGRAMMATIC_COMPARE_PAGES } from '../data/programmaticSeoPages';
+import { 
+  PROGRAMMATIC_ROUTES, 
+  PROGRAMMATIC_COMPARE_PAGES,
+  PROGRAMMATIC_AREAS 
+} from '../data/programmaticSeoPages';
 
 export default function sitemap(): SitemapItem[] {
   const baseUrl = 'https://swastik-cab.vercel.app';
@@ -31,7 +35,7 @@ export default function sitemap(): SitemapItem[] {
     },
   ];
 
-  // Programmatic Highway & Airport Corridors
+  // Programmatic Highway & Airport Corridors (38 Routes)
   const routeItems: SitemapItem[] = PROGRAMMATIC_ROUTES.map((route) => ({
     url: `${baseUrl}/routes/${route.slug}`,
     lastModified: new Date(),
@@ -39,7 +43,7 @@ export default function sitemap(): SitemapItem[] {
     priority: 0.85,
   }));
 
-  // Programmatic Commercial Comparison Hubs
+  // Programmatic Commercial Comparison Hubs (5 Hubs)
   const compareItems: SitemapItem[] = PROGRAMMATIC_COMPARE_PAGES.map((page) => ({
     url: `${baseUrl}/compare/${page.slug}`,
     lastModified: new Date(),
@@ -47,5 +51,13 @@ export default function sitemap(): SitemapItem[] {
     priority: 0.85,
   }));
 
-  return [...baseItems, ...routeItems, ...compareItems];
+  // Programmatic Surat Localities & Industrial Hubs (35 Areas)
+  const areaItems: SitemapItem[] = PROGRAMMATIC_AREAS.map((area) => ({
+    url: `${baseUrl}/areas/${area.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
+  return [...baseItems, ...routeItems, ...compareItems, ...areaItems];
 }
