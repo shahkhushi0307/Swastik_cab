@@ -224,6 +224,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenAuth }) => {
                 </button>
               </li>
               <li>
+                <button type="button" onClick={() => onNavClick('admin')} className="hover:text-amber-400 text-left font-bold text-amber-300">
+                  Fleet Admin Console
+                </button>
+              </li>
+              <li>
                 <button type="button" onClick={() => onNavClick('404-test')} className="hover:text-amber-400 text-left">
                   404 Page Preview
                 </button>
