@@ -704,31 +704,202 @@ export const SEO_KEYWORD_CLUSTERS = {
 
 };
 
-// Flattened Array of All 600 Strictly Unique SEO & AI Keywords
-export const ALL_600_KEYWORDS: string[] = Array.from(new Set([
-  ...SEO_KEYWORD_CLUSTERS.coreTransactional,
-  ...SEO_KEYWORD_CLUSTERS.westSouthWestSurat,
-  ...SEO_KEYWORD_CLUSTERS.eastNorthIndustrialSurat,
-  ...SEO_KEYWORD_CLUSTERS.airportsAndStations,
-  ...SEO_KEYWORD_CLUSTERS.southAndAllGujarat,
-  ...SEO_KEYWORD_CLUSTERS.interstateCorridors,
-  ...SEO_KEYWORD_CLUSTERS.fleetAndVoiceAeo,
-  ...SEO_KEYWORD_CLUSTERS.landmarksMallsHospitalsColleges,
-  ...SEO_KEYWORD_CLUSTERS.pilgrimageHeritageCircuits,
-  ...SEO_KEYWORD_CLUSTERS.extendedInterstateCircuits,
-  ...SEO_KEYWORD_CLUSTERS.corporateNriWeddingSpecialized,
-  ...SEO_KEYWORD_CLUSTERS.aiModeVoiceConversational,
-  ...SEO_KEYWORD_CLUSTERS.naviMumbaiAndExpressways,
-  ...SEO_KEYWORD_CLUSTERS.suratMetroAndTransitFeeders,
-  ...SEO_KEYWORD_CLUSTERS.comparisonAndCommercialIntent,
-  ...SEO_KEYWORD_CLUSTERS.gujaratiAndHindiTransliterated,
-  ...SEO_KEYWORD_CLUSTERS.corporateLogisticsAndEvents,
-  ...SEO_KEYWORD_CLUSTERS.aiModeLongTailDecisions,
-]));
+// ============================================================================
+// 1,000+ UNIQUE KEYWORD COMBINATORIAL SEO, GEO & AEO MATRIX GENERATOR
+// ============================================================================
 
-// Backward compatibility aliases
-export const ALL_400_KEYWORDS: string[] = ALL_600_KEYWORDS;
-export const ALL_200_KEYWORDS: string[] = ALL_600_KEYWORDS;
+// Dimension A — 14 High-Intent Search Modifiers
+export const COMBINATORIAL_MODIFIERS = [
+  'best cab in',
+  'best cabs in',
+  'cab in',
+  'cabs in',
+  'cab service in',
+  'taxi service in',
+  'taxi service near',
+  'cab booking in',
+  '24/7 taxi service in',
+  'affordable cab service in',
+  '7 seater cab in',
+  'airport taxi service in',
+  'outstation cab from surat to',
+  'one way cab from surat to'
+] as const;
+
+// Dimension B — 54 Surat Micro-Localities, GIDCs & Transit Hubs
+export const SURAT_MICRO_LOCALITIES = [
+  'Vesu Surat',
+  'VIP Road Vesu Surat',
+  'Canal Road Vesu Surat',
+  'Someshwara Enclave Vesu',
+  'Bhimrad Surat',
+  'Adajan Surat',
+  'Adajan Patiya Surat',
+  'Pal Surat',
+  'Pal RTO Surat',
+  'Palanpur Jakatnaka Surat',
+  'Piplod Surat',
+  'Dumas Road Surat',
+  'Dumas Beach Surat',
+  'Athwa Lines Surat',
+  'Athwagate Surat',
+  'City Light Surat',
+  'Althan Surat',
+  'Bhatar Surat',
+  'Ghod Dod Road Surat',
+  'Parle Point Surat',
+  'Majura Gate Surat',
+  'Nanpura Surat',
+  'Rander Surat',
+  'Jahangirpura Surat',
+  'Jahangirabad Surat',
+  'LP Savani Road Surat',
+  'Gaurav Path Surat',
+  'Varachha Surat',
+  'Mota Varachha Surat',
+  'Nana Varachha Surat',
+  'Sarthana Jakatnaka Surat',
+  'Yogi Chowk Surat',
+  'Kapodra Surat',
+  'Katargam Surat',
+  'Ved Road Surat',
+  'Amroli Surat',
+  'Utran Surat',
+  'Ring Road Surat',
+  'Sahara Darwaja Surat',
+  'Udhna Surat',
+  'Pandesara GIDC Surat',
+  'Dindoli Surat',
+  'Godadara Surat',
+  'Parvat Patiya Surat',
+  'Kamrej Surat',
+  'Kadodara Surat',
+  'Sachin GIDC Surat',
+  'Hazira Surat',
+  'Surat International Airport STV',
+  'Surat Railway Station',
+  'Udhna Railway Station',
+  'Surat Diamond Bourse Khajod',
+  'VR Mall Surat',
+  'SVNIT Surat'
+] as const;
+
+// Dimension C — 45 Gujarat, Maharashtra & Rajasthan Cities
+export const OUTSTATION_AND_DESTINATION_CITIES = [
+  'Mumbai',
+  'Mumbai Airport Terminal 2',
+  'Navi Mumbai International Airport NMI',
+  'Thane',
+  'Pune',
+  'Nashik',
+  'Shirdi',
+  'Lonavala',
+  'Daman',
+  'Silvassa',
+  'Vapi',
+  'Valsad',
+  'Navsari',
+  'Bardoli',
+  'Billimora',
+  'Saputara',
+  'Bharuch',
+  'Ankleshwar',
+  'Dahej',
+  'Statue of Unity Kevadia',
+  'Rajpipla',
+  'Vadodara',
+  'Anand',
+  'Nadiad',
+  'Ahmedabad',
+  'Ahmedabad Airport AMD',
+  'Gandhinagar',
+  'GIFT City Gandhinagar',
+  'Mehsana',
+  'Ambaji',
+  'Palanpur',
+  'Bhavnagar',
+  'Rajkot',
+  'Hirasar Airport Rajkot',
+  'Morbi',
+  'Jamnagar',
+  'Junagadh',
+  'Somnath',
+  'Dwarka',
+  'Bhuj Kutch',
+  'Dholera SIR',
+  'Udaipur',
+  'Mount Abu',
+  'Indore',
+  'Ujjain'
+] as const;
+
+// Helper to generate deduplicated permutations
+const generateCombinatorialKeywords = (): {
+  allKeywords: string[];
+  vesuKeywords: string[];
+  suratLocalKeywords: string[];
+  outstationKeywords: string[];
+} => {
+  const localModifiers = COMBINATORIAL_MODIFIERS.slice(0, 12); // Modifiers 1-12 for localities
+  const allModifiers = COMBINATORIAL_MODIFIERS; // Modifiers 1-14 for destinations
+
+  const allSet = new Set<string>();
+  const vesuSet = new Set<string>();
+  const suratLocalSet = new Set<string>();
+  const outstationSet = new Set<string>();
+
+  // 1. Generate Local Surat Permutations (54 areas × 12 modifiers = 648 permutations)
+  for (const mod of localModifiers) {
+    for (const area of SURAT_MICRO_LOCALITIES) {
+      const phrase = `${mod} ${area}`.toLowerCase();
+      allSet.add(phrase);
+      suratLocalSet.add(phrase);
+      if (area.toLowerCase().includes('vesu')) {
+        vesuSet.add(phrase);
+      }
+    }
+  }
+
+  // 2. Generate Outstation & Interstate Permutations (45 destinations × 14 modifiers = 630 permutations)
+  for (const mod of allModifiers) {
+    for (const city of OUTSTATION_AND_DESTINATION_CITIES) {
+      const phrase = `${mod} ${city}`.toLowerCase();
+      allSet.add(phrase);
+      outstationSet.add(phrase);
+    }
+  }
+
+  // 3. Append existing curated SEO clusters to preserve hand-tuned queries
+  const existingClusters = Object.values(SEO_KEYWORD_CLUSTERS).flat();
+  for (const term of existingClusters) {
+    allSet.add(term.toLowerCase());
+  }
+
+  return {
+    allKeywords: Array.from(allSet),
+    vesuKeywords: Array.from(vesuSet),
+    suratLocalKeywords: Array.from(suratLocalSet),
+    outstationKeywords: Array.from(outstationSet),
+  };
+};
+
+const combinatorialResults = generateCombinatorialKeywords();
+
+// Export helper selectors
+export const ALL_1000_KEYWORDS: string[] = combinatorialResults.allKeywords;
+export const VESU_KEYWORDS: string[] = combinatorialResults.vesuKeywords;
+export const SURAT_LOCAL_KEYWORDS: string[] = combinatorialResults.suratLocalKeywords;
+export const OUTSTATION_CITY_KEYWORDS: string[] = combinatorialResults.outstationKeywords;
+
+// Build-time validation assertion that matrix is >= 1,000 unique terms
+if (ALL_1000_KEYWORDS.length < 1000) {
+  throw new Error(`[SEO Architecture Assertion Failed]: ALL_1000_KEYWORDS contains only ${ALL_1000_KEYWORDS.length} keywords. Minimum 1000 required.`);
+}
+
+// Backward compatibility exports
+export const ALL_600_KEYWORDS: string[] = ALL_1000_KEYWORDS;
+export const ALL_400_KEYWORDS: string[] = ALL_1000_KEYWORDS;
+export const ALL_200_KEYWORDS: string[] = ALL_1000_KEYWORDS;
 
 // Structured West & South-West Surat Localities
 export const WEST_SOUTHWEST_LOCALITIES: LocalityItem[] = [

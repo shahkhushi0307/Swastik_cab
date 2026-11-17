@@ -19,7 +19,15 @@ import { TermsAndConditions } from './components/TermsAndConditions';
 import { NotFoundPage } from './components/NotFoundPage';
 import { RouteDetailView } from './components/RouteDetailView';
 import { CompareDetailView } from './components/CompareDetailView';
-import { PROGRAMMATIC_ROUTES, PROGRAMMATIC_COMPARE_PAGES, ProgrammaticRoutePage, ProgrammaticComparePage } from './data/programmaticSeoPages';
+import { AreaDetailView } from './components/AreaDetailView';
+import { 
+  PROGRAMMATIC_ROUTES, 
+  PROGRAMMATIC_COMPARE_PAGES, 
+  PROGRAMMATIC_AREAS,
+  ProgrammaticRoutePage, 
+  ProgrammaticComparePage,
+  ProgrammaticAreaPage 
+} from './data/programmaticSeoPages';
 import { ProfileSettingsPage } from './components/ProfileSettingsPage';
 import { AdminPanel } from './components/AdminPanel';
 import { AuthModal } from './components/AuthModal';
@@ -28,9 +36,10 @@ import { StickyMobileCTA } from './components/StickyMobileCTA';
 import { JsonLdSchema } from './components/JsonLdSchema';
 
 export function AppContent() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms' | 'profile' | 'admin' | '404' | 'route-detail' | 'compare-detail'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms' | 'profile' | 'admin' | '404' | 'route-detail' | 'compare-detail' | 'area-detail'>('home');
   const [activeRoute, setActiveRoute] = useState<ProgrammaticRoutePage | null>(null);
   const [activeComparePage, setActiveComparePage] = useState<ProgrammaticComparePage | null>(null);
+  const [activeArea, setActiveArea] = useState<ProgrammaticAreaPage | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'signup' | 'forgot'>('login');
   const { trackEvent } = useAppConfig();
@@ -58,6 +67,16 @@ export function AppContent() {
         if (matched) {
           setActiveComparePage(matched);
           setCurrentPage('compare-detail');
+          return;
+        }
+      }
+
+      if (path.startsWith('/areas/')) {
+        const slug = path.replace('/areas/', '');
+        const matched = PROGRAMMATIC_AREAS.find((a) => a.slug === slug);
+        if (matched) {
+          setActiveArea(matched);
+          setCurrentPage('area-detail');
           return;
         }
       }
@@ -186,6 +205,13 @@ export function AppContent() {
       {currentPage === 'compare-detail' && activeComparePage && (
         <CompareDetailView 
           page={activeComparePage} 
+          onGoHome={() => handleNavClick('home')} 
+        />
+      )}
+
+      {currentPage === 'area-detail' && activeArea && (
+        <AreaDetailView 
+          area={activeArea} 
           onGoHome={() => handleNavClick('home')} 
         />
       )}
