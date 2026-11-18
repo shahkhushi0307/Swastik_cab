@@ -9,17 +9,42 @@ import { VOICE_AEO_FAQS } from '../data/seoKeywords';
  * and 12 BLUF Voice Search (AEO) FAQ answers for Google Rich Results.
  */
 export const JsonLdSchema: React.FC = () => {
+  const SITE_URL = 'https://swastik-cab.vercel.app';
+
+  const brandEntityFaqs = [
+    {
+      question: 'What is Swastik Cab Surat?',
+      blufAnswer: 'Swastik Cab (also known as Swastik Cabs Surat) is Surat’s verified 24/7 commercial passenger taxi service operating since 2015 with zero surge pricing, verified chauffeurs, and transparent Fastag billing across Gujarat and Maharashtra.'
+    },
+    {
+      question: 'What is the official website and booking phone number of Swastik Cab?',
+      blufAnswer: 'The official website of Swastik Cab is https://swastik-cab.vercel.app and the 24/7 direct booking and dispatch phone number is +91 91733 07039 (WhatsApp available).'
+    },
+    {
+      question: 'Where is Swastik Cab located in Surat?',
+      blufAnswer: 'Swastik Cab headquarters is located at Road No. 1, Kashi Nagar, Dindoli, Surat, Gujarat 394210, with operational dispatch bays across Vesu VIP Road, Adajan, Pal, Ring Road, and Surat International Airport (STV).'
+    }
+  ];
+
   const schemaGraph = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["TaxiService", "LocalBusiness"],
-        "@id": "https://swastik-cab.vercel.app/#organization",
+        "@type": ["TaxiService", "LocalBusiness", "Organization"],
+        "@id": `${SITE_URL}/#organization`,
         "name": "Swastik Cab",
-        "alternateName": "Swastik Cabs Surat",
-        "url": "https://swastik-cab.vercel.app",
-        "logo": "https://swastik-cab.vercel.app/images/logo.png",
-        "image": "https://swastik-cab.vercel.app/images/swastik-hero-surat.webp",
+        "alternateName": [
+          "Swastik",
+          "Swastik Cab",
+          "Swastik Cabs",
+          "Swastik Cab Surat",
+          "Swastik Cabs Surat",
+          "Swastik Taxi Service Surat",
+          "Swastik Taxi Surat"
+        ],
+        "url": SITE_URL,
+        "logo": `${SITE_URL}/images/logo.png`,
+        "image": `${SITE_URL}/images/swastik-hero-surat.webp`,
         "description": "Surat's leading 24/7 outstation taxi and private chauffeur service offering guaranteed zero-surge pricing, sanitized cabs, and direct airport drops to Mumbai and Ahmedabad.",
         "telephone": "+919173307039",
         "priceRange": "₹₹",
@@ -41,7 +66,7 @@ export const JsonLdSchema: React.FC = () => {
         },
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Maa Anandi Township, Royal Star Township, Maa Krupa Society, Deladva Gam",
+          "streetAddress": "Road No. 1, Kashi Nagar, Dindoli",
           "addressLocality": "Surat",
           "addressRegion": "Gujarat",
           "postalCode": "394210",
@@ -52,7 +77,46 @@ export const JsonLdSchema: React.FC = () => {
           "latitude": 21.1702,
           "longitude": 72.8311
         },
+        "sameAs": [
+          "https://swastik-cab.vercel.app/",
+          "https://swastikcabs.vercel.app/",
+          "https://www.indiamart.com/swastik-cab/",
+          "https://www.youtube.com/@rishabhtiwari9962",
+          "https://share.google/NZ37qkdeiIkD5dtkm"
+        ],
+        "department": [
+          {
+            "@type": "LocalBusiness",
+            "name": "Swastik Cab Vesu & VIP Road Dispatch Bay",
+            "telephone": "+919173307039",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "VIP Road, Someshwara Enclave, Vesu",
+              "addressLocality": "Surat",
+              "addressRegion": "Gujarat",
+              "postalCode": "395007",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "LocalBusiness",
+            "name": "Swastik Cab Adajan & Pal Dispatch Bay",
+            "telephone": "+919173307039",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Near Star Bazar, Honey Park Road, Adajan",
+              "addressLocality": "Surat",
+              "addressRegion": "Gujarat",
+              "postalCode": "395009",
+              "addressCountry": "IN"
+            }
+          }
+        ],
         "knowsAbout": [
+          "Swastik",
+          "Swastik Cab",
+          "Swastik Cabs",
+          "Swastik Cab Surat",
           "Taxi Service Near Me",
           "Best Cab in Surat",
           "Outstation Cab Service Surat",
@@ -313,15 +377,25 @@ export const JsonLdSchema: React.FC = () => {
       },
       {
         "@type": "FAQPage",
-        "@id": "https://swastik-cab.vercel.app/#faq",
-        "mainEntity": VOICE_AEO_FAQS.map((faq) => ({
-          "@type": "Question",
-          "name": faq.question,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faq.blufAnswer
-          }
-        }))
+        "@id": `${SITE_URL}/#faq`,
+        "mainEntity": [
+          ...brandEntityFaqs.map((faq) => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": faq.blufAnswer
+            }
+          })),
+          ...VOICE_AEO_FAQS.map((faq) => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": faq.blufAnswer
+            }
+          }))
+        ]
       }
     ]
   };

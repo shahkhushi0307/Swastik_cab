@@ -20,6 +20,8 @@ import { NotFoundPage } from './components/NotFoundPage';
 import { RouteDetailView } from './components/RouteDetailView';
 import { CompareDetailView } from './components/CompareDetailView';
 import { AreaDetailView } from './components/AreaDetailView';
+import AboutPage from './app/about/page';
+import ContactPage from './app/contact/page';
 import { 
   PROGRAMMATIC_ROUTES, 
   PROGRAMMATIC_COMPARE_PAGES, 
@@ -36,7 +38,7 @@ import { StickyMobileCTA } from './components/StickyMobileCTA';
 import { JsonLdSchema } from './components/JsonLdSchema';
 
 export function AppContent() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms' | 'profile' | 'admin' | '404' | 'route-detail' | 'compare-detail' | 'area-detail'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'privacy' | 'terms' | 'profile' | 'admin' | '404' | 'route-detail' | 'compare-detail' | 'area-detail' | 'about' | 'contact'>('home');
   const [activeRoute, setActiveRoute] = useState<ProgrammaticRoutePage | null>(null);
   const [activeComparePage, setActiveComparePage] = useState<ProgrammaticComparePage | null>(null);
   const [activeArea, setActiveArea] = useState<ProgrammaticAreaPage | null>(null);
@@ -84,6 +86,10 @@ export function AppContent() {
       // Explicit custom routing logic
       if (path === '/admin' || hash === '#admin') {
         setCurrentPage('admin');
+      } else if (path === '/about') {
+        setCurrentPage('about');
+      } else if (path === '/contact') {
+        setCurrentPage('contact');
       } else if (path === '/privacy-policy') {
         setCurrentPage('privacy');
       } else if (path === '/terms-and-conditions') {
@@ -119,6 +125,18 @@ export function AppContent() {
   };
 
   const handleNavClick = (target: string) => {
+    if (target === 'about') {
+      window.history.pushState({}, '', '/about');
+      setCurrentPage('about');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (target === 'contact') {
+      window.history.pushState({}, '', '/contact');
+      setCurrentPage('contact');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (target === 'privacy') {
       setCurrentPage('privacy');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -176,6 +194,14 @@ export function AppContent() {
       />
 
       {/* 2. Page Router */}
+      {currentPage === 'about' && (
+        <AboutPage />
+      )}
+
+      {currentPage === 'contact' && (
+        <ContactPage />
+      )}
+
       {currentPage === 'privacy' && (
         <PrivacyPolicy onBack={() => handleNavClick('home')} />
       )}
