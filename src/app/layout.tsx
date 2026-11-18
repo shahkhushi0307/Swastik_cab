@@ -5,6 +5,10 @@ export interface Metadata {
   authors?: { name: string; url?: string }[];
   creator?: string;
   publisher?: string;
+  icons?: {
+    icon?: string | { url: string; sizes?: string; type?: string }[];
+    apple?: string | { url: string; sizes?: string; type?: string }[];
+  };
   keywords?: string[];
   metadataBase?: URL;
   verification?: {
@@ -70,6 +74,16 @@ export const metadata: Metadata = {
   authors: [{ name: 'Swastik Cab Surat', url: SITE_URL }],
   creator: 'Swastik Cab Surat',
   publisher: 'Swastik Cab Surat',
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
   keywords: ALL_1000_KEYWORDS,
   verification: {
     google: GSC_VERIFICATION,
