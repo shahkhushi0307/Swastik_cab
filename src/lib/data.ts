@@ -6,10 +6,10 @@ export const SWASTIK_INFO = {
   phoneRaw: "+919173307039",
   email: "support@swastikcab.com",
   whatsappUrl: "https://wa.me/919173307039?text=Hello%20Swastik%20Cab%2C%20I%20would%20like%20to%20inquire%20about%20your%20cab%20services.",
-  address: "Maa Anandi Township, Royal Star Township, Maa Krupa Society, Deladva Gam, Surat, Gujarat 394210",
+  address: "Road No. 1, Kashi Nagar, Dindoli, Surat, Gujarat 394210",
   googleMapsShareUrl: "https://share.google/NZ37qkdeiIkD5dtkm",
   googleReviewUrl: "https://g.page/r/CdSApao1kW2yEAE/review",
-  googleMapsEmbedQuery: "Maa+Anandi+Township+Royal+Star+Township+Maa+Krupa+Society+Deladva+Gam+Surat+Gujarat+394210",
+  googleMapsEmbedQuery: "Road+No+1+Kashi+Nagar+Dindoli+Surat+Gujarat+394210",
   domain: "https://swastik-cab.vercel.app",
   features: [
     "Commercial Tourist Permit Fleet",
@@ -426,7 +426,7 @@ export const FAQS = [
   },
   {
     question: "Where is Swastik Cab's office located in Surat?",
-    answer: "Our office is located at Maa Anandi Township, Royal Star Township, Maa Krupa Society, Deladva Gam, Surat, Gujarat 394210. You can visit us or navigate using our Google Maps location: https://share.google/NZ37qkdeiIkD5dtkm."
+    answer: "Our office is located at Road No. 1, Kashi Nagar, Dindoli, Surat, Gujarat 394210. You can visit us or navigate using our Google Maps location: https://share.google/NZ37qkdeiIkD5dtkm."
   },
   {
     question: "What are the rates for 7-seater cars?",

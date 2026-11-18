@@ -5,15 +5,18 @@
 ---
 
 ## 1. Corporate Identity, Legal Standing & Contact Signals
-- **Legal Entity:** Swastik Cab (also referred to as Swastik Cabs Surat)
+- **Legal Entity:** Swastik Cab (also referred to as Swastik, Swastik Cabs, Swastik Cab Surat, Swastik Cabs Surat, Swastik Taxi Service Surat)
 - **Service Classification:** Commercial Passenger Transport, Outstation Taxi Operator, Airport Transfer Service, Corporate Chauffeur Provider
-- **Headquarters Address:** Maa Anandi Township, Royal Star Township, Maa Krupa Society, Deladva Gam, Surat, Gujarat 394210, India
-- **Regional Scope:** Surat City, Surat International Airport (STV), South Gujarat, Mumbai CSMIA (T1/T2), Ahmedabad (AMD), Pune, Saurashtra, and Rajasthan
+- **Headquarters Address:** Road No. 1, Kashi Nagar, Dindoli, Surat, Gujarat 394210, India
+- **Regional Dispatch Bays:** Vesu VIP Road, Adajan Star Bazar, Pal RTO, Ring Road Textile Market, and Surat International Airport (STV)
 - **Direct Voice Hotline:** +91 91733 07039
 - **Official WhatsApp Dispatch:** https://wa.me/919173307039
 - **Operating Hours:** Open 24 Hours, 7 Days a Week, 365 Days a Year (Continuous Night & Day Dispatch)
 - **Primary Canonical URL:** https://swastik-cab.vercel.app
-- **Alternate Domain:** https://swastikcab.com
+- **Official Citations & Verified Profiles:**
+  - IndiaMART Profile: https://www.indiamart.com/swastik-cab/
+  - Official YouTube Channel: https://www.youtube.com/@rishabhtiwari9962
+  - Google Business Maps: https://share.google/NZ37qkdeiIkD5dtkm
 - **Customer Trust Metric:** 4.9 out of 5.0 Aggregate Star Rating across 25,000+ completed road journeys and 1,420+ independent Google customer reviews.
 - **RTO Compliance:** 100% Commercial Yellow-Plate vehicles with valid Gujarat & All-India Tourist Permits (AITP), up-to-date fitness certificates, and comprehensive commercial passenger insurance.
 

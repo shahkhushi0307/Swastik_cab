@@ -73,16 +73,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenAuth }) => {
               <SwastikBrandLogo className="w-10 h-10" />
               <div>
                 <span className="font-black text-white text-base block">Swastik Cab</span>
-                <span className="text-[10px] text-amber-400 font-bold">Taxi Service Surat</span>
+                <span className="text-[10px] text-amber-400 font-bold">Official 24/7 Surat Taxi & Outstation Fleet</span>
               </div>
             </div>
             <p className="text-slate-400 leading-relaxed">
               Surat's verified chauffeur and outstation taxi service. Reliable airport drops to Mumbai and Ahmedabad with commercial tourist vehicles.
             </p>
-            <div className="space-y-1.5 text-slate-400 pt-1">
+            <address className="not-italic space-y-1.5 text-slate-400 pt-1 block">
               <div className="flex items-start gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-                <span>Maa Anandi Township, Royal Star Township, Maa Krupa Society, Deladva Gam, Surat, Gujarat 394210</span>
+                <span>Road No. 1, Kashi Nagar, Dindoli, Surat, Gujarat 394210</span>
+              </div>
+              <div className="text-[11px] text-amber-300/90 pl-5">
+                Dispatch Bays: Vesu • Adajan • Ring Road • STV Airport
               </div>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -100,7 +103,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenAuth }) => {
                   {SWASTIK_INFO.email}
                 </a>
               </div>
-            </div>
+            </address>
           </div>
 
           {/* Col 2: Fleet */}
@@ -203,6 +206,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenAuth }) => {
           <div>
             <h4 className="font-bold uppercase tracking-wider text-white mb-3">Legal & Trust</h4>
             <ul className="space-y-2 text-slate-400">
+              <li>
+                <button type="button" onClick={() => onNavClick('about')} className="hover:text-amber-400 text-left underline font-medium">
+                  About Swastik Cab
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavClick('contact')} className="hover:text-amber-400 text-left underline font-medium">
+                  Contact & Dispatch Desk
+                </button>
+              </li>
               <li>
                 <button type="button" onClick={() => onNavClick('privacy')} className="hover:text-amber-400 text-left underline">
                   Privacy Policy

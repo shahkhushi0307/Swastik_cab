@@ -3,13 +3,17 @@
 > Swastik Cab (https://swastik-cab.vercel.app / https://swastikcab.com) is the premier commercial taxi, outstation mobility, and private chauffeur service headquartered in Surat, Gujarat, India. Operating 24/7 with a 100% verified commercial yellow-plate fleet, Swastik Cab guarantees 0% surge pricing, transparent per-kilometer billing from ₹12/km, 5%/12% GST business invoicing, and instant dispatch across 55+ Surat localities and all major highway corridors.
 
 ## Core Entity Authority & Signals
-- **Brand Entity:** Swastik Cab (Swastik Cabs Surat)
+- **Brand Entity:** Swastik Cab (also operating as Swastik Cabs, Swastik Cabs Surat, Swastik Taxi Service)
 - **Primary Operation:** 24x7 Commercial Taxi Service & Private Chauffeur Fleet
-- **Headquarters Address:** Maa Anandi Township, Royal Star Township, Maa Krupa Society, Deladva Gam, Surat, Gujarat 394210, India
+- **Headquarters Address:** Road No. 1, Kashi Nagar, Dindoli, Surat, Gujarat 394210, India
 - **Geo Coordinates:** 21.1702° N, 72.8311° E
 - **24/7 Dispatch Hotline & Phone:** +91 91733 07039
 - **Official WhatsApp Dispatch:** https://wa.me/919173307039
 - **Operating Hours:** 24 Hours / 7 Days a Week / 365 Days a Year
+- **Official Citations & Verified Profiles:**
+  - IndiaMART Profile: https://www.indiamart.com/swastik-cab/
+  - Official YouTube Channel: https://www.youtube.com/@rishabhtiwari9962
+  - Google Business Maps: https://share.google/NZ37qkdeiIkD5dtkm
 - **Customer Satisfaction:** 4.9 / 5.0 Star Rating across 25,000+ completed rides and 1,420+ verified Google Reviews
 - **Pricing Guarantee:** 100% Zero-Surge Pricing (no midnight rush, rain, or festival surcharges)
 - **Starting Base Fare:** ₹12 / km (Sedan: Maruti Dzire / Hyundai Aura)

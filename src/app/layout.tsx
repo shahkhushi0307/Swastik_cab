@@ -1,8 +1,17 @@
 export interface Metadata {
   title?: string | { default: string; template: string };
   description?: string;
+  applicationName?: string;
+  authors?: { name: string; url?: string }[];
+  creator?: string;
+  publisher?: string;
   keywords?: string[];
   metadataBase?: URL;
+  verification?: {
+    google?: string;
+    yandex?: string;
+    other?: Record<string, string>;
+  };
   other?: Record<string, string>;
   alternates?: {
     canonical?: string;
@@ -42,12 +51,29 @@ export interface Metadata {
 
 import { ALL_1000_KEYWORDS } from '../data/seoKeywords';
 
+const SITE_URL =
+  (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_SITE_URL) ||
+  (typeof process !== 'undefined' && process.env?.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://swastik-cab.vercel.app');
+
+const GSC_VERIFICATION =
+  (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_GSC_VERIFICATION) ||
+  'googleb77fca0ac8889d25';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://swastik-cab.vercel.app/'),
-  title: 'Swastik Cab: #1 Cab Service in Surat | 24/7 Taxi & Outstation',
+  metadataBase: new URL(SITE_URL),
+  title: 'Swastik Cab (Swastik Cabs Surat) — #1 24/7 Taxi & Outstation Service',
   description:
-    'Book 24/7 sanitized cabs in Surat from ₹12/km. 0% surge pricing, verified chauffeurs, doorstep pickup in Adajan & Vesu, and instant Mumbai/Ahmedabad outstation.',
+    'Book 24/7 sanitized cabs in Surat from ₹12/km. 0% surge pricing, verified chauffeurs, doorstep pickup in Vesu & Adajan, and direct Mumbai/Ahmedabad outstation drops.',
+  applicationName: 'Swastik Cab',
+  authors: [{ name: 'Swastik Cab Surat', url: SITE_URL }],
+  creator: 'Swastik Cab Surat',
+  publisher: 'Swastik Cab Surat',
   keywords: ALL_1000_KEYWORDS,
+  verification: {
+    google: GSC_VERIFICATION,
+  },
   other: {
     'geo.region': 'IN-GJ',
     'geo.placename': 'Surat, Gujarat',
@@ -55,7 +81,7 @@ export const metadata: Metadata = {
     'ICBM': '21.1702, 72.8311',
   },
   alternates: {
-    canonical: 'https://swastik-cab.vercel.app/',
+    canonical: `${SITE_URL}/`,
   },
   robots: {
     index: true,
@@ -69,16 +95,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Swastik Cab - #1 Cab & Outstation Taxi Service in Surat',
+    title: 'Swastik Cab (Swastik Cabs Surat) — #1 24/7 Taxi & Outstation Service',
     description:
       'Fixed upfront rates, sanitized vehicles, zero surge guarantee. 24/7 pickups across Surat, Mumbai Airport, Ahmedabad, and Statue of Unity.',
-    url: 'https://swastik-cab.vercel.app/',
+    url: `${SITE_URL}/`,
     siteName: 'Swastik Cab',
     locale: 'en_IN',
     type: 'website',
     images: [
       {
-        url: 'https://swastik-cab.vercel.app/images/swastik-hero-surat.webp',
+        url: `${SITE_URL}/images/swastik-hero-surat.webp`,
         width: 1200,
         height: 630,
         alt: 'Swastik Cab Surat Premium Taxi & Airport Chauffeur Fleet',
@@ -90,7 +116,7 @@ export const metadata: Metadata = {
     title: "Swastik Cab - Surat's Trusted Taxi & Airport Fleet",
     description:
       'Zero surge pricing, background-verified chauffeurs, 24/7 human dispatch in Surat. Call +91 91733 07039.',
-    images: ['https://swastik-cab.vercel.app/images/swastik-hero-surat.webp'],
+    images: [`${SITE_URL}/images/swastik-hero-surat.webp`],
   },
 };
 
