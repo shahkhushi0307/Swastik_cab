@@ -263,7 +263,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     }
   };
 
-  const handleSendPhoneOtp = (e?: React.FormEvent) => {
+  const handleSendPhoneOtp = (e?: React.FormEvent, via: 'whatsapp' | 'sms' = 'whatsapp') => {
     if (e) e.preventDefault();
     setAdminError('');
     setAdminSuccess('');
@@ -282,10 +282,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     setIsAuthenticating(true);
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     setGeneratedPhoneOtp(otp);
+
+    if (via === 'whatsapp') {
+      const text = encodeURIComponent(`Hello Swastik Cab Dispatch, Admin login verification code is *${otp}* for mobile +91 ${digits}.`);
+      window.open(`https://wa.me/919173307039?text=${text}`, '_blank', 'noopener,noreferrer');
+      setAdminSuccess(`WhatsApp chat opened with Admin OTP (${otp}) for +91 ${digits}.`);
+    } else {
+      setAdminSuccess(`OTP code generated for +91 ${digits}: ${otp}`);
+    }
+
     setIsAuthenticating(false);
     setPhoneOtpSent(true);
     setPhoneTimer(60);
-    setAdminSuccess(`OTP sent to +91 ${digits}. (Security Code: ${otp})`);
   };
 
   const handleVerifyPhoneOtp = (e: React.FormEvent) => {
@@ -830,13 +838,31 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                     </div>
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={isAuthenticating}
-                    className="w-full py-3.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm disabled:opacity-60 cursor-pointer"
-                  >
-                    {isAuthenticating ? 'Sending SMS OTP...' : 'Send 6-Digit SMS OTP'}
-                  </button>
+                  <div className="space-y-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={(e) => handleSendPhoneOtp(e, 'whatsapp')}
+                      disabled={isAuthenticating}
+                      className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 text-white shrink-0" />
+                      <span>Receive Admin OTP on WhatsApp (Free)</span>
+                    </button>
+
+                    <button
+                      type="submit"
+                      onClick={(e) => handleSendPhoneOtp(e, 'sms')}
+                      disabled={isAuthenticating}
+                      className="w-full py-3 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm disabled:opacity-60 cursor-pointer flex items-center justify-center gap-2"
+                    >
+                      <span>Instant Auto-Fill / SMS OTP</span>
+                      <ArrowRightIcon className="w-3.5 h-3.5 text-amber-400" />
+                    </button>
+
+                    <p className="text-center text-[10px] text-slate-500 font-medium">
+                      100% Free • Direct WhatsApp Dispatch Verification
+                    </p>
+                  </div>
                 </form>
               ) : (
                 <form onSubmit={handleVerifyPhoneOtp} className="space-y-4">
@@ -856,18 +882,29 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                     </div>
 
                     {generatedPhoneOtp && (
-                      <div className="pt-2 border-t border-amber-200 flex items-center justify-between gap-2">
+                      <div className="pt-2 border-t border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                           <span className="text-[11px] text-slate-600 block">Security Code:</span>
                           <strong className="font-mono text-amber-950 tracking-wider text-sm bg-white px-2 py-0.5 rounded border border-amber-300">{generatedPhoneOtp}</strong>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => setPhoneOtpInput(generatedPhoneOtp)}
-                          className="text-[11px] font-bold text-emerald-900 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
-                        >
-                          ⚡ Auto-fill Code
-                        </button>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setPhoneOtpInput(generatedPhoneOtp)}
+                            className="text-[11px] font-bold text-emerald-900 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                          >
+                            ⚡ Auto-fill Code
+                          </button>
+                          <a
+                            href={`https://wa.me/919173307039?text=${encodeURIComponent(`Hello Swastik Cab Dispatch, Admin login verification code is *${generatedPhoneOtp}* for mobile +91 ${adminPhone}.`)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[11px] font-bold text-neutral-950 bg-white hover:bg-slate-50 border border-slate-300 px-2 py-1 rounded-lg transition-colors cursor-pointer"
+                          >
+                            <WhatsAppIcon className="w-3 h-3 text-emerald-600" />
+                            <span>WhatsApp</span>
+                          </a>
+                        </div>
                       </div>
                     )}
                   </div>

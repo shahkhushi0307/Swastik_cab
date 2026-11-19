@@ -229,8 +229,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
   };
 
-  // Phone OTP handlers
-  const handleSendOtp = async (e?: React.FormEvent) => {
+  // Phone / WhatsApp OTP handlers
+  const handleSendOtp = async (e?: React.FormEvent, via: 'whatsapp' | 'sms' = 'whatsapp') => {
     if (e) e.preventDefault();
     const cleanDigits = otpPhone.replace(/\D/g, '').slice(-10);
     if (cleanDigits.length < 10) {
@@ -243,17 +243,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     const demoCode = Math.floor(100000 + Math.random() * 900000).toString();
     setGeneratedOtp(demoCode);
 
-    try {
-      const res = await sendRealSmsOtp({
-        phone: cleanDigits,
-        otpCode: demoCode,
-        riderName: otpRiderName,
-      });
-      setIsSmsGatewayConfigured(res.gatewayConfigured);
-      setSmsDeliveryMsg(res.message);
-    } catch {
-      setIsSmsGatewayConfigured(false);
-      setSmsDeliveryMsg(`Verification code: ${demoCode}`);
+    if (via === 'whatsapp') {
+      const text = encodeURIComponent(`Hello Swastik Cab Dispatch, my login OTP is *${demoCode}* for mobile number +91 ${cleanDigits}. Please verify my rider profile.`);
+      window.open(`https://wa.me/919173307039?text=${text}`, '_blank', 'noopener,noreferrer');
+      setSmsDeliveryMsg(`WhatsApp chat opened with your verification code: ${demoCode}`);
+      setIsSmsGatewayConfigured(true);
+    } else {
+      try {
+        const res = await sendRealSmsOtp({
+          phone: cleanDigits,
+          otpCode: demoCode,
+          riderName: otpRiderName,
+        });
+        setIsSmsGatewayConfigured(res.gatewayConfigured);
+        setSmsDeliveryMsg(res.message);
+      } catch {
+        setIsSmsGatewayConfigured(false);
+        setSmsDeliveryMsg(`Verification code: ${demoCode}`);
+      }
     }
 
     setOtpStep('verify');
@@ -264,7 +271,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const handleSendWhatsAppOtp = () => {
     if (!generatedOtp || !otpPhone) return;
     const cleanDigits = otpPhone.replace(/\D/g, '').slice(-10);
-    const text = encodeURIComponent(`Hello Swastik Cab Dispatch, my mobile login verification code is ${generatedOtp}. Please verify rider mobile +91 ${cleanDigits}.`);
+    const text = encodeURIComponent(`Hello Swastik Cab Dispatch, my login OTP verification code is *${generatedOtp}* for mobile +91 ${cleanDigits}.`);
     window.open(`https://wa.me/919173307039?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -538,23 +545,31 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     </div>
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={isSendingOtp}
-                    className="w-full py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-amber-500 shadow-2xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    {isSendingOtp ? (
-                      <>
-                        <div className="w-3.5 h-3.5 border-2 border-neutral-950 border-t-transparent rounded-full animate-spin" />
-                        <span>Sending OTP...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Send 6-Digit Mobile OTP</span>
-                        <ArrowRightIcon className="w-3.5 h-3.5" />
-                      </>
-                    )}
-                  </button>
+                  <div className="space-y-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={(e) => handleSendOtp(e, 'whatsapp')}
+                      disabled={isSendingOtp}
+                      className="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 text-white shrink-0" />
+                      <span>{isSendingOtp ? 'Preparing OTP...' : 'Receive Free OTP on WhatsApp'}</span>
+                    </button>
+
+                    <button
+                      type="submit"
+                      onClick={(e) => handleSendOtp(e, 'sms')}
+                      disabled={isSendingOtp}
+                      className="w-full py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-amber-500 shadow-2xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <span>Instant Auto-Fill / SMS OTP</span>
+                      <ArrowRightIcon className="w-3.5 h-3.5" />
+                    </button>
+
+                    <p className="text-center text-[10px] text-slate-500 font-medium">
+                      100% Free • Official WhatsApp: +91 91733 07039
+                    </p>
+                  </div>
                 </form>
               ) : (
                 /* Step 2: Verify Mobile OTP */
