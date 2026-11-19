@@ -180,7 +180,7 @@ export async function sendRealEmailOtp(payload: EmailOtpPayload): Promise<EmailS
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          sender: { name: 'Swastik Cab', email: 'swastikcab6@gmail.com' },
+          sender: { name: 'Swastik Cab', email: 'swastikcab3@gmail.com' },
           to: [{ email: cleanEmail, name: riderName }],
           subject: `Your Swastik Cab Login OTP: ${payload.otpCode}`,
           htmlContent: `<div style="font-family:sans-serif;padding:24px;border:1px solid #e2e8f0;border-radius:12px;max-width:480px;">
