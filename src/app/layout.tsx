@@ -67,9 +67,9 @@ const GSC_VERIFICATION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Swastik Cab (Swastik Cabs Surat) — #1 24/7 Taxi & Outstation Service',
+  title: 'Swastik Cab Surat: 24/7 Taxi Service Near Me | From ₹12/km (0% Surge)',
   description:
-    'Book 24/7 sanitized cabs in Surat from ₹12/km. 0% surge pricing, verified chauffeurs, doorstep pickup in Vesu & Adajan, and direct Mumbai/Ahmedabad outstation drops.',
+    '⚡ 10-Min Doorstep Pickup in Surat (Vesu, Adajan, Pal). Call +91 91733 07039. ₹12/km Sedan & 7-Seater Innova. Zero advance, 0% surge, 5.0★ verified drivers for Mumbai Airport & outstation.',
   applicationName: 'Swastik Cab',
   authors: [{ name: 'Swastik Cab Surat', url: SITE_URL }],
   creator: 'Swastik Cab Surat',
@@ -109,9 +109,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Swastik Cab (Swastik Cabs Surat) — #1 24/7 Taxi & Outstation Service',
+    title: 'Swastik Cab Surat: 24/7 Taxi Service Near Me | From ₹12/km (0% Surge)',
     description:
-      'Fixed upfront rates, sanitized vehicles, zero surge guarantee. 24/7 pickups across Surat, Mumbai Airport, Ahmedabad, and Statue of Unity.',
+      '⚡ 10-Min Doorstep Pickup in Surat (Vesu, Adajan, Pal). Call +91 91733 07039. ₹12/km Sedan & 7-Seater Innova. Zero advance, 0% surge, 5.0★ verified drivers for Mumbai Airport & outstation.',
     url: `${SITE_URL}/`,
     siteName: 'Swastik Cab',
     locale: 'en_IN',

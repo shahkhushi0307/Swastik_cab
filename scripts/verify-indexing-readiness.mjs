@@ -58,7 +58,7 @@ try {
   const indexHtml = fs.readFileSync('index.html', 'utf8');
   const hasCanonical = indexHtml.includes('https://swastik-cab.vercel.app');
   const hasGsc = indexHtml.includes('google-site-verification');
-  const hasBrandTitle = indexHtml.includes('Swastik Cab (Swastik Cabs Surat)');
+  const hasBrandTitle = indexHtml.includes('Swastik Cab') && (indexHtml.includes('Taxi Service Near Me') || indexHtml.includes('Swastik Cabs Surat'));
 
   if (hasCanonical && hasGsc && hasBrandTitle) {
     console.log('✅ index.html contains brand-first title, meta canonical, and Google Search Console tags.');
