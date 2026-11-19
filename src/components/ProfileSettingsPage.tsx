@@ -66,7 +66,7 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({ onBack
               onClick={onOpenAuth}
               className="w-full py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-amber-500 shadow-2xs transition-colors"
             >
-              Sign In with Email / Password
+              Sign In with Mobile OTP / Email
             </button>
             <button
               type="button"
