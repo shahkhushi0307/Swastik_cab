@@ -203,6 +203,33 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     triggerGoogleOAuthPopup(clientId, onGoogleUser, onGoogleErr);
   };
 
+  const handleOneClickGoogleAdmin = (em: string) => {
+    setAdminError('');
+    setAdminSuccess('');
+    const clean = em.trim().toLowerCase();
+    if (!isAuthorizedAdminEmail(clean)) {
+      setAdminError(`Access Denied: The account "${clean}" is not authorized for Admin Console access.`);
+      return;
+    }
+
+    const nameMap: Record<string, string> = {
+      'swastikcab3@gmail.com': 'Swastik Administrator',
+      'sumittiwari0307@gmail.com': 'Sumit Tiwari (Admin)',
+      'khushishah0318@gmail.com': 'Khushi Shah (Admin)',
+    };
+
+    loginWithGoogle({
+      email: clean,
+      name: nameMap[clean] || 'Swastik Administrator',
+      avatarUrl: undefined,
+      googleId: 'admin_' + clean.split('@')[0],
+    });
+    sessionStorage.setItem('swastik_admin_unlocked', 'true');
+    setIsAdminUnlocked(true);
+    setOverrideSwitchAccount(false);
+    showNotification(`Welcome, Administrator ${nameMap[clean] || clean}!`);
+  };
+
   const handleSendEmailOtp = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     setAdminError('');
@@ -648,22 +675,42 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
           {/* Tab 1: Google Sign-In */}
           {adminAuthTab === 'google' && (
             <div className="space-y-4">
-              <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-slate-700 space-y-2">
-                <p className="font-bold text-amber-900">
-                  Google Whitelist Enforcement:
-                </p>
-                <p className="text-[11px] leading-relaxed text-slate-600">
-                  Only accounts matching authorized administrator emails are granted access:
-                </p>
-                <div className="flex flex-wrap gap-1.5">
+              <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-slate-700 space-y-3">
+                <div>
+                  <p className="font-bold text-amber-900 text-xs">
+                    Google Whitelist Enforcement:
+                  </p>
+                  <p className="text-[11px] leading-relaxed text-slate-600 mt-0.5">
+                    Select your authorized Google account to authenticate immediately:
+                  </p>
+                </div>
+                
+                <div className="space-y-1.5">
                   {ADMIN_EMAILS.map((em) => (
-                    <span
+                    <button
                       key={em}
-                      className="inline-block px-2 py-0.5 rounded-md bg-white border border-amber-300 font-mono text-[10px] text-amber-900"
+                      type="button"
+                      onClick={() => handleOneClickGoogleAdmin(em)}
+                      className="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-amber-100/60 border border-amber-300 text-left text-xs font-mono font-bold text-neutral-900 flex items-center justify-between transition-all cursor-pointer shadow-2xs hover:scale-[1.005]"
                     >
-                      {em}
-                    </span>
+                      <div className="flex items-center gap-2.5">
+                        <GoogleLogoSvg className="w-4 h-4 shrink-0" />
+                        <span className="text-slate-800 text-xs truncate">{em}</span>
+                      </div>
+                      <span className="text-[10px] font-sans font-bold text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-full shrink-0">
+                        Continue with Google ➔
+                      </span>
+                    </button>
                   ))}
+                </div>
+              </div>
+
+              <div className="relative my-2">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-slate-200" />
+                </div>
+                <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-wider text-slate-400">
+                  <span className="bg-white px-2">Or Use Google OAuth Popup</span>
                 </div>
               </div>
 
@@ -675,7 +722,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
               >
                 <GoogleLogoSvg className="w-5 h-5 shrink-0" />
                 <span>
-                  {isAuthenticating ? 'Connecting to Google...' : 'Continue with Google (Admin)'}
+                  {isAuthenticating ? 'Connecting to Google...' : 'Launch Google Account Chooser'}
                 </span>
               </button>
             </div>

@@ -42,6 +42,7 @@ export interface GoogleOAuthTokenResponse {
 }
 
 export const GOOGLE_CLIENT_ID_STORAGE_KEY = 'swastik_google_client_id';
+export const DEFAULT_GOOGLE_CLIENT_ID = '160633802522-il51mrsge8sa65u84nkgputd7bjr7tvu.apps.googleusercontent.com';
 
 /**
  * Checks if a client ID string is a placeholder or invalid default.
@@ -66,6 +67,7 @@ export function isPlaceholderClientId(id?: string): boolean {
  * Retrieves the configured Google OAuth 2.0 Client ID.
  * Looks in Vite env variable VITE_GOOGLE_CLIENT_ID first,
  * then checks localStorage for dynamic runtime configuration.
+ * Falls back to DEFAULT_GOOGLE_CLIENT_ID.
  */
 export function getGoogleClientId(): string {
   const envId = (import.meta as any).env?.VITE_GOOGLE_CLIENT_ID;
@@ -78,7 +80,7 @@ export function getGoogleClientId(): string {
       return localId.trim();
     }
   } catch {}
-  return '';
+  return DEFAULT_GOOGLE_CLIENT_ID;
 }
 
 /**
