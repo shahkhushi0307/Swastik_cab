@@ -12,8 +12,12 @@ import {
   ArrowRightIcon,
   GoogleLogoSvg,
   ExternalLinkIcon,
-  MapPinIcon
+  MapPinIcon,
+  InvoiceIcon
 } from './BrandIcons';
+
+const BILL_GENERATOR_URL = 'https://bill-generator-alpha-self.vercel.app/admin/invoice';
+const BILL_GENERATOR_REPO = 'https://github.com/shahkhushi0307/Bill_Generator.git';
 
 interface AdminPanelProps {
   onGoHome: () => void;
@@ -49,7 +53,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
 
-  const [activeTab, setActiveTab] = useState<'overview' | 'users' | 'google' | 'fleet' | 'faqs' | 'metrics'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'users' | 'billing' | 'google' | 'fleet' | 'faqs' | 'metrics'>('overview');
+  const [showEmbeddedBilling, setShowEmbeddedBilling] = useState(false);
+  const [iframeKey, setIframeKey] = useState(0);
   const [saveToast, setSaveToast] = useState<string | null>(null);
 
   // New FAQ Form State
@@ -226,15 +232,28 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
             </button>
           </form>
 
-          <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-            <button
-              type="button"
-              onClick={onGoHome}
-              className="text-slate-500 hover:text-neutral-950 font-bold"
+          <div className="pt-2 border-t border-slate-100 flex flex-col gap-2.5 text-xs">
+            <a
+              href={BILL_GENERATOR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-amber-500 shadow-2xs transition-all cursor-pointer"
             >
-              ← Back to Homepage
-            </button>
-            <span className="text-[11px] text-slate-400">Passcode: admin</span>
+              <InvoiceIcon className="w-4 h-4 text-neutral-950" />
+              <span>Direct Open Bill Generator</span>
+              <ExternalLinkIcon className="w-3.5 h-3.5 text-neutral-900" />
+            </a>
+
+            <div className="flex items-center justify-between pt-1">
+              <button
+                type="button"
+                onClick={onGoHome}
+                className="text-slate-500 hover:text-neutral-950 font-bold"
+              >
+                ← Back to Homepage
+              </button>
+              <span className="text-[11px] text-slate-400">Passcode: admin</span>
+            </div>
           </div>
         </motion.div>
       </div>
@@ -380,7 +399,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center flex-wrap gap-2.5">
+            <a
+              href={BILL_GENERATOR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-black text-xs uppercase tracking-wider transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 border border-amber-500 cursor-pointer"
+              title="Open Official Swastik Cab Bill Generator Console in a new tab"
+            >
+              <InvoiceIcon className="w-4 h-4 text-neutral-950" />
+              <span>Bill Generator</span>
+              <ExternalLinkIcon className="w-3.5 h-3.5 text-neutral-900" />
+            </a>
+
             <button
               type="button"
               onClick={handleLockOut}
@@ -404,6 +435,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
           {[
             { id: 'overview', label: 'Traffic & Activity' },
             { id: 'users', label: `Registered Riders (${totalRealSignups})` },
+            { id: 'billing', label: 'Bill Generator & Invoices ⚡' },
             { id: 'google', label: 'Google Search Console & Maps' },
             { id: 'fleet', label: 'Fleet Pricing & Car Images' },
             { id: 'faqs', label: 'Manage FAQs & Answers' },
@@ -463,6 +495,50 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                 </div>
                 <span className="text-3xl font-black font-mono text-amber-500 block mt-2">{googleBusinessProfile.rating.toFixed(1)} ★</span>
                 <span className="text-[11px] text-slate-500 font-bold mt-1 inline-block">{googleBusinessProfile.reviewCount} Verified Google Reviews</span>
+              </div>
+            </div>
+
+            {/* Quick Bill Generator Access Banner */}
+            <div className="bg-gradient-to-r from-neutral-900 via-neutral-950 to-neutral-900 border border-amber-400/40 rounded-3xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-amber-400 text-neutral-950 flex items-center justify-center shrink-0 shadow-md font-black">
+                  <InvoiceIcon className="w-6 h-6 text-neutral-950" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-black uppercase tracking-widest bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-md border border-amber-400/30">
+                      Integrated Invoicing Suite
+                    </span>
+                    <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      Live on Vercel
+                    </span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-black text-white tracking-tight mt-1">
+                    Swastik Cab Invoice & Bill Generator
+                  </h3>
+                  <p className="text-xs text-slate-300 max-w-xl">
+                    Create professional GST invoices, customer receipts, and trip bills with one click.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('billing')}
+                  className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-extrabold text-xs uppercase tracking-wider border border-white/20 transition-all cursor-pointer"
+                >
+                  Manage Invoices
+                </button>
+                <a
+                  href={BILL_GENERATOR_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-black text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <span>Launch Generator</span>
+                  <ExternalLinkIcon className="w-3.5 h-3.5 text-neutral-950" />
+                </a>
               </div>
             </div>
 
@@ -621,6 +697,200 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                   )}
                 </tbody>
               </table>
+            </div>
+          </div>
+        )}
+
+        {/* TAB: BILL GENERATOR & INVOICES */}
+        {activeTab === 'billing' && (
+          <div className="space-y-6">
+            {/* Header Card */}
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="flex items-start sm:items-center gap-4">
+                <div className="w-14 h-14 rounded-2xl bg-amber-400 text-neutral-950 flex items-center justify-center shrink-0 shadow-md">
+                  <InvoiceIcon className="w-7 h-7 text-neutral-950" />
+                </div>
+                <div>
+                  <div className="flex items-center flex-wrap gap-2">
+                    <h2 className="text-2xl font-black text-neutral-950 tracking-tight">
+                      Swastik Cab Bill Generator Console
+                    </h2>
+                    <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border border-emerald-300">
+                      Live Vercel Connected
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-1 max-w-2xl">
+                    Generate GST-compliant trip receipts, tax invoices, outstation trip bills, and driver settlements directly for Swastik Cab customers.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center flex-wrap gap-3">
+                <a
+                  href={BILL_GENERATOR_REPO}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider transition-colors border border-slate-300 inline-flex items-center gap-1.5"
+                >
+                  <span>GitHub Repo</span>
+                  <ExternalLinkIcon className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowEmbeddedBilling(!showEmbeddedBilling)}
+                  className={`px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all border cursor-pointer ${
+                    showEmbeddedBilling 
+                      ? 'bg-neutral-950 text-white border-neutral-950' 
+                      : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-300'
+                  }`}
+                >
+                  {showEmbeddedBilling ? 'Hide Inbuilt View' : 'Embed in Admin Panel'}
+                </button>
+                <a
+                  href={BILL_GENERATOR_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-black text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 border border-amber-500 cursor-pointer"
+                >
+                  <span>Open Full Invoice App</span>
+                  <ExternalLinkIcon className="w-4 h-4 text-neutral-950" />
+                </a>
+              </div>
+            </div>
+
+            {/* Inbuilt Live Frame */}
+            {showEmbeddedBilling && (
+              <div className="bg-white rounded-3xl border-2 border-amber-400 shadow-xl overflow-hidden">
+                <div className="bg-neutral-950 px-5 py-3 flex items-center justify-between text-white border-b border-neutral-800">
+                  <div className="flex items-center gap-3">
+                    <span className="w-3 h-3 rounded-full bg-emerald-400 inline-block animate-pulse" />
+                    <span className="text-xs font-mono font-bold text-amber-400">
+                      https://bill-generator-alpha-self.vercel.app/admin/invoice
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setIframeKey(k => k + 1)}
+                      className="text-xs text-slate-300 hover:text-white px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 font-bold transition-colors cursor-pointer"
+                    >
+                      ↻ Refresh
+                    </button>
+                    <a
+                      href={BILL_GENERATOR_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-amber-300 hover:text-amber-200 font-bold flex items-center gap-1"
+                    >
+                      <span>Open In New Tab</span>
+                      <ExternalLinkIcon className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+                <div className="w-full h-[750px] bg-slate-50">
+                  <iframe
+                    key={iframeKey}
+                    src={BILL_GENERATOR_URL}
+                    title="Swastik Cab Bill Generator"
+                    className="w-full h-full border-none"
+                    allow="clipboard-write; print"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Feature Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs hover:border-amber-400 transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center font-bold text-lg mb-3">
+                  🧾
+                </div>
+                <h4 className="text-base font-black text-neutral-950">GST Tax Invoices & Receipts</h4>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Generates 5% or 12% passenger transport GST invoices with customer GSTIN, SAC codes, and trip breakdown.
+                </p>
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-emerald-700">✓ GST Compliant</span>
+                  <a
+                    href={BILL_GENERATOR_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold text-amber-700 hover:underline flex items-center gap-1"
+                  >
+                    <span>Create Bill</span> →
+                  </a>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs hover:border-amber-400 transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center font-bold text-lg mb-3">
+                  🚗
+                </div>
+                <h4 className="text-base font-black text-neutral-950">Outstation & Local Kilometers</h4>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Calculates minimum kilometers, toll tax, night charges, state permits, and driver allowance automatically.
+                </p>
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-emerald-700">✓ Auto Toll & Charges</span>
+                  <a
+                    href={BILL_GENERATOR_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold text-amber-700 hover:underline flex items-center gap-1"
+                  >
+                    <span>Calculate</span> →
+                  </a>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs hover:border-amber-400 transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-900 flex items-center justify-center font-bold text-lg mb-3">
+                  📄
+                </div>
+                <h4 className="text-base font-black text-neutral-950">Print & PDF Export</h4>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Download clean, official PDF invoices with Swastik Cab branding ready to send on WhatsApp or email.
+                </p>
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-emerald-700">✓ Instant Download</span>
+                  <a
+                    href={BILL_GENERATOR_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold text-amber-700 hover:underline flex items-center gap-1"
+                  >
+                    <span>Print PDF</span> →
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Launch Action Banner */}
+            <div className="bg-neutral-950 rounded-3xl p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-6 border border-amber-400">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold bg-amber-400/10 px-2 py-0.5 rounded">
+                  Official External Dispatch Tool
+                </span>
+                <h3 className="text-xl sm:text-2xl font-black tracking-tight mt-1 text-white">
+                  Ready to generate a new customer invoice?
+                </h3>
+                <p className="text-xs text-slate-400 mt-1">
+                  Click the button below to open the dedicated Bill Generator directly in full screen.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 shrink-0">
+                <a
+                  href={BILL_GENERATOR_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-black text-xs uppercase tracking-wider shadow-lg transition-transform hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <InvoiceIcon className="w-4 h-4 text-neutral-950" />
+                  <span>Open Bill Generator Console</span>
+                  <ExternalLinkIcon className="w-4 h-4 text-neutral-950" />
+                </a>
+              </div>
             </div>
           </div>
         )}

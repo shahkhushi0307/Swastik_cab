@@ -8,7 +8,9 @@ import {
   MapPinIcon as MapPin,
   ClockIcon as Clock,
   MailIcon as Mail,
-  PhoneIcon as Phone
+  PhoneIcon as Phone,
+  ExternalLinkIcon,
+  InvoiceIcon
 } from './BrandIcons';
 
 interface FooterProps {
@@ -240,6 +242,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenAuth }) => {
                 <button type="button" onClick={() => onNavClick('admin')} className="hover:text-amber-400 text-left font-bold text-amber-300">
                   Fleet Admin Console
                 </button>
+              </li>
+              <li>
+                <a
+                  href="https://bill-generator-alpha-self.vercel.app/admin/invoice"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-amber-400 text-left font-bold text-amber-300 flex items-center gap-1.5"
+                >
+                  <InvoiceIcon className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Bill & Invoice Generator</span>
+                  <ExternalLinkIcon className="w-3 h-3 text-amber-400/80" />
+                </a>
               </li>
               <li>
                 <button type="button" onClick={() => onNavClick('404-test')} className="hover:text-amber-400 text-left">

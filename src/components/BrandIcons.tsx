@@ -22,5 +22,6 @@ export {
   EyeIcon,
   EyeOffIcon,
   HomeIcon,
-  GoogleLogoSvg
+  GoogleLogoSvg,
+  InvoiceIcon
 } from './Icons';
