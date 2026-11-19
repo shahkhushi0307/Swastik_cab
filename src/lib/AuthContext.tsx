@@ -25,7 +25,7 @@ export interface GoogleLoginPayload {
 }
 
 export const ADMIN_EMAILS: readonly string[] = [
-  'swastikcab6@gmail.com',
+  'swastikcab3@gmail.com',
   'sumittiwari0307@gmail.com',
   'khushishah0318@gmail.com',
 ];
@@ -222,22 +222,50 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const registered = lookupRegisteredUser(clean);
     const isEmail = clean.includes('@');
     const digitsOnly = clean.replace(/\D/g, '').slice(-10);
+    const isAdminCredential = isValidAdminCredentials(clean, _pass);
 
     let resolvedName = '';
-    if (registered?.name) {
-      resolvedName = registered.name;
-    } else if (isEmail) {
-      resolvedName = formatNameFromEmail(clean);
-    } else if (digitsOnly) {
-      resolvedName = `Rider ${digitsOnly.slice(-4)}`;
-    } else if (clean) {
-      resolvedName = clean;
-    } else {
-      resolvedName = 'Rider';
-    }
+    let resolvedEmail = '';
+    let resolvedPhone = '';
 
-    const resolvedEmail = registered?.email || (isEmail ? clean.toLowerCase() : (digitsOnly ? `rider${digitsOnly.slice(-4)}@swastikcab.com` : 'rider@swastikcab.com'));
-    const resolvedPhone = registered?.phone || (digitsOnly ? `+91 ${digitsOnly.slice(0, 5)} ${digitsOnly.slice(5)}` : '');
+    if (isAdminCredential) {
+      if (clean.toLowerCase() === 'khushishah0318' || clean.toLowerCase() === 'khushishah0318@gmail.com') {
+        resolvedName = 'Khushi Shah (Admin)';
+        resolvedEmail = 'khushishah0318@gmail.com';
+        resolvedPhone = '+91 91733 07039';
+      } else if (clean.toLowerCase() === 'sumittiwari0307' || clean.toLowerCase() === 'sumittiwari0307@gmail.com') {
+        resolvedName = 'Sumit Tiwari (Admin)';
+        resolvedEmail = 'sumittiwari0307@gmail.com';
+        resolvedPhone = '+91 93276 08588';
+      } else if (clean.toLowerCase() === 'swastikcab3@gmail.com' || clean.toLowerCase() === 'swastikcab3') {
+        resolvedName = 'Swastik Cab Admin';
+        resolvedEmail = 'swastikcab3@gmail.com';
+        resolvedPhone = '+91 99214 41318';
+      } else if (ADMIN_PHONES.includes(digitsOnly)) {
+        resolvedName = 'Swastik Administrator';
+        resolvedEmail = 'swastikcab3@gmail.com';
+        resolvedPhone = `+91 ${digitsOnly.slice(0, 5)} ${digitsOnly.slice(5)}`;
+      } else {
+        resolvedName = 'Swastik Administrator';
+        resolvedEmail = 'swastikcab3@gmail.com';
+        resolvedPhone = '+91 91733 07039';
+      }
+    } else {
+      if (registered?.name) {
+        resolvedName = registered.name;
+      } else if (isEmail) {
+        resolvedName = formatNameFromEmail(clean);
+      } else if (digitsOnly) {
+        resolvedName = `Rider ${digitsOnly.slice(-4)}`;
+      } else if (clean) {
+        resolvedName = clean;
+      } else {
+        resolvedName = 'Rider';
+      }
+
+      resolvedEmail = registered?.email || (isEmail ? clean.toLowerCase() : (digitsOnly ? `rider${digitsOnly.slice(-4)}@swastikcab.com` : 'rider@swastikcab.com'));
+      resolvedPhone = registered?.phone || (digitsOnly ? `+91 ${digitsOnly.slice(0, 5)} ${digitsOnly.slice(5)}` : '');
+    }
 
     const loggedUser: UserProfile = {
       name: resolvedName,
@@ -316,7 +344,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const phoneUser: UserProfile = {
       name: defaultName,
-      email: existingProfile.email || registered?.email || `rider${digitsOnly.slice(-4)}@swastikcab.com`,
+      email: existingProfile.email || registered?.email || (isAuthorizedAdminPhone(digitsOnly) ? 'swastikcab3@gmail.com' : `rider${digitsOnly.slice(-4)}@swastikcab.com`),
       phone: formattedPhone,
       city: existingProfile.city || 'Surat',
       address: existingProfile.address || '',

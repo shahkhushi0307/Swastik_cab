@@ -91,7 +91,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
   const [overrideSwitchAccount, setOverrideSwitchAccount] = useState<boolean>(false);
 
   // Email OTP state
-  const [adminEmail, setAdminEmail] = useState<string>('swastikcab6@gmail.com');
+  const [adminEmail, setAdminEmail] = useState<string>('swastikcab3@gmail.com');
   const [emailOtpSent, setEmailOtpSent] = useState<boolean>(false);
   const [emailOtpInput, setEmailOtpInput] = useState<string>('');
   const [generatedEmailOtp, setGeneratedEmailOtp] = useState<string>('');
@@ -167,7 +167,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
       setIsAuthenticating(false);
       const email = (gUser.email || '').toLowerCase().trim();
       if (!isAuthorizedAdminEmail(email)) {
-        setAdminError(`Access Denied: The Google account "${email}" is not authorized for Admin Console access. Permitted accounts: swastikcab6@gmail.com, sumittiwari0307@gmail.com, khushishah0318@gmail.com.`);
+        setAdminError(`Access Denied: The Google account "${email}" is not authorized for Admin Console access. Permitted accounts: swastikcab3@gmail.com, sumittiwari0307@gmail.com, khushishah0318@gmail.com.`);
         return;
       }
 
@@ -215,7 +215,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     }
 
     if (!isAuthorizedAdminEmail(clean)) {
-      setAdminError(`Access Denied: "${clean}" is not an authorized Admin email. Access is strictly restricted to: swastikcab6@gmail.com, sumittiwari0307@gmail.com, or khushishah0318@gmail.com.`);
+      setAdminError(`Access Denied: "${clean}" is not an authorized Admin email. Access is strictly restricted to: swastikcab3@gmail.com, sumittiwari0307@gmail.com, or khushishah0318@gmail.com.`);
       return;
     }
 
@@ -464,7 +464,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
               <span>Authorized Administrator Whitelist:</span>
             </div>
             <p className="text-[11px] leading-relaxed">
-              • <strong>Authorized Emails / Google:</strong> swastikcab6@gmail.com, sumittiwari0307@gmail.com, khushishah0318@gmail.com<br />
+              • <strong>Authorized Emails / Google:</strong> swastikcab3@gmail.com, sumittiwari0307@gmail.com, khushishah0318@gmail.com<br />
               • <strong>Authorized Mobile Numbers:</strong> +91 99214 41318, +91 93276 08588, +91 91733 07039
             </p>
           </div>
@@ -503,8 +503,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     );
   }
 
-  // 2. ADMIN AUTHENTICATION GATE (When not unlocked)
-  if (!isAdminUnlocked) {
+  // 2. ADMIN AUTHENTICATION GATE (When not unlocked or not authenticated as authorized admin)
+  const isAuthorizedAndUnlocked = isAdminUnlocked && isAuthenticated && isAdmin;
+
+  if (!isAuthorizedAndUnlocked) {
     return (
       <div className="pt-28 pb-20 min-h-screen bg-[#F7F5EE] flex items-center justify-center px-4">
         <motion.div
@@ -692,7 +694,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                       type="email"
                       value={adminEmail}
                       onChange={(e) => setAdminEmail(e.target.value)}
-                      placeholder="e.g. swastikcab6@gmail.com"
+                      placeholder="e.g. swastikcab3@gmail.com"
                       className="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 bg-slate-50 focus:bg-white text-slate-900 font-medium"
                       required
                     />
