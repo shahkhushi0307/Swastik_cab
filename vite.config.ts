@@ -133,6 +133,35 @@ const otpEmailPlugin = (env: Record<string, string>) => ({
             res.end(JSON.stringify({ error: err?.message || 'Failed to process SMS OTP' }))
           }
         })
+      } else if (req.url === '/api/send-whatsapp' && req.method === 'POST') {
+        let body = ''
+        req.on('data', (chunk: any) => {
+          body += chunk
+        })
+        req.on('end', async () => {
+          try {
+            const data = JSON.parse(body || '{}')
+            const phone = data.phone || data.mobile || data.phone_number
+            const otp = data.otp || data.otp_code || data.code
+            const riderName = data.rider_name || data.name || 'Valued Rider'
+            const cleanDigits = String(phone || '').replace(/\D/g, '').slice(-10)
+
+            const messageText = `🚖 *Swastik Cab Verification Code*\n\nHello ${riderName},\n\nYour login verification code is: *${otp}*\n\nValid for 10 minutes. Please do not share this code with anyone.\n\n_Swastik Cab Services Surat • +91 91733 07039_`
+            const waLink = `https://wa.me/91${cleanDigits}?text=${encodeURIComponent(messageText)}`
+
+            res.statusCode = 200
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({
+              success: true,
+              wa_link: waLink,
+              message: `WhatsApp OTP message ready for +91 ${cleanDigits}`,
+            }))
+          } catch (err: any) {
+            res.statusCode = 500
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ error: err?.message || 'Failed to process WhatsApp OTP' }))
+          }
+        })
       } else {
         next()
       }

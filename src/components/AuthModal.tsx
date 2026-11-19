@@ -23,6 +23,7 @@ import {
 } from '../lib/googleAuth';
 import { sendRealEmailOtp } from '../lib/emailOtpService';
 import { sendRealSmsOtp } from '../lib/smsOtpService';
+import { sendRealWhatsAppOtp, getWhatsAppDirectUrl } from '../lib/whatsappOtpService';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -244,10 +245,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setGeneratedOtp(demoCode);
 
     if (via === 'whatsapp') {
-      const text = encodeURIComponent(`Hello Swastik Cab Dispatch, my login OTP is *${demoCode}* for mobile number +91 ${cleanDigits}. Please verify my rider profile.`);
-      window.open(`https://wa.me/919173307039?text=${text}`, '_blank', 'noopener,noreferrer');
-      setSmsDeliveryMsg(`WhatsApp chat opened with your verification code: ${demoCode}`);
+      const waUrl = getWhatsAppDirectUrl(cleanDigits, demoCode, otpRiderName);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      setSmsDeliveryMsg(`WhatsApp opened to send OTP directly to +91 ${cleanDigits}`);
       setIsSmsGatewayConfigured(true);
+      sendRealWhatsAppOtp({ phone: cleanDigits, otpCode: demoCode, riderName: otpRiderName });
     } else {
       try {
         const res = await sendRealSmsOtp({
@@ -271,8 +273,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const handleSendWhatsAppOtp = () => {
     if (!generatedOtp || !otpPhone) return;
     const cleanDigits = otpPhone.replace(/\D/g, '').slice(-10);
-    const text = encodeURIComponent(`Hello Swastik Cab Dispatch, my login OTP verification code is *${generatedOtp}* for mobile +91 ${cleanDigits}.`);
-    window.open(`https://wa.me/919173307039?text=${text}`, '_blank', 'noopener,noreferrer');
+    const waUrl = getWhatsAppDirectUrl(cleanDigits, generatedOtp, otpRiderName);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleVerifyOtp = (e: React.FormEvent) => {
@@ -553,7 +555,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       className="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <WhatsAppIcon className="w-4 h-4 text-white shrink-0" />
-                      <span>{isSendingOtp ? 'Preparing OTP...' : 'Receive Free OTP on WhatsApp'}</span>
+                      <span>{isSendingOtp ? 'Preparing OTP...' : `Send OTP to My WhatsApp (+91 ${otpPhone ? otpPhone.slice(-10) : 'Mobile'})`}</span>
                     </button>
 
                     <button

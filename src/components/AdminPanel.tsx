@@ -284,9 +284,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     setGeneratedPhoneOtp(otp);
 
     if (via === 'whatsapp') {
-      const text = encodeURIComponent(`Hello Swastik Cab Dispatch, Admin login verification code is *${otp}* for mobile +91 ${digits}.`);
-      window.open(`https://wa.me/919173307039?text=${text}`, '_blank', 'noopener,noreferrer');
-      setAdminSuccess(`WhatsApp chat opened with Admin OTP (${otp}) for +91 ${digits}.`);
+      const text = encodeURIComponent(`🚖 *Swastik Cab Executive Admin Verification*\n\nYour Admin Console verification OTP is: *${otp}*\n\nValid for 10 minutes. Swastik Cab Operations.`);
+      window.open(`https://wa.me/91${digits}?text=${text}`, '_blank', 'noopener,noreferrer');
+      setAdminSuccess(`WhatsApp opened with Admin OTP (${otp}) for +91 ${digits}.`);
     } else {
       setAdminSuccess(`OTP code generated for +91 ${digits}: ${otp}`);
     }
@@ -896,7 +896,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                             ⚡ Auto-fill Code
                           </button>
                           <a
-                            href={`https://wa.me/919173307039?text=${encodeURIComponent(`Hello Swastik Cab Dispatch, Admin login verification code is *${generatedPhoneOtp}* for mobile +91 ${adminPhone}.`)}`}
+                            href={`https://wa.me/91${adminPhone.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(`🚖 *Swastik Cab Executive Admin Verification*\n\nYour Admin Console verification OTP is: *${generatedPhoneOtp}*\n\nValid for 10 minutes. Swastik Cab Operations.`)}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-[11px] font-bold text-neutral-950 bg-white hover:bg-slate-50 border border-slate-300 px-2 py-1 rounded-lg transition-colors cursor-pointer"
