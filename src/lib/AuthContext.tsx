@@ -143,7 +143,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (stored) {
         const parsed = JSON.parse(stored);
         // Clear previous legacy auto-assigned dummy Dispatch account so user can sign in with their real name
-        if (parsed?.name === 'Swastik Cab Dispatch' && parsed?.email === 'swastikcab6@gmail.com') {
+        if (parsed?.name === 'Swastik Cab Dispatch' && (parsed?.email === 'swastikcab6@gmail.com' || parsed?.email === 'swastikcab3@gmail.com')) {
           localStorage.removeItem('swastik_cab_user');
           return null;
         }
