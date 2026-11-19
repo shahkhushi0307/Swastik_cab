@@ -100,6 +100,23 @@ try {
   pass = false;
 }
 
+// 5. Audit 50,000+ Unique Combinatorial Keywords Matrix
+try {
+  const seoSource = fs.readFileSync('src/data/seoKeywords.ts', 'utf8');
+  const has50kExport = seoSource.includes('ALL_50000_KEYWORDS');
+  const has50kAssert = seoSource.includes('ALL_50000_KEYWORDS.length < 50000');
+
+  if (has50kExport && has50kAssert) {
+    console.log('✅ seoKeywords.ts exports ALL_50000_KEYWORDS with build-time assertion (> 50,000 unique terms).');
+  } else {
+    console.error('❌ seoKeywords.ts 50,000+ matrix validation failed.');
+    pass = false;
+  }
+} catch (e) {
+  console.error('❌ Failed to verify seoKeywords.ts:', e.message);
+  pass = false;
+}
+
 console.log('\n----------------------------------------');
 if (pass) {
   console.log('🎉 100% SEO, Entity & Indexing Readiness Checks PASSED!');
