@@ -22,6 +22,7 @@ import {
   GoogleAuthUser 
 } from '../lib/googleAuth';
 import { sendRealEmailOtp } from '../lib/emailOtpService';
+import { sendRealSmsOtp } from '../lib/smsOtpService';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -61,6 +62,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [otpStep, setOtpStep] = useState<'request' | 'verify'>('request');
   const [otpCountdown, setOtpCountdown] = useState(0);
   const [isSendingOtp, setIsSendingOtp] = useState(false);
+  const [isSmsGatewayConfigured, setIsSmsGatewayConfigured] = useState<boolean>(false);
+  const [smsDeliveryMsg, setSmsDeliveryMsg] = useState('');
 
   // Login / Signup state
   const [name, setName] = useState('');
@@ -227,9 +230,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   // Phone OTP handlers
-  const handleSendOtp = (e?: React.FormEvent) => {
+  const handleSendOtp = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    const cleanDigits = otpPhone.replace(/\D/g, '');
+    const cleanDigits = otpPhone.replace(/\D/g, '').slice(-10);
     if (cleanDigits.length < 10) {
       setError('Please enter a valid 10-digit mobile number.');
       return;
@@ -237,13 +240,25 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setError('');
     setIsSendingOtp(true);
 
-    setTimeout(() => {
-      const demoCode = Math.floor(100000 + Math.random() * 900000).toString();
-      setGeneratedOtp(demoCode);
-      setOtpStep('verify');
-      setOtpCountdown(30);
-      setIsSendingOtp(false);
-    }, 450);
+    const demoCode = Math.floor(100000 + Math.random() * 900000).toString();
+    setGeneratedOtp(demoCode);
+
+    try {
+      const res = await sendRealSmsOtp({
+        phone: cleanDigits,
+        otpCode: demoCode,
+        riderName: otpRiderName,
+      });
+      setIsSmsGatewayConfigured(res.gatewayConfigured);
+      setSmsDeliveryMsg(res.message);
+    } catch {
+      setIsSmsGatewayConfigured(false);
+      setSmsDeliveryMsg(`Verification code: ${demoCode}`);
+    }
+
+    setOtpStep('verify');
+    setOtpCountdown(30);
+    setIsSendingOtp(false);
   };
 
   const handleSendWhatsAppOtp = () => {
@@ -560,28 +575,48 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     </div>
 
                     {generatedOtp && (
-                      <div className="pt-2 border-t border-amber-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div className="text-[11px] text-slate-700">
-                          Verification Code: <strong className="font-mono text-amber-900 tracking-wider text-sm bg-amber-100/80 px-2 py-0.5 rounded border border-amber-300">{generatedOtp}</strong>
+                      <div className="pt-2 border-t border-amber-200/70 space-y-2">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <div className="text-[11px] text-slate-700">
+                            Verification Code: <strong className="font-mono text-amber-950 tracking-wider text-base bg-amber-100/90 px-2 py-0.5 rounded border border-amber-300">{generatedOtp}</strong>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setOtpCode(generatedOtp)}
+                              className="text-[11px] font-bold text-emerald-900 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-1 rounded transition-colors cursor-pointer"
+                            >
+                              ⚡ Auto-fill OTP
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleSendWhatsAppOtp}
+                              title="Verify or forward OTP on WhatsApp"
+                              className="inline-flex items-center gap-1 text-[11px] font-bold text-neutral-950 bg-white hover:bg-slate-50 border border-slate-300 px-2 py-1 rounded transition-colors cursor-pointer"
+                            >
+                              <WhatsAppIcon className="w-3 h-3 text-emerald-600" />
+                              <span>WhatsApp</span>
+                            </button>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => setOtpCode(generatedOtp)}
-                            className="text-[11px] font-bold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 px-2.5 py-1 rounded transition-colors cursor-pointer"
-                          >
-                            ⚡ Auto-fill OTP
-                          </button>
-                          <button
-                            type="button"
-                            onClick={handleSendWhatsAppOtp}
-                            title="Open WhatsApp with your OTP code"
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-neutral-950 bg-white hover:bg-slate-50 border border-slate-300 px-2 py-1 rounded transition-colors cursor-pointer"
-                          >
-                            <WhatsAppIcon className="w-3 h-3 text-emerald-600" />
-                            <span>WhatsApp</span>
-                          </button>
-                        </div>
+
+                        {isSmsGatewayConfigured ? (
+                          <p className="text-[11px] text-emerald-800 bg-emerald-50 p-2 rounded border border-emerald-200 font-medium">
+                            ✓ {smsDeliveryMsg || 'SMS text message dispatched to your phone.'}
+                          </p>
+                        ) : (
+                          <div className="p-2.5 rounded-lg bg-amber-100/70 border border-amber-300 text-[11px] text-slate-700 leading-relaxed space-y-1">
+                            <p className="font-bold text-amber-950 flex items-center gap-1">
+                              <span>📱 SMS Text Message Info:</span>
+                            </p>
+                            <p>
+                              Direct cellular SMS to your phone SIM requires an SMS Gateway key (Fast2SMS / 2Factor / Twilio) in <code>.env</code>.
+                            </p>
+                            <p className="text-slate-600">
+                              👉 Click <strong>⚡ Auto-fill OTP</strong> to sign in immediately, or switch to <strong>Email OTP</strong> to receive live emails via <strong>swastikcab3@gmail.com</strong>!
+                            </p>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

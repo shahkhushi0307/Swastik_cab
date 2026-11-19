@@ -80,6 +80,59 @@ const otpEmailPlugin = (env: Record<string, string>) => ({
             res.end(JSON.stringify({ error: err?.message || 'Failed to send OTP' }))
           }
         })
+      } else if (req.url === '/api/send-sms' && req.method === 'POST') {
+        let body = ''
+        req.on('data', (chunk: any) => {
+          body += chunk
+        })
+        req.on('end', async () => {
+          try {
+            const data = JSON.parse(body || '{}')
+            const phone = data.phone || data.mobile || data.phone_number
+            const otp = data.otp || data.otp_code || data.code
+            const cleanDigits = String(phone || '').replace(/\D/g, '').slice(-10)
+
+            const fast2smsKey = env.FAST2SMS_API_KEY || process.env.FAST2SMS_API_KEY
+            if (fast2smsKey && cleanDigits.length === 10) {
+              try {
+                const resp = await fetch('https://www.fast2sms.com/dev/bulkV2', {
+                  method: 'POST',
+                  headers: {
+                    authorization: fast2smsKey.trim(),
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify({
+                    variables_values: String(otp),
+                    route: 'otp',
+                    numbers: cleanDigits,
+                  }),
+                })
+                const rData = await resp.json()
+                if (rData.return) {
+                  res.statusCode = 200
+                  res.setHeader('Content-Type', 'application/json')
+                  res.end(JSON.stringify({ success: true, provider: 'fast2sms', message: `SMS OTP delivered to +91 ${cleanDigits}` }))
+                  return
+                }
+              } catch (smsErr) {
+                console.warn('[Fast2SMS Middleware Error]:', smsErr)
+              }
+            }
+
+            res.statusCode = 200
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({
+              success: true,
+              provider: 'simulated',
+              gateway_configured: Boolean(fast2smsKey),
+              message: `Verification code generated: ${otp}`,
+            }))
+          } catch (err: any) {
+            res.statusCode = 500
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ error: err?.message || 'Failed to process SMS OTP' }))
+          }
+        })
       } else {
         next()
       }

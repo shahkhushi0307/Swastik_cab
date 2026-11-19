@@ -840,18 +840,36 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
                 </form>
               ) : (
                 <form onSubmit={handleVerifyPhoneOtp} className="space-y-4">
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 flex items-center justify-between">
-                    <div>
-                      <span className="text-slate-500 text-[11px]">OTP sent to: </span>
-                      <strong className="font-mono">+91 {adminPhone}</strong>
+                  <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-slate-700 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="text-slate-500 text-[11px]">Admin Mobile: </span>
+                        <strong className="font-mono text-neutral-900">+91 {adminPhone}</strong>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setPhoneOtpSent(false)}
+                        className="text-[11px] text-amber-700 hover:text-amber-900 font-bold underline cursor-pointer"
+                      >
+                        Change
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setPhoneOtpSent(false)}
-                      className="text-[11px] text-amber-600 hover:text-amber-800 font-bold underline cursor-pointer"
-                    >
-                      Change
-                    </button>
+
+                    {generatedPhoneOtp && (
+                      <div className="pt-2 border-t border-amber-200 flex items-center justify-between gap-2">
+                        <div>
+                          <span className="text-[11px] text-slate-600 block">Security Code:</span>
+                          <strong className="font-mono text-amber-950 tracking-wider text-sm bg-white px-2 py-0.5 rounded border border-amber-300">{generatedPhoneOtp}</strong>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setPhoneOtpInput(generatedPhoneOtp)}
+                          className="text-[11px] font-bold text-emerald-900 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                        >
+                          ⚡ Auto-fill Code
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   <div>
