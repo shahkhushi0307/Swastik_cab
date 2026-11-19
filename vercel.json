@@ -65,7 +65,7 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/|.*\\.(?:html|xml|txt|ico|png|jpg|jpeg|webp|svg|json|js|css)).*)",
       "destination": "/index.html"
     }
   ]

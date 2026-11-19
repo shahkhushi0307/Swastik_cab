@@ -5,3 +5,5 @@ swastik_original.html
 extracted_assets
 .DS_Store
 *.local
+.env
+.env.*.local

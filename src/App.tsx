@@ -281,7 +281,9 @@ export function AppContent() {
         initialMode={authModalMode}
         onSuccess={() => {
           trackEvent(authModalMode === 'signup' ? 'signup' : 'login', `User ${authModalMode} successfully`);
-          handleNavClick('profile');
+          if (currentPage === 'profile') {
+            handleNavClick('profile');
+          }
         }}
       />
 

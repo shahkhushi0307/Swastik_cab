@@ -10,7 +10,8 @@ import {
   MenuIcon as Menu,
   CloseIcon as X,
   ShieldCheckIcon as ShieldCheck,
-  UserIcon as User
+  UserIcon as User,
+  GoogleLogoSvg
 } from './BrandIcons';
 import { useAuth } from '../lib/AuthContext';
 
@@ -174,10 +175,26 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-neutral-950 bg-white border border-slate-300 hover:border-amber-400 shadow-2xs transition-all whitespace-nowrap"
                 title="View Profile & Settings"
               >
-                <div className="w-5 h-5 rounded-full bg-amber-400 text-neutral-950 text-[10px] font-black flex items-center justify-center shrink-0">
-                  {user?.name?.[0] || 'U'}
+                <div className="relative shrink-0">
+                  {user?.avatarUrl ? (
+                    <img 
+                      src={user.avatarUrl} 
+                      alt={user?.name || 'User Profile'} 
+                      referrerPolicy="no-referrer"
+                      className="w-5 h-5 rounded-full object-cover border border-amber-400"
+                    />
+                  ) : (
+                    <div className="w-5 h-5 rounded-full bg-amber-400 text-neutral-950 text-[10px] font-black flex items-center justify-center">
+                      {user?.name?.[0] || 'U'}
+                    </div>
+                  )}
+                  {user?.authProvider === 'google' && (
+                    <span className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 shadow-2xs border border-slate-200">
+                      <GoogleLogoSvg className="w-2.5 h-2.5" />
+                    </span>
+                  )}
                 </div>
-                <span className="hidden md:inline">{user?.name?.split(' ')[0]}</span>
+                <span className="hidden md:inline max-w-[150px] truncate">{user?.name || 'User'}</span>
               </button>
             ) : (
               <button
@@ -243,8 +260,24 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick, currentPage, onOpenA
                 onClick={() => handleItemClick('profile')}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-slate-100 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-slate-300"
               >
-                <User className="w-4 h-4 text-amber-600" />
-                <span>My Profile & Settings</span>
+                <div className="relative shrink-0">
+                  {user?.avatarUrl ? (
+                    <img
+                      src={user.avatarUrl}
+                      alt={user.name || 'User Profile'}
+                      referrerPolicy="no-referrer"
+                      className="w-5 h-5 rounded-full object-cover border border-amber-400"
+                    />
+                  ) : (
+                    <User className="w-4 h-4 text-amber-600" />
+                  )}
+                  {user?.authProvider === 'google' && (
+                    <span className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 shadow-2xs border border-slate-200">
+                      <GoogleLogoSvg className="w-2.5 h-2.5" />
+                    </span>
+                  )}
+                </div>
+                <span>{user?.name ? `${user.name} (Profile)` : 'My Profile & Settings'}</span>
               </button>
             ) : (
               <button

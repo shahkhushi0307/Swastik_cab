@@ -19,6 +19,7 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.4.7",
     "isomorphic-dompurify": "^4.7.0",
+    "nodemailer": "^10.6.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwind-merge": "^3.0.2",
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.13.1",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^4.3.4",

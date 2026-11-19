@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../lib/AuthContext';
-import { UserIcon, PhoneIcon, MapPinIcon, CheckIcon, MailIcon, ShieldIcon } from './BrandIcons';
+import { UserIcon, PhoneIcon, MapPinIcon, CheckIcon, MailIcon, ShieldIcon, GoogleLogoSvg } from './BrandIcons';
 
 interface ProfileSettingsPageProps {
   onBack: () => void;
@@ -27,6 +27,20 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({ onBack
 
   const [savedSuccess, setSavedSuccess] = useState(false);
 
+  useEffect(() => {
+    if (user) {
+      setName(user.name || '');
+      setEmail(user.email || '');
+      setPhone(user.phone || '');
+      setCity(user.city || 'Surat');
+      setAddress(user.address || '');
+      setGstNumber(user.gstNumber || '');
+      setCompanyName(user.companyName || '');
+      setSmsNotifications(user.smsNotifications ?? true);
+      setWhatsappAlerts(user.whatsappAlerts ?? true);
+    }
+  }, [user]);
+
   if (!isAuthenticated || !user) {
     return (
       <div className="pt-32 pb-24 min-h-screen bg-slate-50 flex items-center justify-center px-4">
@@ -38,18 +52,26 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({ onBack
           <p className="text-xs text-slate-600 leading-relaxed">
             Please sign in to view your profile, manage corporate GST billing settings, and access saved route preferences.
           </p>
-          <div className="flex flex-col gap-2 pt-2">
+          <div className="flex flex-col gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={onOpenAuth}
+              className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-lg bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-300 shadow-2xs transition-all"
+            >
+              <GoogleLogoSvg className="w-4 h-4 shrink-0" />
+              <span>Continue with Google</span>
+            </button>
             <button
               type="button"
               onClick={onOpenAuth}
               className="w-full py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-amber-500 shadow-2xs transition-colors"
             >
-              Sign In / Register
+              Sign In with Email / Password
             </button>
             <button
               type="button"
               onClick={onBack}
-              className="w-full py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider transition-colors"
+              className="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider transition-colors"
             >
               Back to Home
             </button>
@@ -73,7 +95,9 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({ onBack
       whatsappAlerts,
     });
     setSavedSuccess(true);
-    setTimeout(() => setSavedSuccess(false), 3000);
+    setTimeout(() => {
+      onBack();
+    }, 850);
   };
 
   return (
@@ -114,9 +138,18 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({ onBack
 
         {/* Success Alert */}
         {savedSuccess && (
-          <div className="mb-5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-2">
-            <CheckIcon className="w-4 h-4 text-emerald-600" />
-            <span>Profile and settings saved successfully to local storage.</span>
+          <div className="mb-5 p-3.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center justify-between gap-3 shadow-xs">
+            <div className="flex items-center gap-2">
+              <CheckIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>Profile updated successfully! Returning to home...</span>
+            </div>
+            <button
+              type="button"
+              onClick={onBack}
+              className="text-[11px] underline text-emerald-900 font-bold hover:text-emerald-700"
+            >
+              Go Now ➔
+            </button>
           </div>
         )}
 
@@ -125,19 +158,43 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({ onBack
           {/* Left Column: Rider Overview Card */}
           <div className="lg:col-span-4 space-y-5">
             <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-2xs text-center">
-              <div className="w-16 h-16 rounded-full bg-neutral-950 text-amber-400 font-bold text-xl flex items-center justify-center mx-auto mb-3 border-2 border-amber-400">
-                {user.name.split(' ').map(n => n[0]).join('')}
-              </div>
+              {user.avatarUrl ? (
+                <img 
+                  src={user.avatarUrl} 
+                  alt={user.name} 
+                  referrerPolicy="no-referrer"
+                  className="w-16 h-16 rounded-full object-cover mx-auto mb-3 border-2 border-amber-400 shadow-sm"
+                />
+              ) : (
+                <div className="w-16 h-16 rounded-full bg-neutral-950 text-amber-400 font-bold text-xl flex items-center justify-center mx-auto mb-3 border-2 border-amber-400">
+                  {user.name.split(' ').map(n => n[0]).join('')}
+                </div>
+              )}
               <h2 className="font-bold text-base text-neutral-950">{user.name}</h2>
               <p className="text-xs text-slate-500">{user.email}</p>
-              <span className="inline-block mt-2 text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
-                Verified Passenger
-              </span>
+              
+              {user.authProvider === 'google' ? (
+                <div className="inline-flex items-center gap-1.5 mt-2 text-[11px] font-semibold text-blue-800 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                  <GoogleLogoSvg className="w-3.5 h-3.5 shrink-0" />
+                  <span>Google Account</span>
+                </div>
+              ) : user.authProvider === 'phone' ? (
+                <div className="inline-flex items-center gap-1.5 mt-2 text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                  <PhoneIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <span>Mobile OTP Verified</span>
+                </div>
+              ) : (
+                <span className="inline-block mt-2 text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+                  Verified Passenger
+                </span>
+              )}
 
               <div className="mt-4 pt-4 border-t border-slate-100 text-left text-xs space-y-2">
                 <div className="flex items-center gap-2 text-slate-600">
                   <PhoneIcon className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  <span>{user.phone}</span>
+                  <span className={user.phone ? 'text-slate-700' : 'text-slate-400 italic'}>
+                    {user.phone || 'Add contact number below'}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2 text-slate-600">
                   <MapPinIcon className="w-3.5 h-3.5 text-amber-600 shrink-0" />
@@ -359,12 +416,20 @@ export const ProfileSettingsPage: React.FC<ProfileSettingsPageProps> = ({ onBack
               )}
 
               {/* Save Button */}
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-end">
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="px-4 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider transition-colors"
+                >
+                  Back to Site
+                </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-amber-500 shadow-2xs transition-colors"
+                  disabled={savedSuccess}
+                  className="px-5 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs uppercase tracking-wider border border-amber-500 shadow-2xs transition-colors disabled:opacity-75"
                 >
-                  Save Changes
+                  {savedSuccess ? 'Saved! Redirecting...' : 'Save Changes'}
                 </button>
               </div>
 
