@@ -705,31 +705,37 @@ export const SEO_KEYWORD_CLUSTERS = {
 };
 
 // ============================================================================
-// 10,000+ UNIQUE KEYWORD COMBINATORIAL SEO, GEO & AEO MATRIX GENERATOR
-// Engineered for Google Rank 1, SERP Local Pack, and AI Overviews Dominance
+// 20,000+ UNIQUE KEYWORD COMBINATORIAL SEO, GEO & AEO MATRIX GENERATOR
+// Engineered for Google Rank 1, SERP Local Pack, Voice Search & AI Overviews
 // ============================================================================
 
-// Dimension A1 — 54 High-Intent Local Surat Modifiers
+// Dimension A1 — 80 High-Intent Local Surat Modifiers
 export const DIMENSION_A_LOCAL_MODIFIERS = [
-  "best cab in", "best cabs in", "top cab service in", "cab in", "cabs in",
+  "best cab in", "best cabs in", "top cab service in", "top rated taxi in", "cab in", "cabs in",
   "cab service in", "taxi service in", "taxi in", "taxi service near", "cab service near",
   "taxi near", "cab near", "cab booking in", "taxi booking in", "online cab booking in",
-  "24/7 taxi service in", "24/7 cab in", "24 hour cab in", "24 hours taxi in",
-  "affordable cab service in", "budget cab service in", "low fare cab in", "cheapest cab in",
-  "innova crysta in", "7 seater cab in", "6 seater cab in", "ertiga cab booking in", "sedan cab in",
-  "dzire taxi booking in", "airport taxi service in", "airport cab pickup in", "airport drop service in",
+  "24/7 taxi service in", "24/7 cab in", "24 hour cab in", "24 hours taxi in", "round the clock cab in",
+  "affordable cab service in", "budget cab service in", "low fare cab in", "cheapest cab in", "best price cab in",
+  "innova crysta in", "innova hycross in", "7 seater cab in", "6 seater cab in", "ertiga cab booking in",
+  "sedan cab in", "dzire taxi booking in", "swift dzire in", "toyota rumion in",
+  "airport taxi service in", "airport cab pickup in", "airport drop service in", "airport transfer in",
   "private chauffeur in", "doorstep cab pickup in", "sanitized taxi in", "verified driver cab in",
-  "corporate cab hire in", "monthly cab rental in", "late night cab in", "early morning taxi in",
+  "safe cab for women in", "family cab hire in", "senior citizen friendly cab in",
+  "corporate cab hire in", "monthly cab rental in", "daily office pickup cab in", "employee transport cab in",
+  "late night cab in", "midnight taxi in", "early morning taxi in", "3am cab service in", "4am airport cab in",
   "emergency cab booking in", "fastest pickup cab in", "reliable taxi in", "pet friendly cab in",
-  "wedding luxury cab in", "local hourly taxi rental in", "full day cab rental in", "half day city cab in",
-  "railway station pickup cab in", "ac taxi service in", "trusted cab company in", "fixed fare taxi in",
-  "round trip cab in", "one way taxi drop in"
+  "wedding luxury cab in", "marriage car rental in", "baraat luxury taxi in",
+  "local hourly taxi rental in", "full day cab rental in", "half day city cab in", "8 hour 80 km cab in",
+  "railway station pickup cab in", "station platform drop cab in", "ac taxi service in",
+  "trusted cab company in", "fixed fare taxi in", "zero surge pricing cab in", "no cancellation fee cab in",
+  "round trip cab in", "one way taxi drop in", "instant whatsapp cab booking in",
+  "direct phone cab booking in", "luggage carrier cab in", "non smoking chauffeur cab in", "clean car taxi in"
 ] as const;
 
 // Backward-compatibility alias
 export const COMBINATORIAL_MODIFIERS = DIMENSION_A_LOCAL_MODIFIERS;
 
-// Dimension B — 110 Surat Micro-Localities, GIDCs, Transit Hubs & Landmarks
+// Dimension B — 130 Surat Micro-Localities, GIDCs, Transit Hubs & Landmarks
 export const SURAT_MICRO_LOCALITIES = [
   "Vesu Surat", "VIP Road Vesu Surat", "Canal Road Vesu Surat", "Someshwara Enclave Vesu", "Bhimrad Surat",
   "Adajan Surat", "Adajan Patiya Surat", "Pal Surat", "Pal RTO Surat", "Palanpur Jakatnaka Surat",
@@ -745,64 +751,81 @@ export const SURAT_MICRO_LOCALITIES = [
   "Katargam Surat", "Kiran Hospital Katargam Surat", "Gotalawadi Katargam Surat", "Gajera Circle Katargam",
   "Kapodra Surat", "Sarthana Nature Park Surat", "Valak Patiya Surat", "Simada Naka Surat", "Pasodara Surat",
   "Kamrej Surat", "Kamrej Char Rasta Surat", "Sayan Surat", "Olpad Surat", "Kim Surat",
-  "Ring Road Surat", "Surat Textile Market Ring Road", "Millennium Market Ring Road Surat",
+  "Ring Road Surat", "Surat Textile Market Ring Road", "Millennium Market Ring Road Surat", "Radha Krishna Market Ring Road",
   "Udhna Surat", "Udhna Teen Rasta Surat", "Udhna GIDC Surat", "Udhna Railway Station Surat",
   "Pandesara Surat", "Pandesara GIDC Surat", "Pandesara Vadod Surat",
   "Sachin GIDC Surat", "Sachin SEZ Surat", "Sachin Railway Station Surat", "Kanakpur Sachin Surat",
   "Hazira Industrial Belt Surat", "Hazira Port Surat", "Reliance Hazira Surat", "L&T Hazira Surat",
-  "ONGC Hazira Surat", "AMNS Port Hazira Surat", "Mora Village Hazira Surat",
+  "ONGC Hazira Surat", "AMNS Port Hazira Surat", "Mora Village Hazira Surat", "Kawas Hazira Surat",
   "Surat Diamond Bourse SDB", "Khajod DREAM City Surat", "Diamond Research and Mercantile City",
   "Mahidharpura Diamond Market Surat", "Dalgiya Mohalla Mahidharpura",
-  "Dindoli Surat", "Kashi Nagar Dindoli Surat", "Kharvasa Surat", "Godadara Surat",
+  "Dindoli Surat", "Kashi Nagar Dindoli Surat", "Kharvasa Surat", "Godadara Surat", "Godadara Naher Surat",
   "Parvat Patiya Surat", "Bhatar Surat", "Bhatar Char Rasta Surat", "Sosyo Circle Surat",
   "Majura Gate Surat", "Khatodara Surat", "Rustampura Surat", "Salabatpura Surat", "Begampura Surat",
   "Amroli Surat", "Kosad Surat", "Chhaprabhatha Surat", "Variav Surat",
   "Surat Central Railway Station", "Surat Bus Station Central", "SVNIT Ichchhanath Surat",
   "VNSGU University Magdalla Surat", "New Civil Hospital Majura Gate", "Smimer Hospital Umarwada Surat",
-  "Sunshine Global Hospital Dumas Road", "Mahavir Hospital Ring Road Surat"
+  "Sunshine Global Hospital Dumas Road", "Mahavir Hospital Ring Road Surat", "Apple Hospital Ring Road Surat",
+  "Unn Surat", "Bhestan Surat", "Pardi Kande Surat", "Eklera Surat", "Abhwa Surat", "Magdalla Port Surat",
+  "Gavier Lake Surat", "Sultanabad Dumas Surat", "Hazira Jetty Surat", "Navsari Agriculture Gate Surat",
+  "Lal Darwaja Surat", "Chowk Bazar Surat", "Nanpura Surat", "Timaliawad Surat"
 ] as const;
 
-// Dimension C — 120 Regional, Interstate & Pilgrimage Destinations
+// Dimension C — 160 Regional, Interstate & Pilgrimage Destinations
 export const OUTSTATION_AND_DESTINATION_CITIES = [
   "Mumbai", "Mumbai Airport Terminal 2 BOM", "Mumbai Airport Terminal 1", "Navi Mumbai International Airport NMI",
   "Borivali Mumbai", "Andheri Mumbai", "Bandra Kurla Complex BKC Mumbai", "Dadar Mumbai", "Thane", "Kalyan",
-  "Navi Mumbai", "Panvel", "Pune", "Hinjawadi IT Park Pune", "Viman Nagar Pune", "Nashik", "Trimbakeshwar Nashik",
-  "Shirdi Sai Baba Temple", "Shani Shingnapur", "Lonavala", "Khandala", "Mahabaleshwar", "Alibaug",
-  "Daman", "Daman Devka Beach", "Jampore Beach Daman", "Silvassa Dadra Nagar Haveli", "Khanvel Silvassa",
-  "Vapi", "Vapi GIDC", "Valsad", "Tithal Beach Valsad", "Udvada Sanjan", "Navsari", "Navsari Agricultural University",
-  "Dandi Heritage Beach", "Bilimora", "Saputara Hill Station", "Ahwa Dang Forest", "Vansda National Park",
-  "Bharuch", "Bharuch Railway Station", "Ankleshwar", "Ankleshwar GIDC", "Dahej Port", "Dahej SEZ",
-  "Jambusar", "Statue of Unity Kevadia", "Ekta Nagar Railway Station", "Rajpipla", "Poicha Nilkanthdham",
-  "Vadodara", "Vadodara Airport BDQ", "Alkapuri Vadodara", "Makarpura GIDC Vadodara", "Halol GIDC",
-  "Champaner Pavagadh", "Anand Milk City", "Vallabh Vidyanagar", "Nadiad Santram Mandir", "Dakor Temple",
-  "Ahmedabad", "Ahmedabad Airport AMD", "SG Highway Ahmedabad", "Prahlad Nagar Ahmedabad", "Sanand GIDC Ahmedabad",
-  "Gandhinagar", "GIFT City Gandhinagar", "Infocity Gandhinagar", "Akshardham Gandhinagar", "Mehsana",
-  "Becharaji GIDC", "Unjha Mandi", "Modhera Sun Temple", "Ambaji Temple", "Abu Road", "Palanpur",
-  "Deesa", "Siddhpur", "Bhavnagar", "Alang Ship Breaking Yard", "Palitana Jain Temples", "Botad Salangpur",
-  "Salangpur Hanuman Temple", "Rajkot", "Hirasar International Airport Rajkot", "Morbi Ceramic Hub",
-  "Jamnagar", "Reliance Greens Jamnagar", "Junagadh", "Gir National Park Sasan Gir", "Somnath Jyotirlinga Temple",
-  "Veraval Port", "Dwarka Jagat Mandir", "Bet Dwarka", "Porbandar", "Bhuj Kutch", "Gandhidham Kutch",
-  "Kandla Port", "Mundra Port SEZ", "Rann of Kutch White Desert", "Mandvi Beach Kutch", "Dholera Special Investment Region SIR",
-  "Udaipur", "Udaipur Lake Pichola", "Nathdwara Shrinathji", "Mount Abu Rajasthan", "Dilwara Temples Mount Abu",
-  "Chittorgarh", "Ranakpur Jain Temple", "Kumbhalgarh", "Jaipur Pink City", "Ajmer Sharif Dargah", "Pushkar",
-  "Jodhpur", "Indore", "Ujjain Mahakaleshwar Jyotirlinga", "Omkareshwar Jyotirlinga", "Dewas MP", "Bhopal MP"
+  "Navi Mumbai", "Panvel", "Vashi Navi Mumbai", "Belapur Navi Mumbai", "Goregaon Mumbai", "Malad Mumbai",
+  "Pune", "Hinjawadi IT Park Pune", "Viman Nagar Pune", "Kothrud Pune", "Wakad Pune", "Magarpatta Pune",
+  "Nashik", "Trimbakeshwar Nashik", "Igatpuri", "Shirdi Sai Baba Temple", "Shani Shingnapur",
+  "Lonavala", "Khandala", "Mahabaleshwar", "Panchgani", "Alibaug", "Matheran",
+  "Daman", "Daman Devka Beach", "Jampore Beach Daman", "Silvassa Dadra Nagar Haveli", "Khanvel Silvassa", "Dudhani Lake",
+  "Vapi", "Vapi GIDC", "Valsad", "Tithal Beach Valsad", "Udvada Sanjan", "Pardi Valsad", "Dharampur Valsad",
+  "Navsari", "Navsari Agricultural University", "Dandi Heritage Beach", "Bilimora", "Chikhli Navsari",
+  "Saputara Hill Station", "Ahwa Dang Forest", "Vansda National Park", "Gira Waterfall Waghai", "Don Hill Station Dang",
+  "Bharuch", "Bharuch Railway Station", "Ankleshwar", "Ankleshwar GIDC", "Dahej Port", "Dahej SEZ", "Jambusar", "Hansot",
+  "Statue of Unity Kevadia", "Ekta Nagar Railway Station", "Rajpipla", "Poicha Nilkanthdham", "Zarwani Waterfall",
+  "Vadodara", "Vadodara Airport BDQ", "Alkapuri Vadodara", "Makarpura GIDC Vadodara", "Halol GIDC", "Manjusar GIDC",
+  "Champaner Pavagadh", "Anand Milk City", "Vallabh Vidyanagar", "Nadiad Santram Mandir", "Dakor Temple", "Khambhat",
+  "Ahmedabad", "Ahmedabad Airport AMD", "SG Highway Ahmedabad", "Prahlad Nagar Ahmedabad", "Sanand GIDC Ahmedabad", "Bavla GIDC",
+  "Gandhinagar", "GIFT City Gandhinagar", "Infocity Gandhinagar", "Akshardham Gandhinagar", "Kadi GIDC", "Kalol",
+  "Mehsana", "Becharaji GIDC", "Unjha Mandi", "Modhera Sun Temple", "Patan Rani Ki Vav", "Vadnagar",
+  "Ambaji Temple", "Abu Road", "Palanpur", "Deesa", "Dhanera", "Tharad", "Siddhpur",
+  "Bhavnagar", "Alang Ship Breaking Yard", "Palitana Jain Temples", "Botad Salangpur", "Salangpur Hanuman Temple", "Gadhada Swaminarayan",
+  "Rajkot", "Hirasar International Airport Rajkot", "Morbi Ceramic Hub", "Wankaner", "Metoda GIDC Rajkot",
+  "Jamnagar", "Reliance Greens Jamnagar", "Nayara Energy Jamnagar", "Dwarka Jagat Mandir", "Bet Dwarka", "Nageshwar Jyotirlinga",
+  "Junagadh", "Girnar Ropeway Junagadh", "Gir National Park Sasan Gir", "Somnath Jyotirlinga Temple", "Veraval Port", "Madhurpur Beach",
+  "Porbandar", "Kirti Mandir Porbandar", "Bhuj Kutch", "Gandhidham Kutch", "Kandla Port", "Mundra Port SEZ", "Anjar Kutch",
+  "Rann of Kutch White Desert", "Dhordo Kutch", "Mandvi Beach Kutch", "Koteshwar Mahadev Kutch", "Dholera Special Investment Region SIR",
+  "Udaipur", "Udaipur Lake Pichola", "Fateh Sagar Udaipur", "Nathdwara Shrinathji", "Mount Abu Rajasthan", "Dilwara Temples Mount Abu",
+  "Nakki Lake Mount Abu", "Chittorgarh", "Ranakpur Jain Temple", "Kumbhalgarh Fort", "Jaipur Pink City", "Ajmer Sharif Dargah", "Pushkar",
+  "Jodhpur", "Pali Rajasthan", "Sirohi Rajasthan", "Jalore Rajasthan",
+  "Indore", "Rajwada Indore", "Ujjain Mahakaleshwar Jyotirlinga", "Omkareshwar Jyotirlinga", "Dewas MP", "Bhopal MP", "Ratlam MP",
+  "Kukarmunda", "Nandurbar Maharashtra", "Shahada", "Dhule", "Shirpur", "Malegaon"
 ] as const;
 
-// Dimension D — 30 Outstation Commercial Modifiers
+// Dimension D — 50 Outstation Commercial Modifiers
 export const OUTSTATION_MODIFIERS = [
   "outstation cab from surat to", "one way cab from surat to", "round trip taxi from surat to",
   "taxi from surat to", "cab from surat to", "car rental from surat to", "chauffeur taxi from surat to",
-  "cheapest cab from surat to", "lowest price cab from surat to", "innova crysta from surat to",
-  "ertiga booking from surat to", "sedan dzire from surat to", "7 seater taxi from surat to",
+  "cheapest cab from surat to", "lowest price cab from surat to", "best fare cab from surat to",
+  "innova crysta from surat to", "innova hycross from surat to", "ertiga booking from surat to",
+  "sedan dzire from surat to", "7 seater taxi from surat to", "6 seater cab from surat to",
   "urgent outstation taxi from surat to", "night travel cab from surat to", "early morning cab from surat to",
   "fixed rate taxi from surat to", "doorstep pickup cab from surat to", "best outstation cab from surat to",
   "ac cab booking from surat to", "private car hire from surat to", "executive cab from surat to",
   "pet friendly taxi from surat to", "airport drop cab from surat to", "verified driver cab from surat to",
   "corporate taxi from surat to", "family tour cab from surat to", "weekend getaway cab from surat to",
-  "same day return taxi from surat to", "intercity cab service from surat to"
+  "same day return taxi from surat to", "intercity cab service from surat to", "drop taxi service from surat to",
+  "fast cab booking from surat to", "sanitized outstation taxi from surat to", "expressway cab from surat to",
+  "reliable long distance taxi from surat to", "safe highway cab from surat to", "direct car drop from surat to",
+  "dedicated cab from surat to", "highway chauffeur from surat to", "24/7 outstation taxi from surat to",
+  "tour package cab from surat to", "sightseeing car rental from surat to", "weekend road trip taxi from surat to",
+  "clean sanitized vehicle from surat to", "transparent fastag billing cab from surat to",
+  "luggage friendly taxi from surat to", "confirmed cab booking from surat to"
 ] as const;
 
-// Dimension E — 18 AI Mode & Conversational Search Overviews
+// Dimension E — 25 AI Mode & Voice Search Conversational Prompts
 export const AI_CONVERSATIONAL_PREFIXES = [
   "how much is taxi fare from surat to",
   "what is the cab price from surat to",
@@ -821,7 +844,14 @@ export const AI_CONVERSATIONAL_PREFIXES = [
   "ertiga one way fare from surat to",
   "distance and travel duration by car from surat to",
   "clean sanitized ac cab for family from surat to",
-  "how to book direct cab without advance from surat to"
+  "how to book direct cab without advance from surat to",
+  "is round trip cab cheaper than one way from surat to",
+  "can i get cab with carrier for extra luggage from surat to",
+  "highway toll tax and fastag rules for cab from surat to",
+  "driver allowance and night charges for taxi from surat to",
+  "pet friendly private cab service from surat to",
+  "senior citizen wheelchair friendly cab from surat to",
+  "best tourist taxi package with local sight seeing from surat to"
 ] as const;
 
 export const HIGH_VOLUME_CORRIDORS = [
@@ -830,30 +860,35 @@ export const HIGH_VOLUME_CORRIDORS = [
   "Navsari", "Bilimora", "Saputara", "Bharuch", "Ankleshwar GIDC", "Dahej SEZ", "Statue of Unity Kevadia",
   "Vadodara Alkapuri", "Pavagadh Champaner", "Anand", "Nadiad", "Ahmedabad Airport AMD", "Gandhinagar GIFT City",
   "Ambaji", "Bhavnagar", "Palitana", "Salangpur Hanuman", "Rajkot Hirasar Airport", "Morbi", "Jamnagar",
-  "Somnath", "Dwarka", "Sasan Gir", "Bhuj Kutch", "Dholera SIR", "Udaipur", "Nathdwara", "Mount Abu", "Ujjain"
+  "Somnath", "Dwarka", "Sasan Gir", "Bhuj Kutch", "Dholera SIR", "Udaipur", "Nathdwara", "Mount Abu", "Ujjain",
+  "Shani Shingnapur", "Trimbakeshwar", "Dandi Beach", "Mundra Port", "Alang Shipyard", "Girnar Junagadh", "Omkareshwar"
 ] as const;
 
-// Dimension F — 17 Cross-Town Commutes & Transit Corridors
+// Dimension F — 25 Cross-Town Commutes & Transit Corridors
 export const CROSS_TOWN_INTENTS = [
   "cab from vesu to", "cab from adajan to", "cab from pal to", "cab from varachha to", "cab from katargam to",
   "cab from piplod to", "cab from althan to", "cab from dindoli to", "cab from sachin gidc to", "cab from hazira to",
   "taxi fare from vesu to", "taxi fare from adajan to", "taxi fare from varachha to", "taxi fare from katargam to",
-  "quick pickup cab from vesu to", "quick pickup cab from adajan to", "quick pickup cab from pal to"
+  "quick pickup cab from vesu to", "quick pickup cab from adajan to", "quick pickup cab from pal to",
+  "cab booking from city light to", "cab booking from dumas road to", "cab booking from rander to",
+  "ac taxi from jahangirpura to", "ac taxi from sarthana to", "urgent cab from amroli to",
+  "midnight taxi from vesu to", "early morning cab from adajan to"
 ] as const;
 
 export const CROSS_TOWN_TARGETS = [
   "surat airport stv", "surat railway station", "surat diamond bourse sdb khajod", "vr mall dumas road",
   "kiran hospital katargam", "new civil hospital majura gate", "smimer hospital surat", "svnit piplod",
   "udhna railway station", "ring road textile market", "sachin gidc", "hazira reliance port",
-  "kamrej char rasta", "dumas beach", "iskcon temple jahangirpura"
+  "kamrej char rasta", "dumas beach", "iskcon temple jahangirpura", "science centre city light",
+  "rahul raj mall dumas road", "gavier lake", "sarthana nature park", "pal rto gaurav path"
 ] as const;
 
-// Dimension G — 13 Fleet Vehicle & Chauffeur Categories
+// Dimension G — 15 Fleet Vehicle & Chauffeur Categories
 export const VEHICLE_INTENTS = [
-  "innova crysta hire", "7 seater car rental", "ertiga cab booking", "maruti dzire taxi",
+  "innova crysta hire", "innova hycross rental", "7 seater car rental", "ertiga cab booking", "maruti dzire taxi",
   "toyota rumion 7 seater", "tempo traveller 17 seater rental", "urbania luxury van hire",
   "kia carens cab booking", "luxury wedding chauffeur car", "corporate executive sedan hire",
-  "swift dzire ac cab", "innova hycross hybrid rental", "commercial yellow plate cab"
+  "swift dzire ac cab", "commercial yellow plate cab", "sedan 4 seater ac taxi", "premium suv car hire"
 ] as const;
 
 export const VEHICLE_LOCALITIES = [
@@ -861,10 +896,55 @@ export const VEHICLE_LOCALITIES = [
   "in piplod surat", "in althan surat", "in pal surat", "in dindoli surat", "in sachin gidc surat",
   "in hazira surat", "in ring road surat", "at surat airport", "at surat railway station",
   "for outstation from surat", "for mumbai airport drop from surat", "for ahmedabad drop from surat",
-  "for statue of unity from surat", "for shirdi trip from surat", "for ujjain trip from surat"
+  "for statue of unity from surat", "for shirdi trip from surat", "for ujjain trip from surat",
+  "for saputara weekend from surat", "for somnath dwarka tour from surat", "for gift city gandhinagar from surat",
+  "for daman beach trip from surat", "for vadodara drop from surat"
 ] as const;
 
-// Deterministic 10,000+ Permutation Combinatorial Engine
+// Dimension H — 12 Pricing & Tariff Queries
+export const FARE_INTENTS = [
+  "taxi fare from surat to", "cab charges from surat to", "cab rate per km from surat to",
+  "one way taxi cost from surat to", "round trip cab price from surat to",
+  "car rental tariff from surat to", "fastag and toll cost from surat to",
+  "innova fare from surat to", "ertiga charges from surat to", "dzire sedan rate from surat to",
+  "estimate cab fare from surat to", "discount cab rates from surat to"
+] as const;
+
+export const FARE_DESTINATIONS = [
+  "Mumbai", "Mumbai Airport T2", "Navi Mumbai Airport NMI", "Borivali", "Bandra BKC", "Thane", "Pune",
+  "Nashik", "Shirdi", "Lonavala", "Daman", "Silvassa", "Vapi", "Valsad", "Navsari", "Bilimora",
+  "Saputara", "Bharuch", "Ankleshwar", "Dahej", "Statue of Unity Kevadia", "Vadodara", "Anand",
+  "Ahmedabad", "Ahmedabad Airport AMD", "GIFT City Gandhinagar", "Ambaji", "Bhavnagar", "Palitana",
+  "Rajkot", "Morbi", "Jamnagar", "Somnath", "Dwarka", "Sasan Gir", "Bhuj", "Dholera SIR",
+  "Udaipur", "Mount Abu", "Ujjain", "Indore", "Trimbakeshwar", "Pavagadh", "Dakor", "Kandla"
+] as const;
+
+// Dimension I — 12 Direct Voice Search Questions
+export const VOICE_QUESTIONS = [
+  "which is the best taxi service in",
+  "can i get a 24 hour cab in",
+  "how to book a sanitized cab in",
+  "is ola uber available in",
+  "find the nearest cab pickup point in",
+  "phone number for cab booking in",
+  "whatsapp number for urgent taxi in",
+  "fixed rate local taxi in",
+  "doorstep airport cab in",
+  "night travel taxi with driver in",
+  "who offers zero surge cabs in",
+  "safe cab service for women at night in"
+] as const;
+
+export const VOICE_AREAS = [
+  "Vesu Surat", "VIP Road Vesu", "Adajan Surat", "Pal Surat", "Palanpur Surat",
+  "Piplod Surat", "Althan Surat", "City Light Surat", "Dumas Road Surat", "Surat Airport",
+  "Athwa Surat", "Ghoddod Road Surat", "Varachha Surat", "Mota Varachha", "Katargam Surat",
+  "Ring Road Surat", "Sachin GIDC", "Hazira Surat", "Surat Diamond Bourse", "Dindoli Surat",
+  "Surat Railway Station", "Udhna Surat", "Pandesara Surat", "Kamrej Surat", "Amroli Surat",
+  "Bhatar Surat", "Majura Gate Surat", "Sarthana Surat", "Rander Surat", "Jahangirpura Surat"
+] as const;
+
+// Deterministic 20,000+ Permutation Combinatorial Engine
 const generateCombinatorialKeywords = (): {
   allKeywords: string[];
   vesuKeywords: string[];
@@ -878,7 +958,7 @@ const generateCombinatorialKeywords = (): {
   const outstationSet = new Set<string>();
   const aiOverviewSet = new Set<string>();
 
-  // 1. Generate Local Surat Permutations (110 areas × 54 modifiers = 5,940 permutations)
+  // 1. Generate Local Surat Permutations (130 areas × 80 modifiers = 10,400 permutations)
   for (const mod of DIMENSION_A_LOCAL_MODIFIERS) {
     for (const area of SURAT_MICRO_LOCALITIES) {
       const phrase = `${mod} ${area}`.toLowerCase().trim();
@@ -890,7 +970,7 @@ const generateCombinatorialKeywords = (): {
     }
   }
 
-  // 2. Generate Outstation & Interstate Permutations (120 cities × 30 modifiers = 3,600 permutations)
+  // 2. Generate Outstation & Interstate Permutations (160 cities × 50 modifiers = 8,000 permutations)
   for (const mod of OUTSTATION_MODIFIERS) {
     for (const city of OUTSTATION_AND_DESTINATION_CITIES) {
       const phrase = `${mod} ${city}`.toLowerCase().trim();
@@ -899,7 +979,7 @@ const generateCombinatorialKeywords = (): {
     }
   }
 
-  // 3. Generate AI Search & Conversational Overviews (42 corridors × 18 prefixes = 756 permutations)
+  // 3. Generate AI Search & Conversational Overviews (48 corridors × 25 prefixes = 1,200 permutations)
   for (const prefix of AI_CONVERSATIONAL_PREFIXES) {
     for (const corridor of HIGH_VOLUME_CORRIDORS) {
       const phrase = `${prefix} ${corridor}`.toLowerCase().trim();
@@ -908,7 +988,7 @@ const generateCombinatorialKeywords = (): {
     }
   }
 
-  // 4. Generate Cross-Town Hub-to-Hub Commutes (15 hubs × 17 intents = 255 permutations)
+  // 4. Generate Cross-Town Hub-to-Hub Commutes (20 hubs × 25 intents = 500 permutations)
   for (const intent of CROSS_TOWN_INTENTS) {
     for (const target of CROSS_TOWN_TARGETS) {
       const phrase = `${intent} ${target}`.toLowerCase().trim();
@@ -917,7 +997,7 @@ const generateCombinatorialKeywords = (): {
     }
   }
 
-  // 5. Generate Vehicle Fleet & Rental Intent Queries (20 target scopes × 13 vehicle types = 260 permutations)
+  // 5. Generate Vehicle Fleet & Rental Intent Queries (25 scopes × 15 vehicle types = 375 permutations)
   for (const vehicle of VEHICLE_INTENTS) {
     for (const loc of VEHICLE_LOCALITIES) {
       const phrase = `${vehicle} ${loc}`.toLowerCase().trim();
@@ -925,7 +1005,25 @@ const generateCombinatorialKeywords = (): {
     }
   }
 
-  // 6. Append hand-tuned curated SEO clusters (clusters 1-18)
+  // 6. Generate Pricing & Fare Transparency Queries (44 destinations × 12 fare modifiers = 528 permutations)
+  for (const fare of FARE_INTENTS) {
+    for (const dest of FARE_DESTINATIONS) {
+      const phrase = `${fare} ${dest}`.toLowerCase().trim();
+      allSet.add(phrase);
+      outstationSet.add(phrase);
+    }
+  }
+
+  // 7. Generate Voice Search Queries (30 areas × 12 voice questions = 360 permutations)
+  for (const vq of VOICE_QUESTIONS) {
+    for (const va of VOICE_AREAS) {
+      const phrase = `${vq} ${va}`.toLowerCase().trim();
+      allSet.add(phrase);
+      suratLocalSet.add(phrase);
+    }
+  }
+
+  // 8. Append hand-tuned curated SEO clusters (clusters 1-18)
   const existingClusters = Object.values(SEO_KEYWORD_CLUSTERS).flat();
   for (const term of existingClusters) {
     allSet.add(term.toLowerCase().trim());
@@ -943,22 +1041,23 @@ const generateCombinatorialKeywords = (): {
 const combinatorialResults = generateCombinatorialKeywords();
 
 // Export helper selectors
-export const ALL_10000_KEYWORDS: string[] = combinatorialResults.allKeywords;
-export const ALL_1000_KEYWORDS: string[] = ALL_10000_KEYWORDS;
+export const ALL_20000_KEYWORDS: string[] = combinatorialResults.allKeywords;
+export const ALL_10000_KEYWORDS: string[] = ALL_20000_KEYWORDS;
+export const ALL_1000_KEYWORDS: string[] = ALL_20000_KEYWORDS;
 export const VESU_KEYWORDS: string[] = combinatorialResults.vesuKeywords;
 export const SURAT_LOCAL_KEYWORDS: string[] = combinatorialResults.suratLocalKeywords;
 export const OUTSTATION_CITY_KEYWORDS: string[] = combinatorialResults.outstationKeywords;
 export const AI_OVERVIEW_KEYWORDS: string[] = combinatorialResults.aiOverviewKeywords;
 
-// Build-time validation assertion that matrix is >= 10,000 unique terms
-if (ALL_10000_KEYWORDS.length < 10000) {
-  throw new Error(`[SEO Architecture Assertion Failed]: ALL_10000_KEYWORDS contains only ${ALL_10000_KEYWORDS.length} keywords. Minimum 10,000 required.`);
+// Build-time validation assertion that matrix is >= 20,000 unique terms
+if (ALL_20000_KEYWORDS.length < 20000) {
+  throw new Error(`[SEO Architecture Assertion Failed]: ALL_20000_KEYWORDS contains only ${ALL_20000_KEYWORDS.length} keywords. Minimum 20,000 required.`);
 }
 
 // Backward compatibility exports
-export const ALL_600_KEYWORDS: string[] = ALL_10000_KEYWORDS;
-export const ALL_400_KEYWORDS: string[] = ALL_10000_KEYWORDS;
-export const ALL_200_KEYWORDS: string[] = ALL_10000_KEYWORDS;
+export const ALL_600_KEYWORDS: string[] = ALL_20000_KEYWORDS;
+export const ALL_400_KEYWORDS: string[] = ALL_20000_KEYWORDS;
+export const ALL_200_KEYWORDS: string[] = ALL_20000_KEYWORDS;
 
 // Structured West & South-West Surat Localities
 export const WEST_SOUTHWEST_LOCALITIES: LocalityItem[] = [
