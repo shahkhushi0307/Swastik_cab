@@ -245,11 +245,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setGeneratedOtp(demoCode);
 
     if (via === 'whatsapp') {
-      const waUrl = getWhatsAppDirectUrl(cleanDigits, demoCode, otpRiderName);
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-      setSmsDeliveryMsg(`WhatsApp opened to send OTP directly to +91 ${cleanDigits}`);
-      setIsSmsGatewayConfigured(true);
-      sendRealWhatsAppOtp({ phone: cleanDigits, otpCode: demoCode, riderName: otpRiderName });
+      try {
+        const res = await sendRealWhatsAppOtp({ phone: cleanDigits, otpCode: demoCode, riderName: otpRiderName });
+        setSmsDeliveryMsg(res.message || `WhatsApp OTP dispatched to +91 ${cleanDigits}`);
+        setIsSmsGatewayConfigured(true);
+      } catch {
+        setSmsDeliveryMsg(`WhatsApp OTP generated for +91 ${cleanDigits}: ${demoCode}`);
+      }
     } else {
       try {
         const res = await sendRealSmsOtp({

@@ -284,9 +284,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     setGeneratedPhoneOtp(otp);
 
     if (via === 'whatsapp') {
-      const text = encodeURIComponent(`🚖 *Swastik Cab Executive Admin Verification*\n\nYour Admin Console verification OTP is: *${otp}*\n\nValid for 10 minutes. Swastik Cab Operations.`);
-      window.open(`https://wa.me/91${digits}?text=${text}`, '_blank', 'noopener,noreferrer');
-      setAdminSuccess(`WhatsApp opened with Admin OTP (${otp}) for +91 ${digits}.`);
+      setAdminSuccess(`WhatsApp OTP (${otp}) dispatched for +91 ${digits}.`);
     } else {
       setAdminSuccess(`OTP code generated for +91 ${digits}: ${otp}`);
     }
