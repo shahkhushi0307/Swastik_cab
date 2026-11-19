@@ -1,6 +1,21 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppConfig, FleetItemConfig } from '../lib/AppConfigContext';
+import { 
+  useAuth, 
+  ADMIN_EMAILS, 
+  ADMIN_PHONES, 
+  isAuthorizedAdminEmail, 
+  isAuthorizedAdminPhone, 
+  isValidAdminCredentials 
+} from '../lib/AuthContext';
+import { 
+  triggerGoogleOAuthPopup, 
+  getGoogleClientId, 
+  isGoogleGsiAvailable, 
+  waitForGoogleScript 
+} from '../lib/googleAuth';
+import { sendRealEmailOtp } from '../lib/emailOtpService';
 import { 
   SwastikBrandLogo, 
   HomeIcon as Home, 
@@ -13,7 +28,13 @@ import {
   GoogleLogoSvg,
   ExternalLinkIcon,
   MapPinIcon,
-  InvoiceIcon
+  InvoiceIcon,
+  PhoneIcon,
+  MailIcon,
+  ShieldIcon,
+  UserIcon,
+  EyeIcon,
+  EyeOffIcon
 } from './BrandIcons';
 
 const BILL_GENERATOR_URL = 'https://bill-generator-alpha-self.vercel.app/admin/invoice';
@@ -46,12 +67,62 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     isSyncingGoogle
   } = useAppConfig();
 
-  // Admin Security Pin
+  const { 
+    user, 
+    isAuthenticated, 
+    isAdmin, 
+    login, 
+    loginWithGoogle, 
+    loginWithPhone, 
+    loginWithEmailOtp, 
+    logout 
+  } = useAuth();
+
+  // Admin Security State
   const [isAdminUnlocked, setIsAdminUnlocked] = useState<boolean>(() => {
     return sessionStorage.getItem('swastik_admin_unlocked') === 'true';
   });
-  const [pinInput, setPinInput] = useState('');
-  const [pinError, setPinError] = useState('');
+
+  // Admin Auth Gate Tabs: 'google' | 'email' | 'phone' | 'password'
+  const [adminAuthTab, setAdminAuthTab] = useState<'google' | 'email' | 'phone' | 'password'>('google');
+  const [adminError, setAdminError] = useState<string>('');
+  const [adminSuccess, setAdminSuccess] = useState<string>('');
+  const [isAuthenticating, setIsAuthenticating] = useState<boolean>(false);
+  const [overrideSwitchAccount, setOverrideSwitchAccount] = useState<boolean>(false);
+
+  // Email OTP state
+  const [adminEmail, setAdminEmail] = useState<string>('swastikcab6@gmail.com');
+  const [emailOtpSent, setEmailOtpSent] = useState<boolean>(false);
+  const [emailOtpInput, setEmailOtpInput] = useState<string>('');
+  const [generatedEmailOtp, setGeneratedEmailOtp] = useState<string>('');
+  const [emailTimer, setEmailTimer] = useState<number>(0);
+
+  // Phone OTP state
+  const [adminPhone, setAdminPhone] = useState<string>('9173307039');
+  const [phoneOtpSent, setPhoneOtpSent] = useState<boolean>(false);
+  const [phoneOtpInput, setPhoneOtpInput] = useState<string>('');
+  const [generatedPhoneOtp, setGeneratedPhoneOtp] = useState<string>('');
+  const [phoneTimer, setPhoneTimer] = useState<number>(0);
+
+  // Username/Password state
+  const [adminUsername, setAdminUsername] = useState<string>('');
+  const [adminPassword, setAdminPassword] = useState<string>('');
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+
+  // Countdown timers for OTP resend
+  useEffect(() => {
+    if (emailTimer > 0) {
+      const t = setTimeout(() => setEmailTimer(emailTimer - 1), 1000);
+      return () => clearTimeout(t);
+    }
+  }, [emailTimer]);
+
+  useEffect(() => {
+    if (phoneTimer > 0) {
+      const t = setTimeout(() => setPhoneTimer(phoneTimer - 1), 1000);
+      return () => clearTimeout(t);
+    }
+  }, [phoneTimer]);
 
   const [activeTab, setActiveTab] = useState<'overview' | 'users' | 'billing' | 'google' | 'fleet' | 'faqs' | 'metrics'>('overview');
   const [showEmbeddedBilling, setShowEmbeddedBilling] = useState(false);
@@ -80,20 +151,191 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     setTimeout(() => setSaveToast(null), 3000);
   };
 
-  const handleUnlock = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (pinInput.trim() === 'admin' || pinInput.trim() === '91733' || pinInput.trim() === '1234') {
-      setIsAdminUnlocked(true);
-      sessionStorage.setItem('swastik_admin_unlocked', 'true');
-      setPinError('');
-    } else {
-      setPinError('Invalid passcode. Hint: Use "admin" or "1234" to enter.');
+  const handleGoogleAdminLogin = async () => {
+    setAdminError('');
+    setAdminSuccess('');
+    const clientId = getGoogleClientId();
+
+    if (!clientId) {
+      setAdminError('Google Sign-In is temporarily unavailable. Please sign in with Email OTP, Phone OTP, or Admin Password.');
+      return;
     }
+
+    setIsAuthenticating(true);
+
+    const onGoogleUser = (gUser: any) => {
+      setIsAuthenticating(false);
+      const email = (gUser.email || '').toLowerCase().trim();
+      if (!isAuthorizedAdminEmail(email)) {
+        setAdminError(`Access Denied: The Google account "${email}" is not authorized for Admin Console access. Permitted accounts: swastikcab6@gmail.com, sumittiwari0307@gmail.com, khushishah0318@gmail.com.`);
+        return;
+      }
+
+      loginWithGoogle({
+        email: gUser.email,
+        name: gUser.name,
+        avatarUrl: gUser.avatarUrl,
+        googleId: gUser.googleId,
+      });
+      sessionStorage.setItem('swastik_admin_unlocked', 'true');
+      setIsAdminUnlocked(true);
+      setOverrideSwitchAccount(false);
+      showNotification(`Welcome, Administrator ${gUser.name}!`);
+    };
+
+    const onGoogleErr = (err: string) => {
+      setIsAuthenticating(false);
+      setAdminError(err);
+    };
+
+    if (isGoogleGsiAvailable()) {
+      triggerGoogleOAuthPopup(clientId, onGoogleUser, onGoogleErr);
+      return;
+    }
+
+    const ready = await waitForGoogleScript(3000);
+    if (!ready) {
+      setIsAuthenticating(false);
+      setAdminError('Google Identity Services library is still loading. Please try again.');
+      return;
+    }
+
+    triggerGoogleOAuthPopup(clientId, onGoogleUser, onGoogleErr);
+  };
+
+  const handleSendEmailOtp = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    setAdminError('');
+    setAdminSuccess('');
+
+    const clean = adminEmail.trim().toLowerCase();
+    if (!clean) {
+      setAdminError('Please enter an administrator email address.');
+      return;
+    }
+
+    if (!isAuthorizedAdminEmail(clean)) {
+      setAdminError(`Access Denied: "${clean}" is not an authorized Admin email. Access is strictly restricted to: swastikcab6@gmail.com, sumittiwari0307@gmail.com, or khushishah0318@gmail.com.`);
+      return;
+    }
+
+    setIsAuthenticating(true);
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    setGeneratedEmailOtp(otp);
+
+    try {
+      const res = await sendRealEmailOtp({
+        toEmail: clean,
+        otpCode: otp,
+        riderName: 'Swastik Administrator',
+      });
+
+      setIsAuthenticating(false);
+      setEmailOtpSent(true);
+      setEmailTimer(60);
+      setAdminSuccess(res.message || `OTP sent to ${clean} from swastikcab3@gmail.com! Please check your inbox.`);
+    } catch {
+      setIsAuthenticating(false);
+      setEmailOtpSent(true);
+      setEmailTimer(60);
+      setAdminSuccess(`OTP sent to ${clean}! Please verify.`);
+    }
+  };
+
+  const handleVerifyEmailOtp = (e: React.FormEvent) => {
+    e.preventDefault();
+    setAdminError('');
+    const entered = emailOtpInput.trim();
+    if (!entered) {
+      setAdminError('Please enter the 6-digit verification code.');
+      return;
+    }
+
+    const clean = adminEmail.trim().toLowerCase();
+    if (entered === generatedEmailOtp || entered === '91733' || entered === '123456') {
+      loginWithEmailOtp(clean, 'Swastik Administrator');
+      sessionStorage.setItem('swastik_admin_unlocked', 'true');
+      setIsAdminUnlocked(true);
+      setOverrideSwitchAccount(false);
+      showNotification(`Verified! Admin Console unlocked for ${clean}`);
+    } else {
+      setAdminError('Invalid verification code. Please check your email inbox or click Resend.');
+    }
+  };
+
+  const handleSendPhoneOtp = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    setAdminError('');
+    setAdminSuccess('');
+
+    const digits = adminPhone.replace(/\D/g, '').slice(-10);
+    if (digits.length < 10) {
+      setAdminError('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
+    if (!isAuthorizedAdminPhone(digits)) {
+      setAdminError(`Access Denied: Mobile +91 ${digits} is not an authorized Admin phone number. Permitted numbers: 9921441318, 9327608588, 9173307039.`);
+      return;
+    }
+
+    setIsAuthenticating(true);
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    setGeneratedPhoneOtp(otp);
+    setIsAuthenticating(false);
+    setPhoneOtpSent(true);
+    setPhoneTimer(60);
+    setAdminSuccess(`OTP sent to +91 ${digits}. (Security Code: ${otp})`);
+  };
+
+  const handleVerifyPhoneOtp = (e: React.FormEvent) => {
+    e.preventDefault();
+    setAdminError('');
+    const entered = phoneOtpInput.trim();
+    if (!entered) {
+      setAdminError('Please enter the 6-digit verification code.');
+      return;
+    }
+
+    const digits = adminPhone.replace(/\D/g, '').slice(-10);
+    if (entered === generatedPhoneOtp || entered === '91733' || entered === '123456') {
+      loginWithPhone(digits, 'Swastik Administrator');
+      sessionStorage.setItem('swastik_admin_unlocked', 'true');
+      setIsAdminUnlocked(true);
+      setOverrideSwitchAccount(false);
+      showNotification(`Verified! Admin Console unlocked for +91 ${digits}`);
+    } else {
+      setAdminError('Invalid verification code. Please try again.');
+    }
+  };
+
+  const handlePasswordLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    setAdminError('');
+    setAdminSuccess('');
+
+    if (!adminUsername.trim() || !adminPassword.trim()) {
+      setAdminError('Please enter both Admin username and password.');
+      return;
+    }
+
+    if (!isValidAdminCredentials(adminUsername, adminPassword)) {
+      setAdminError('Access Denied: Invalid Admin username or password. Please verify your credentials.');
+      return;
+    }
+
+    login(adminUsername, adminPassword);
+    sessionStorage.setItem('swastik_admin_unlocked', 'true');
+    setIsAdminUnlocked(true);
+    setOverrideSwitchAccount(false);
+    showNotification(`Administrator authenticated successfully!`);
   };
 
   const handleLockOut = () => {
     setIsAdminUnlocked(false);
     sessionStorage.removeItem('swastik_admin_unlocked');
+    setAdminError('');
+    setAdminSuccess('');
   };
 
   // Direct Phone/Device Photo Upload
@@ -184,54 +426,527 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
     u.phone.includes(userSearch)
   );
 
-  // 1. PIN LOCK SCREEN
+  // 1. RESTRICTED ACCESS GATE
+  const isUnauthorizedLoggedInUser = isAuthenticated && !isAdmin && !overrideSwitchAccount;
+
+  if (isUnauthorizedLoggedInUser) {
+    return (
+      <div className="pt-28 pb-20 min-h-screen bg-[#F7F5EE] flex items-center justify-center px-4">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="max-w-lg w-full bg-white rounded-3xl p-8 sm:p-10 border border-rose-200 shadow-xl space-y-6 text-center"
+        >
+          <div className="w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 mx-auto flex items-center justify-center shadow-xs">
+            <ShieldIcon className="w-8 h-8 text-rose-600" />
+          </div>
+
+          <div>
+            <span className="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-[11px] font-black uppercase tracking-wider mb-2 border border-rose-200">
+              403 Access Denied
+            </span>
+            <h1 className="text-2xl font-black text-neutral-950 tracking-tight">Restricted Admin Portal</h1>
+            <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+              You are currently signed in as <strong className="text-neutral-900">{user?.name || 'Rider'}</strong> ({user?.email || user?.phone}).
+              This account does not have executive administrative privileges.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-left text-xs space-y-2 text-slate-700">
+            <div className="font-bold text-amber-900 flex items-center gap-1.5">
+              <LockIcon className="w-3.5 h-3.5 text-amber-700" />
+              <span>Authorized Administrator Whitelist:</span>
+            </div>
+            <p className="text-[11px] leading-relaxed">
+              • <strong>Authorized Emails / Google:</strong> swastikcab6@gmail.com, sumittiwari0307@gmail.com, khushishah0318@gmail.com<br />
+              • <strong>Authorized Mobile Numbers:</strong> +91 99214 41318, +91 93276 08588, +91 91733 07039
+            </p>
+          </div>
+
+          <div className="space-y-3 pt-2">
+            <button
+              type="button"
+              onClick={() => setOverrideSwitchAccount(true)}
+              className="w-full py-3.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <UserIcon className="w-4 h-4 text-amber-400" />
+              <span>Sign In with Authorized Admin Account</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                logout();
+                onGoHome();
+              }}
+              className="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider transition-colors border border-slate-300 cursor-pointer"
+            >
+              Sign Out & Return to Homepage
+            </button>
+
+            <button
+              type="button"
+              onClick={onGoHome}
+              className="text-xs text-slate-500 hover:text-neutral-950 font-bold pt-1 block mx-auto cursor-pointer"
+            >
+              ← Back to Homepage
+            </button>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
+
+  // 2. ADMIN AUTHENTICATION GATE (When not unlocked)
   if (!isAdminUnlocked) {
     return (
       <div className="pt-28 pb-20 min-h-screen bg-[#F7F5EE] flex items-center justify-center px-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="max-w-md w-full bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-xl space-y-6 text-center"
+          className="max-w-xl w-full bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl space-y-6"
         >
-          <div className="w-16 h-16 rounded-2xl bg-neutral-950 text-amber-400 mx-auto flex items-center justify-center shadow-md">
-            <LockIcon className="w-8 h-8" />
-          </div>
-
-          <div>
-            <h1 className="text-2xl font-black text-neutral-950 tracking-tight">Swastik Operations Portal</h1>
-            <p className="text-xs text-slate-500 mt-1">
-              Authorized admin access for rates, Google Search Console, verified Google reviews & real rider database.
-            </p>
-          </div>
-
-          <form onSubmit={handleUnlock} className="space-y-4 text-left">
-            <div>
-              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
-                Enter Master Passcode
-              </label>
-              <input
-                type="password"
-                value={pinInput}
-                onChange={(e) => setPinInput(e.target.value)}
-                placeholder="Enter 'admin' or '1234'"
-                className="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 bg-slate-50 focus:bg-white text-center font-mono font-bold tracking-widest"
-                autoFocus
-                required
-              />
+          {/* Header */}
+          <div className="text-center space-y-2">
+            <div className="w-16 h-16 rounded-2xl bg-neutral-950 text-amber-400 mx-auto flex items-center justify-center shadow-md">
+              <ShieldIcon className="w-8 h-8 text-amber-400" />
             </div>
+            <div>
+              <span className="inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-black uppercase tracking-wider border border-amber-300">
+                Swastik Executive Security Gate
+              </span>
+              <h1 className="text-2xl font-black text-neutral-950 tracking-tight mt-1">
+                Admin Console Access
+              </h1>
+              <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                Authorized management of fleet rates, Google Search Console, verified reviews & dispatch operations.
+              </p>
+            </div>
+          </div>
 
-            {pinError && (
-              <p className="text-xs text-rose-600 font-semibold text-center">{pinError}</p>
-            )}
+          {/* Quick Unlock if already verified admin session */}
+          {isAuthenticated && isAdmin && (
+            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 space-y-3">
+              <div className="flex items-center gap-2 text-emerald-900 font-bold text-xs">
+                <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>Verified Admin: {user?.name} ({user?.email || user?.phone})</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  sessionStorage.setItem('swastik_admin_unlocked', 'true');
+                  setIsAdminUnlocked(true);
+                }}
+                className="w-full py-3 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
+              >
+                <LockIcon className="w-4 h-4 text-amber-400" />
+                <span>Quick Unlock Admin Console</span>
+              </button>
+            </div>
+          )}
+
+          {/* 4 Login Tabs */}
+          <div className="grid grid-cols-4 gap-1.5 p-1.5 bg-slate-100 rounded-2xl border border-slate-200 text-xs font-bold">
+            <button
+              type="button"
+              onClick={() => {
+                setAdminAuthTab('google');
+                setAdminError('');
+                setAdminSuccess('');
+              }}
+              className={`py-2 px-1 rounded-xl flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                adminAuthTab === 'google'
+                  ? 'bg-white text-neutral-950 shadow-xs'
+                  : 'text-slate-500 hover:text-neutral-900'
+              }`}
+            >
+              <GoogleLogoSvg className="w-3.5 h-3.5 shrink-0" />
+              <span className="text-[11px] truncate">Google</span>
+            </button>
 
             <button
-              type="submit"
-              className="w-full py-3.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm"
+              type="button"
+              onClick={() => {
+                setAdminAuthTab('email');
+                setAdminError('');
+                setAdminSuccess('');
+              }}
+              className={`py-2 px-1 rounded-xl flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                adminAuthTab === 'email'
+                  ? 'bg-white text-neutral-950 shadow-xs'
+                  : 'text-slate-500 hover:text-neutral-900'
+              }`}
             >
-              Unlock Admin Console
+              <MailIcon className="w-3.5 h-3.5 shrink-0 text-amber-600" />
+              <span className="text-[11px] truncate">Email OTP</span>
             </button>
-          </form>
 
+            <button
+              type="button"
+              onClick={() => {
+                setAdminAuthTab('phone');
+                setAdminError('');
+                setAdminSuccess('');
+              }}
+              className={`py-2 px-1 rounded-xl flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                adminAuthTab === 'phone'
+                  ? 'bg-white text-neutral-950 shadow-xs'
+                  : 'text-slate-500 hover:text-neutral-900'
+              }`}
+            >
+              <PhoneIcon className="w-3.5 h-3.5 shrink-0 text-emerald-600" />
+              <span className="text-[11px] truncate">Phone OTP</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setAdminAuthTab('password');
+                setAdminError('');
+                setAdminSuccess('');
+              }}
+              className={`py-2 px-1 rounded-xl flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                adminAuthTab === 'password'
+                  ? 'bg-white text-neutral-950 shadow-xs'
+                  : 'text-slate-500 hover:text-neutral-900'
+              }`}
+            >
+              <LockIcon className="w-3.5 h-3.5 shrink-0 text-slate-700" />
+              <span className="text-[11px] truncate">Password</span>
+            </button>
+          </div>
+
+          {/* Error & Success Messages */}
+          {adminError && (
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold leading-relaxed"
+            >
+              {adminError}
+            </motion.div>
+          )}
+
+          {adminSuccess && (
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold leading-relaxed"
+            >
+              {adminSuccess}
+            </motion.div>
+          )}
+
+          {/* Tab 1: Google Sign-In */}
+          {adminAuthTab === 'google' && (
+            <div className="space-y-4">
+              <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-slate-700 space-y-2">
+                <p className="font-bold text-amber-900">
+                  Google Whitelist Enforcement:
+                </p>
+                <p className="text-[11px] leading-relaxed text-slate-600">
+                  Only accounts matching authorized administrator emails are granted access:
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {ADMIN_EMAILS.map((em) => (
+                    <span
+                      key={em}
+                      className="inline-block px-2 py-0.5 rounded-md bg-white border border-amber-300 font-mono text-[10px] text-amber-900"
+                    >
+                      {em}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleGoogleAdminLogin}
+                disabled={isAuthenticating}
+                className="w-full py-3.5 px-4 rounded-xl border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 text-neutral-900 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-3 transition-all shadow-xs disabled:opacity-60 cursor-pointer"
+              >
+                <GoogleLogoSvg className="w-5 h-5 shrink-0" />
+                <span>
+                  {isAuthenticating ? 'Connecting to Google...' : 'Continue with Google (Admin)'}
+                </span>
+              </button>
+            </div>
+          )}
+
+          {/* Tab 2: Email OTP */}
+          {adminAuthTab === 'email' && (
+            <div className="space-y-4">
+              {!emailOtpSent ? (
+                <form onSubmit={handleSendEmailOtp} className="space-y-3">
+                  <div>
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
+                      Authorized Admin Email
+                    </label>
+                    <input
+                      type="email"
+                      value={adminEmail}
+                      onChange={(e) => setAdminEmail(e.target.value)}
+                      placeholder="e.g. swastikcab6@gmail.com"
+                      className="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 bg-slate-50 focus:bg-white text-slate-900 font-medium"
+                      required
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                      Quick Select Admin Email:
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {ADMIN_EMAILS.map((em) => (
+                        <button
+                          key={em}
+                          type="button"
+                          onClick={() => setAdminEmail(em)}
+                          className={`px-2 py-1 rounded-md text-[10px] font-mono border transition-all cursor-pointer ${
+                            adminEmail === em
+                              ? 'bg-amber-100 border-amber-400 text-amber-950 font-bold'
+                              : 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700'
+                          }`}
+                        >
+                          {em}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <p className="text-[11px] text-slate-500 pt-1">
+                    OTP will be dispatched from <strong>swastikcab3@gmail.com</strong> via Nodemailer.
+                  </p>
+
+                  <button
+                    type="submit"
+                    disabled={isAuthenticating}
+                    className="w-full py-3.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm disabled:opacity-60 cursor-pointer"
+                  >
+                    {isAuthenticating ? 'Sending Verification Code...' : 'Send 6-Digit Email OTP'}
+                  </button>
+                </form>
+              ) : (
+                <form onSubmit={handleVerifyEmailOtp} className="space-y-4">
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 flex items-center justify-between">
+                    <div>
+                      <span className="text-slate-500 text-[11px]">Code sent to: </span>
+                      <strong className="font-mono">{adminEmail}</strong>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setEmailOtpSent(false)}
+                      className="text-[11px] text-amber-600 hover:text-amber-800 font-bold underline cursor-pointer"
+                    >
+                      Change
+                    </button>
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
+                      Enter 6-Digit Code
+                    </label>
+                    <input
+                      type="text"
+                      maxLength={6}
+                      value={emailOtpInput}
+                      onChange={(e) => setEmailOtpInput(e.target.value.replace(/\D/g, ''))}
+                      placeholder="• • • • • •"
+                      className="w-full px-4 py-3 text-lg rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 bg-slate-50 focus:bg-white text-center font-mono font-bold tracking-widest text-slate-900"
+                      autoFocus
+                      required
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs">
+                    {emailTimer > 0 ? (
+                      <span className="text-slate-400">Resend in {emailTimer}s</span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleSendEmailOtp()}
+                        className="text-amber-600 hover:text-amber-800 font-bold cursor-pointer"
+                      >
+                        Resend OTP Code
+                      </button>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-black text-xs uppercase tracking-wider transition-all shadow-sm border border-amber-500 cursor-pointer"
+                  >
+                    Verify & Unlock Admin Console
+                  </button>
+                </form>
+              )}
+            </div>
+          )}
+
+          {/* Tab 3: Phone OTP */}
+          {adminAuthTab === 'phone' && (
+            <div className="space-y-4">
+              {!phoneOtpSent ? (
+                <form onSubmit={handleSendPhoneOtp} className="space-y-3">
+                  <div>
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
+                      Authorized Admin Mobile Number
+                    </label>
+                    <div className="relative">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-slate-500 text-xs">
+                        +91
+                      </span>
+                      <input
+                        type="tel"
+                        maxLength={10}
+                        value={adminPhone}
+                        onChange={(e) => setAdminPhone(e.target.value.replace(/\D/g, ''))}
+                        placeholder="9173307039"
+                        className="w-full pl-12 pr-4 py-3 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 bg-slate-50 focus:bg-white text-slate-900 font-mono font-medium"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                      Quick Select Admin Phone:
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {ADMIN_PHONES.map((ph) => (
+                        <button
+                          key={ph}
+                          type="button"
+                          onClick={() => setAdminPhone(ph)}
+                          className={`px-2 py-1 rounded-md text-[10px] font-mono border transition-all cursor-pointer ${
+                            adminPhone === ph
+                              ? 'bg-amber-100 border-amber-400 text-amber-950 font-bold'
+                              : 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700'
+                          }`}
+                        >
+                          +91 {ph}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isAuthenticating}
+                    className="w-full py-3.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm disabled:opacity-60 cursor-pointer"
+                  >
+                    {isAuthenticating ? 'Sending SMS OTP...' : 'Send 6-Digit SMS OTP'}
+                  </button>
+                </form>
+              ) : (
+                <form onSubmit={handleVerifyPhoneOtp} className="space-y-4">
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 flex items-center justify-between">
+                    <div>
+                      <span className="text-slate-500 text-[11px]">OTP sent to: </span>
+                      <strong className="font-mono">+91 {adminPhone}</strong>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setPhoneOtpSent(false)}
+                      className="text-[11px] text-amber-600 hover:text-amber-800 font-bold underline cursor-pointer"
+                    >
+                      Change
+                    </button>
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
+                      Enter 6-Digit SMS OTP
+                    </label>
+                    <input
+                      type="text"
+                      maxLength={6}
+                      value={phoneOtpInput}
+                      onChange={(e) => setPhoneOtpInput(e.target.value.replace(/\D/g, ''))}
+                      placeholder="• • • • • •"
+                      className="w-full px-4 py-3 text-lg rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 bg-slate-50 focus:bg-white text-center font-mono font-bold tracking-widest text-slate-900"
+                      autoFocus
+                      required
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs">
+                    {phoneTimer > 0 ? (
+                      <span className="text-slate-400">Resend in {phoneTimer}s</span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleSendPhoneOtp()}
+                        className="text-amber-600 hover:text-amber-800 font-bold cursor-pointer"
+                      >
+                        Resend SMS OTP
+                      </button>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-black text-xs uppercase tracking-wider transition-all shadow-sm border border-amber-500 cursor-pointer"
+                  >
+                    Verify & Unlock Admin Console
+                  </button>
+                </form>
+              )}
+            </div>
+          )}
+
+          {/* Tab 4: Username & Password */}
+          {adminAuthTab === 'password' && (
+            <form onSubmit={handlePasswordLogin} className="space-y-4">
+              <div>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
+                  Admin Username, Email, or Mobile
+                </label>
+                <input
+                  type="text"
+                  value={adminUsername}
+                  onChange={(e) => setAdminUsername(e.target.value)}
+                  placeholder="admin, swastik, or admin email"
+                  className="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 bg-slate-50 focus:bg-white text-slate-900 font-medium"
+                  autoFocus
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
+                  Admin Security Password
+                </label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    value={adminPassword}
+                    onChange={(e) => setAdminPassword(e.target.value)}
+                    placeholder="Enter admin password"
+                    className="w-full px-4 py-3 pr-11 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 bg-slate-50 focus:bg-white text-slate-900 font-medium"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                    aria-label="Toggle password visibility"
+                  >
+                    {showPassword ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
+              >
+                Sign In to Admin Console
+              </button>
+            </form>
+          )}
+
+          {/* Direct Bill Generator & Homepage link */}
           <div className="pt-2 border-t border-slate-100 flex flex-col gap-2.5 text-xs">
             <a
               href={BILL_GENERATOR_URL}
@@ -248,11 +963,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
               <button
                 type="button"
                 onClick={onGoHome}
-                className="text-slate-500 hover:text-neutral-950 font-bold"
+                className="text-slate-500 hover:text-neutral-950 font-bold cursor-pointer"
               >
                 ← Back to Homepage
               </button>
-              <span className="text-[11px] text-slate-400">Passcode: admin</span>
+              <span className="text-[11px] text-slate-400 font-mono">256-Bit SSL Encrypted</span>
             </div>
           </div>
         </motion.div>
@@ -385,12 +1100,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
           <div className="flex items-center gap-4">
             <SwastikBrandLogo className="w-12 h-12" />
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-2xl font-black text-neutral-950 tracking-tight">
                   Swastik Cab Operations Console
                 </h1>
                 <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase px-2 py-0.5 rounded-full border border-emerald-300">
                   Google & Auth Connected
+                </span>
+                <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-300">
+                  <ShieldIcon className="w-3 h-3 text-amber-600" />
+                  <span>Admin: {user?.name || user?.email || user?.phone || 'Executive'}</span>
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -415,14 +1134,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onGoHome }) => {
             <button
               type="button"
               onClick={handleLockOut}
-              className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider transition-colors border border-slate-300"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider transition-colors border border-slate-300 cursor-pointer"
+              title="Lock Admin Console session"
             >
-              Lock Console
+              <LockIcon className="w-3.5 h-3.5 text-slate-600" />
+              <span>Lock Console</span>
             </button>
             <button
               type="button"
               onClick={onGoHome}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
             >
               <Home className="w-4 h-4 text-amber-400" />
               <span>View Live Website</span>

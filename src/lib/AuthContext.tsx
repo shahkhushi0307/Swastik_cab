@@ -24,9 +24,69 @@ export interface GoogleLoginPayload {
   googleId?: string;
 }
 
+export const ADMIN_EMAILS: readonly string[] = [
+  'swastikcab6@gmail.com',
+  'sumittiwari0307@gmail.com',
+  'khushishah0318@gmail.com',
+];
+
+export const ADMIN_PHONES: readonly string[] = [
+  '9921441318',
+  '9327608588',
+  '9173307039',
+];
+
+export const ADMIN_USERNAMES: readonly string[] = [
+  'admin',
+  'swastik',
+  'swastikcab',
+  'sumittiwari0307',
+  'khushishah0318',
+];
+
+export const ADMIN_PASSWORDS: readonly string[] = [
+  'swastik@2026',
+  'admin@swastik',
+  'swastik123',
+  'admin123',
+  '91733',
+  'Swastik#2026',
+];
+
+export function isAuthorizedAdminEmail(email?: string | null): boolean {
+  if (!email) return false;
+  const clean = email.trim().toLowerCase();
+  return ADMIN_EMAILS.includes(clean);
+}
+
+export function isAuthorizedAdminPhone(phone?: string | null): boolean {
+  if (!phone) return false;
+  const digits = phone.replace(/\D/g, '').slice(-10);
+  return ADMIN_PHONES.includes(digits);
+}
+
+export function isAuthorizedAdmin(email?: string | null, phone?: string | null): boolean {
+  return isAuthorizedAdminEmail(email) || isAuthorizedAdminPhone(phone);
+}
+
+export function isValidAdminCredentials(identifier: string, pass: string): boolean {
+  const cleanId = (identifier || '').trim().toLowerCase();
+  const cleanDigits = (identifier || '').replace(/\D/g, '').slice(-10);
+  const cleanPass = (pass || '').trim();
+
+  const isUserMatch =
+    ADMIN_USERNAMES.includes(cleanId) ||
+    ADMIN_EMAILS.includes(cleanId) ||
+    (cleanDigits.length >= 10 && ADMIN_PHONES.includes(cleanDigits));
+
+  const isPassMatch = ADMIN_PASSWORDS.includes(cleanPass);
+  return isUserMatch && isPassMatch;
+}
+
 interface AuthContextType {
   user: UserProfile | null;
   isAuthenticated: boolean;
+  isAdmin: boolean;
   login: (email: string, pass: string) => boolean;
   loginWithGoogle: (payload: GoogleLoginPayload) => boolean;
   loginWithPhone: (phone: string, riderName?: string) => boolean;
@@ -351,8 +411,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     syncWithRegisteredUsers(merged);
   };
 
+  const isAdmin = isAuthorizedAdmin(user?.email, user?.phone);
+
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, loginWithGoogle, loginWithPhone, loginWithEmailOtp, signup, logout, updateProfile }}>
+    <AuthContext.Provider value={{ user, isAuthenticated: !!user, isAdmin, login, loginWithGoogle, loginWithPhone, loginWithEmailOtp, signup, logout, updateProfile }}>
       {children}
     </AuthContext.Provider>
   );
